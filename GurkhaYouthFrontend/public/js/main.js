@@ -105,9 +105,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Hero Photo Carousel (Auto-play + Controls + Touch Swipe)
+  // 4. Hero Photo Carousel (Auto-play + Controls + Counter)
   const slides = document.querySelectorAll('[data-hero-slide]');
   const dots = document.querySelectorAll('[data-hero-dot]');
+  const heroCounter = document.getElementById('hero-counter');
   const prevBtn = document.getElementById('hero-prev');
   const nextBtn = document.getElementById('hero-next');
   if (slides.length > 0) {
@@ -120,11 +121,14 @@ document.addEventListener('DOMContentLoaded', () => {
         s.classList.toggle('pointer-events-none', k !== idx);
       });
       dots.forEach((d, k) => {
-        d.classList.toggle('bg-gold-400', k === idx);
-        d.classList.toggle('w-6', k === idx);
-        d.classList.toggle('bg-white/50', k !== idx);
-        d.classList.toggle('w-2', k !== idx);
+        d.classList.toggle('bg-white', k === idx);
+        d.classList.toggle('w-8', k === idx);
+        d.classList.toggle('bg-white/35', k !== idx);
+        d.classList.toggle('w-3', k !== idx);
       });
+      if (heroCounter) {
+        heroCounter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      }
     };
     let timer = setInterval(() => showSlide(idx + 1), 5000);
     const resetTimer = () => {

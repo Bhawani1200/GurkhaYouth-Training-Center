@@ -3,86 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title><%= typeof title !== 'undefined' ? title : 'GurkhaYouth Admin' %></title>
+  <title><%= typeof title !== 'undefined' ? title : 'GurkhaYouth Admin Workspace' %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/output.css" />
 </head>
-<body class="bg-slate-100 text-slate-800">
+<body class="bg-cream-100 text-slate-800">
   <div class="min-h-screen flex">
-    <!-- Sidebar -->
-    <aside class="w-64 bg-olive-950 text-slate-200 hidden md:flex flex-col shrink-0">
-      <div class="h-16 px-5 flex items-center gap-2.5 border-b border-white/10">
-        <div class="w-9 h-9 rounded-lg bg-olive-800 border border-gold-500 flex items-center justify-center font-extrabold text-white">GY</div>
+
+    <!-- Dark Forest Left Sidebar (matches Image 1) -->
+    <aside class="w-60 bg-forest-900 text-forest-200 hidden md:flex flex-col shrink-0 border-r border-forest-950">
+      <!-- Brand -->
+      <div class="px-5 py-5 flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-crimson-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 19l6-11 4 7 3-5 5 9H3z"/>
+          </svg>
+        </div>
         <div>
           <div class="font-bold text-white text-sm leading-tight">GurkhaYouth</div>
-          <div class="text-[11px] text-gold-400">Admin Portal</div>
+          <div class="text-[10px] tracking-widest uppercase text-forest-300 font-semibold mt-0.5">ADMIN WORKSPACE</div>
         </div>
       </div>
 
-      <nav class="flex-1 overflow-y-auto p-3 space-y-5 text-sm">
-        <div>
-          <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Overview</div>
-          <a href="/admin" class="block px-3 py-2 rounded-lg <%= currentPath === '/' ? 'bg-olive-800 text-white font-semibold' : 'hover:bg-white/5' %>">📊 Dashboard</a>
-        </div>
+      <!-- Primary Workspace Navigation -->
+      <nav class="flex-1 overflow-y-auto px-3 py-2 space-y-1 text-sm">
+        <div class="px-3 pt-2 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-forest-400">WORKSPACE</div>
+        <% const mainNav = [
+          { href: '/admin', match: '/', label: 'Overview', icon: '⊞' },
+          { href: '/admin/hero-slides', match: '/hero-slides', label: 'Homepage & carousel', icon: '🖼' },
+          { href: '/admin/programs', match: '/programs', label: 'Services', icon: '≡' },
+          { href: '/admin/practice', match: '/practice', label: 'Practice papers', icon: '📄' },
+          { href: '/admin/media', match: '/media', label: 'Gallery', icon: '🌄' },
+          { href: '/admin/success-stories', match: '/success-stories', label: 'Success stories', icon: '💬' },
+          { href: '/admin/inquiries', match: '/inquiries', label: 'Contact inbox', icon: '✉' },
+          { href: '/admin/settings', match: '/settings', label: 'Site settings', icon: '⚙' }
+        ]; %>
+        <% mainNav.forEach(item => {
+          const active = item.match === '/' ? currentPath === '/' : currentPath.startsWith(item.match);
+        %>
+          <a href="<%= item.href %>"
+             class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition <%= active ? 'bg-forest-700/80 text-white font-semibold' : 'text-forest-200 hover:bg-forest-800 hover:text-white' %>">
+            <span class="w-4 text-center text-xs opacity-80"><%= item.icon %></span>
+            <span><%= item.label %></span>
+          </a>
+        <% }) %>
 
-        <div>
-          <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Website Content</div>
-          <% [
-            ['/admin/hero-slides', '🖼️ Hero Slides'],
-            ['/admin/programs', '🎖️ Training Programs'],
-            ['/admin/packages', '📦 Training Packages'],
-            ['/admin/why-choose-us', '⭐ Why Choose Us'],
-            ['/admin/marquee-items', '📢 Marquee Highlights'],
-            ['/admin/instructors', '👨‍🏫 Instructors'],
-            ['/admin/success-stories', '🏆 Success Stories'],
-            ['/admin/notices', '📰 Notices & Guides'],
-            ['/admin/faqs', '❓ FAQs']
-          ].forEach(([href, label]) => { %>
-            <a href="<%= href %>" class="block px-3 py-1.5 rounded-lg <%= '/admin' + currentPath === href ? 'bg-olive-800 text-white font-semibold' : 'hover:bg-white/5' %>"><%= label %></a>
-          <% }) %>
-        </div>
-
-        <div>
-          <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Practice Hub</div>
-          <a href="/admin/practice" class="block px-3 py-2 rounded-lg <%= currentPath.startsWith('/practice') ? 'bg-olive-800 text-white font-semibold' : 'hover:bg-white/5' %>">📝 Weekly Practice Sets</a>
-        </div>
-
-        <div>
-          <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Engagement & Media</div>
-          <a href="/admin/inquiries" class="block px-3 py-2 rounded-lg <%= currentPath.startsWith('/inquiries') ? 'bg-olive-800 text-white font-semibold' : 'hover:bg-white/5' %>">📩 Student Inquiries</a>
-          <a href="/admin/media" class="block px-3 py-2 rounded-lg <%= currentPath.startsWith('/media') ? 'bg-olive-800 text-white font-semibold' : 'hover:bg-white/5' %>">🗂️ Media Library</a>
-        </div>
-
-        <div>
-          <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Administration</div>
-          <a href="/admin/settings" class="block px-3 py-2 rounded-lg <%= currentPath === '/settings' ? 'bg-olive-800 text-white font-semibold' : 'hover:bg-white/5' %>">⚙️ Site Settings</a>
-          <a href="/admin/profile" class="block px-3 py-2 rounded-lg <%= currentPath === '/profile' ? 'bg-olive-800 text-white font-semibold' : 'hover:bg-white/5' %>">👤 Profile & Password</a>
-        </div>
+        <!-- Secondary CMS Modules -->
+        <div class="px-3 pt-5 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-forest-400">MORE CONTENT</div>
+        <% [
+          ['/admin/packages', 'Packages & hostel'],
+          ['/admin/notices', 'Notices & guides'],
+          ['/admin/instructors', 'Instructors'],
+          ['/admin/why-choose-us', 'Why choose us'],
+          ['/admin/faqs', 'FAQs']
+        ].forEach(([href, label]) => {
+          const active = ('/admin' + currentPath) === href;
+        %>
+          <a href="<%= href %>"
+             class="block px-3 py-1.5 rounded-lg text-xs transition <%= active ? 'bg-forest-700/80 text-white font-semibold' : 'text-forest-300 hover:bg-forest-800 hover:text-white' %>">
+            <%= label %>
+          </a>
+        <% }) %>
       </nav>
 
-      <div class="p-3 border-t border-white/10 space-y-2">
-        <a href="/" target="_blank" class="block text-center py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold text-white">↗ View Public Site</a>
-        <form method="POST" action="/admin/logout">
-          <button type="submit" class="w-full py-2 rounded-lg bg-red-600/80 hover:bg-red-600 text-xs font-semibold text-white">Logout</button>
-        </form>
+      <!-- Bottom Pinned "Staff only" Box (matches Image 1) -->
+      <div class="p-3">
+        <div class="rounded-xl bg-forest-800 border border-forest-700/60 p-3.5">
+          <div class="text-xs font-bold text-white">Staff only</div>
+          <div class="text-[11px] text-forest-300 mt-0.5">Manage website content</div>
+        </div>
       </div>
     </aside>
 
-    <!-- Main Content -->
+    <!-- Main Workspace Area -->
     <div class="flex-1 flex flex-col min-w-0">
-      <header class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between">
-        <h1 class="font-bold text-slate-900 text-base sm:text-lg truncate"><%= title.replace(' — GurkhaYouth Admin', '') %></h1>
-        <div class="flex items-center gap-3 text-xs sm:text-sm">
-          <span class="text-slate-600 hidden sm:inline">Signed in as <strong><%= admin?.fullName || admin?.email %></strong></span>
-          <a href="/" target="_blank" class="md:hidden px-3 py-1.5 rounded bg-olive-800 text-white text-xs">Site</a>
+      <!-- Top Breadcrumb Header (matches Image 1) -->
+      <header class="h-14 bg-white border-b border-cream-300 px-6 lg:px-8 flex items-center justify-between">
+        <div class="text-xs sm:text-sm text-slate-500 flex items-center gap-2">
+          <span>Workspace</span>
+          <span class="text-slate-300">/</span>
+          <span class="font-semibold text-slate-800"><%= typeof breadcrumb !== 'undefined' ? breadcrumb : title.replace(' — GurkhaYouth Admin', '') %></span>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <a href="/" target="_blank"
+             class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-cream-300 bg-white hover:bg-cream-100 text-xs font-semibold text-slate-800 transition">
+            View website <span class="text-slate-400">↗</span>
+          </a>
+
+          <div class="relative group">
+            <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-forest-50 hover:bg-forest-100 border border-forest-200 text-xs font-semibold text-forest-900">
+              <span>Admin</span><span class="text-[10px]">▾</span>
+            </button>
+            <div class="hidden group-hover:block absolute right-0 mt-1 w-44 bg-white rounded-xl shadow-lg border border-cream-300 py-1.5 z-50 text-xs">
+              <div class="px-3 py-1.5 border-b border-cream-200 text-slate-500 truncate"><%= admin?.email %></div>
+              <a href="/admin/profile" class="block px-3 py-2 text-slate-700 hover:bg-cream-100">Profile &amp; Password</a>
+              <form method="POST" action="/admin/logout">
+                <button type="submit" class="w-full text-left px-3 py-2 text-crimson-600 font-semibold hover:bg-crimson-50">Sign out</button>
+              </form>
+            </div>
+          </div>
         </div>
       </header>
 
-      <main class="p-4 sm:p-6 lg:p-8 flex-1">
+      <!-- Workspace Body -->
+      <main class="p-6 lg:p-8 flex-1 max-w-7xl w-full mx-auto">
         <% if (flashSuccess) { %>
           <div class="mb-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium">✅ <%= flashSuccess %></div>
         <% } %>
         <% if (flashError) { %>
-          <div class="mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium">⚠️ <%= flashError %></div>
+          <div class="mb-5 p-3.5 rounded-xl bg-crimson-50 border border-crimson-200 text-crimson-700 text-sm font-medium">⚠️ <%= flashError %></div>
         <% } %>
         <%- body %>
       </main>

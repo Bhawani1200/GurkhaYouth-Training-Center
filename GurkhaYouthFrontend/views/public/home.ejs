@@ -1,349 +1,285 @@
-<!-- 1. Split Hero Section -->
-<section class="bg-gradient-to-b from-olive-50/80 to-white border-b border-slate-100">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-    <!-- Left Column -->
-    <div class="lg:col-span-6 space-y-6">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-olive-100 text-olive-900 text-xs font-bold tracking-wide">
-        <span class="w-2 h-2 rounded-full bg-gold-500"></span>
-        <span><%= settings.heroKicker || '#1 Pre-Recruitment Training Center in Nepal' %></span>
+<!-- 1. Full-Bleed Atmospheric Hero Carousel (matches mockup) -->
+<section class="relative bg-forest-950 overflow-hidden min-h-[540px] lg:min-h-[600px] flex items-center">
+  <% const slides = (heroSlides && heroSlides.length) ? heroSlides : [
+    {
+      title: 'Your next chapter starts here.',
+      subtitle: '01 / THE PREPARATION HUB',
+      caption: 'Prepare for the British Army or Singapore Police with practice papers, structured guidance, and a community that understands the journey.',
+      imageUrl: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1800&q=85',
+      ctaText: 'Explore practice papers',
+      ctaLink: '/practice'
+    }
+  ]; %>
+
+  <!-- Background Slides -->
+  <% slides.forEach((slide, i) => { %>
+    <div data-hero-slide class="absolute inset-0 transition-opacity duration-700 <%= i === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none' %>">
+      <img src="<%= slide.imageUrl %>" alt="<%= slide.title %>" class="w-full h-full object-cover object-center" />
+      <div class="absolute inset-0 bg-gradient-to-r from-forest-950/90 via-forest-950/65 to-forest-950/20"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-forest-950/75 via-transparent to-transparent"></div>
+    </div>
+  <% }) %>
+
+  <!-- Foreground Content -->
+  <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+    <div class="max-w-xl space-y-6">
+      <div class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-[11px] font-bold uppercase tracking-widest text-cream-200">
+        01 / THE PREPARATION HUB
       </div>
-      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
-        <%= settings.heroHeadline || 'Train with Discipline for British Army & Singapore Police Selection' %>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.08]">
+        Your next chapter starts here.
       </h1>
-      <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-        <%= settings.heroSubheadline %>
+      <p class="text-sm sm:text-base text-forest-100/90 leading-relaxed max-w-md">
+        Prepare for the British Army or Singapore Police with practice papers, structured guidance, and a community that understands the journey.
       </p>
-
-      <!-- 2 Dynamic Stat Counters -->
-      <div class="grid grid-cols-2 gap-4 max-w-md pt-1">
-        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-          <div class="text-2xl sm:text-3xl font-extrabold text-olive-800"><%= settings.statTraineesCount || 1480 %>+</div>
-          <div class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5"><%= settings.statTraineesLabel || 'Trainees Trained' %></div>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-          <div class="text-2xl sm:text-3xl font-extrabold text-gold-600"><%= settings.statSelectionsCount || 342 %>+</div>
-          <div class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5"><%= settings.statSelectionsLabel || 'Final Selections' %></div>
-        </div>
-      </div>
-
-      <!-- Dual CTAs -->
-      <div class="flex flex-wrap items-center gap-3 pt-2">
-        <a href="#programs-section" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-olive-800 hover:bg-olive-900 text-white font-semibold text-sm shadow-md transition">
-          Explore Programs →
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a href="/practice" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-crimson-600 hover:bg-crimson-700 text-white font-semibold text-sm shadow-md transition">
+          Explore practice papers <span aria-hidden="true">→</span>
         </a>
-        <a href="<%= settings.whatsappCommunityUrl || '/contact' %>" target="_blank"
-           class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border-2 border-emerald-600 font-semibold text-sm transition">
-          💬 Join WhatsApp Community
+        <a href="#services" class="inline-flex items-center px-5 py-3 rounded-lg bg-forest-950/50 hover:bg-forest-950/80 text-white border border-white/25 font-semibold text-sm backdrop-blur-sm transition">
+          View services
         </a>
       </div>
     </div>
 
-    <!-- Right Column: Auto-Playing Hero Photo Carousel -->
-    <div class="lg:col-span-6">
-      <div class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 aspect-[4/3] bg-olive-950">
-        <% (heroSlides || []).forEach((slide, i) => { %>
-          <div data-hero-slide class="absolute inset-0 transition-opacity duration-700 <%= i === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none' %>">
-            <img src="<%= slide.imageUrl %>" alt="<%= slide.title %>" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-olive-950/90 via-olive-950/25 to-transparent"></div>
-            <div class="absolute bottom-0 inset-x-0 p-6 text-white">
-              <% if (slide.subtitle) { %>
-                <span class="inline-block text-[11px] uppercase tracking-wider font-bold text-gold-400 mb-1"><%= slide.subtitle %></span>
-              <% } %>
-              <h2 class="text-xl sm:text-2xl font-bold leading-snug"><%= slide.title %></h2>
-              <% if (slide.caption) { %>
-                <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2"><%= slide.caption %></p>
-              <% } %>
-            </div>
-          </div>
-        <% }) %>
-
-        <!-- Carousel Prev/Next -->
-        <button id="hero-prev" type="button" aria-label="Previous slide" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center">‹</button>
-        <button id="hero-next" type="button" aria-label="Next slide" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center">›</button>
-
-        <!-- Dot Indicators -->
-        <div class="absolute top-4 right-4 flex items-center gap-1.5">
-          <% (heroSlides || []).forEach((_, i) => { %>
-            <button data-hero-dot type="button" class="h-2 rounded-full transition-all <%= i === 0 ? 'bg-gold-400 w-6' : 'bg-white/50 w-2' %>"></button>
+    <!-- Bottom Carousel Indicator & Prev/Next Controls -->
+    <div class="mt-14 pt-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span id="hero-counter" class="text-xs font-mono font-semibold text-white/80 tracking-wider">01 / <%= String(slides.length).padStart(2, '0') %></span>
+        <div class="flex items-center gap-1.5">
+          <% slides.forEach((_, i) => { %>
+            <button data-hero-dot type="button" aria-label="Slide <%= i + 1 %>"
+                    class="h-1 rounded-full transition-all <%= i === 0 ? 'bg-white w-8' : 'bg-white/35 w-3' %>"></button>
           <% }) %>
         </div>
       </div>
+      <div class="flex items-center gap-2">
+        <button id="hero-prev" type="button" aria-label="Previous slide"
+                class="w-9 h-9 rounded-lg bg-forest-950/60 hover:bg-forest-950 border border-white/20 text-white flex items-center justify-center transition">←</button>
+        <button id="hero-next" type="button" aria-label="Next slide"
+                class="w-9 h-9 rounded-lg bg-forest-950/60 hover:bg-forest-950 border border-white/20 text-white flex items-center justify-center transition">→</button>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 2. Trust / Highlights Marquee -->
-<section class="bg-olive-900 text-white py-3.5 overflow-hidden border-y border-olive-800">
-  <div class="animate-marquee flex items-center gap-10 whitespace-nowrap">
-    <% const doubledMarquee = [...(marqueeItems || []), ...(marqueeItems || [])]; %>
-    <% doubledMarquee.forEach(item => { %>
-      <span class="inline-flex items-center gap-2.5 text-sm font-medium text-olive-100">
-        <span class="text-gold-400">★</span>
-        <span><%= item.label %></span>
-      </span>
-    <% }) %>
-  </div>
-</section>
-
-<!-- 3. Filterable Training Programs Grid -->
-<section id="programs-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-    <div>
-      <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Structured Training Tracks</span>
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Explore Our Training Programs</h2>
-    </div>
-    <a href="/programs" class="text-sm font-semibold text-olive-800 hover:underline">View Full Catalog →</a>
-  </div>
-
-  <!-- Status Tabs & Search -->
-  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
-    <div class="flex flex-wrap gap-2">
-      <button type="button" data-status-tab="ALL" class="px-4 py-2 rounded-lg text-sm font-semibold bg-olive-800 text-white transition">All Programs</button>
-      <button type="button" data-status-tab="ONGOING" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Ongoing Batches</button>
-      <button type="button" data-status-tab="UPCOMING" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Upcoming Intakes</button>
-    </div>
-    <div class="relative w-full lg:w-80">
-      <input id="program-search" type="search" placeholder="Search programs (e.g. Doko, SPF, Math)..."
-             class="w-full rounded-xl border border-slate-300 pl-4 pr-10 py-2.5 text-sm focus:border-olive-700 focus:outline-none" />
-      <span class="absolute right-3.5 top-2.5 text-slate-400">🔍</span>
-    </div>
-  </div>
-
-  <!-- Category Filter Chips with Counts -->
-  <%
-    const categories = ['All', 'British Army', 'Singapore Police Force', 'Physical Training', 'Academic & Math', 'Interview & English', 'Pre-Medical'];
-    const allProgs = programs || [];
-  %>
-  <div class="flex flex-wrap gap-2 mb-8">
-    <% categories.forEach((cat, idx) => {
-      const count = cat === 'All' ? allProgs.length : allProgs.filter(p => p.category === cat).length;
-    %>
-      <button type="button" data-category-chip="<%= cat === 'All' ? 'ALL' : cat %>"
-              class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition <%= idx === 0 ? 'bg-olive-800 text-white border-olive-800' : 'bg-white text-slate-700 border-slate-200 hover:border-olive-500' %>">
-        <%= cat %> <span class="opacity-75 ml-1">(<%= count %>)</span>
-      </button>
-    <% }) %>
-  </div>
-
-  <!-- Programs Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    <% allProgs.forEach(p => { %>
-      <article data-program-card data-status="<%= p.batchStatus %>" data-category="<%= p.category %>"
-               data-search="<%= p.title %> <%= p.category %> <%= p.shortDescription %>"
-               class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
-        <div class="relative h-48 bg-slate-100 overflow-hidden">
-          <img src="<%= p.thumbnailUrl || 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80' %>"
-               alt="<%= p.title %>" class="w-full h-full object-cover" />
-          <div class="absolute top-3 left-3 flex gap-1.5">
-            <span class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase <%= p.batchStatus === 'ONGOING' ? 'bg-emerald-600 text-white' : 'bg-gold-500 text-olive-950' %>">
-              <%= p.batchStatus %>
-            </span>
-            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-olive-950/80 text-white"><%= p.category %></span>
-          </div>
-        </div>
-        <div class="p-5 flex-1 flex flex-col">
-          <h3 class="font-bold text-lg text-slate-900 leading-snug"><%= p.title %></h3>
-          <p class="text-sm text-slate-600 mt-2 line-clamp-3 flex-1"><%= p.shortDescription %></p>
-          <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-            <span>⏱ <strong><%= p.duration %></strong></span>
-            <span class="font-bold text-olive-800"><%= p.feeLabel %></span>
-          </div>
-          <div class="mt-4 flex items-center gap-2">
-            <a href="/programs/<%= p.slug %>" class="flex-1 text-center py-2.5 rounded-lg bg-olive-800 hover:bg-olive-900 text-white text-sm font-semibold transition">View Details</a>
-            <button type="button" data-open-consultation class="px-3.5 py-2.5 rounded-lg border border-olive-200 text-olive-800 hover:bg-olive-50 text-sm font-semibold transition">Inquire</button>
-          </div>
-        </div>
-      </article>
-    <% }) %>
-  </div>
-  <div id="programs-empty" class="hidden text-center py-12 text-slate-500">No training programs match your current filter.</div>
-</section>
-
-<!-- 4. Why Choose GurkhaYouth (5-Card Pillar Grid) -->
-<section class="bg-slate-50 border-y border-slate-200/80 py-16">
+<!-- 2. Section 01 / SERVICES — "A plan for every step" -->
+<section id="services" class="bg-cream-100 py-16 lg:py-20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-12">
-      <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Built on Military Discipline</span>
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Why Choose GurkhaYouth?</h2>
-      <p class="text-slate-600 mt-2 text-sm sm:text-base">Everything a 18–21 candidate needs under one roof in Pokhara—physical, academic, interview, and hostel care.</p>
+    <div class="mb-10">
+      <div class="text-[11px] font-bold uppercase tracking-widest text-crimson-600 mb-2">01 / SERVICES</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">A plan for every step</h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-1.5">Build the skills, habits, and confidence you need before applying.</p>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-      <% const iconMap = { shield: '🛡️', dumbbell: '🏋️', clipboard: '📋', home: '🏠', heart: '❤️' }; %>
-      <% (whyChooseUs || []).forEach(item => { %>
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-olive-400 transition">
-          <div class="w-12 h-12 rounded-xl bg-olive-50 text-2xl flex items-center justify-center mb-4">
-            <%= iconMap[item.iconName] || '🎖️' %>
-          </div>
-          <h3 class="font-bold text-slate-900 text-base mb-2"><%= item.title %></h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed"><%= item.description %></p>
-        </div>
-      <% }) %>
-    </div>
-  </div>
-</section>
 
-<!-- 5. Featured Weekly Practice Callout -->
-<% if (latestPracticeSet) { %>
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-  <div class="rounded-3xl bg-gradient-to-r from-olive-900 via-olive-800 to-olive-900 text-white p-8 sm:p-10 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-    <div class="space-y-3 max-w-2xl">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-300 text-xs font-bold uppercase">
-        <span>📝 Free Weekly Practice Hub — Week <%= latestPracticeSet.weekNumber %></span>
-      </div>
-      <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight"><%= latestPracticeSet.title %></h2>
-      <p class="text-olive-100 text-sm sm:text-base"><%= latestPracticeSet.description %></p>
-      <div class="flex flex-wrap gap-4 text-xs text-olive-200 pt-1">
-        <span>⏱ <%= latestPracticeSet.durationMinutes %> Minutes</span>
-        <span>📚 <%= latestPracticeSet.category %></span>
-        <span>🔓 <%= latestPracticeSet.answersUnlocked ? 'Answers Unlocked' : 'Answers Unlock ' + formatDate(latestPracticeSet.answerReleaseAt, 'MMM D, YYYY') %></span>
-      </div>
-    </div>
-    <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-      <a href="/practice/<%= latestPracticeSet.slug %>" class="px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-olive-950 font-bold text-sm text-center shadow-lg transition">
-        Start This Week's Set →
-      </a>
-      <a href="/practice" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm text-center transition">
-        Browse All Weeks
-      </a>
-    </div>
-  </div>
-</section>
-<% } %>
-
-<!-- 6. Training Guides & Recruitment Notices (3-Column Row) -->
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-  <div class="flex items-end justify-between mb-8">
-    <div>
-      <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Stay Informed</span>
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Training Guides & Recruitment Notices</h2>
-    </div>
-    <a href="/notices" class="text-sm font-semibold text-olive-800 hover:underline">All Notices →</a>
-  </div>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-    <% (notices || []).forEach(n => { %>
-      <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-        <img src="<%= n.thumbnailUrl || 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80' %>"
-             alt="<%= n.title %>" class="h-44 w-full object-cover" />
-        <div class="p-5 flex-1 flex flex-col">
-          <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
-            <span class="px-2 py-0.5 rounded bg-olive-50 text-olive-800 font-semibold"><%= n.category %></span>
-            <span><%= formatDate(n.publishedAt) %></span>
+    <%
+      const servicePillars = [
+        {
+          icon: '📖',
+          title: 'Exam preparation',
+          desc: 'Build your English, maths, and reasoning skills with focused exercises and timed mock papers.',
+          href: '/programs'
+        },
+        {
+          icon: '💓',
+          title: 'Fitness preparation',
+          desc: 'Build a routine for conditioning, doko carry, recovery, and tracking your 2.4km progress.',
+          href: '/programs'
+        },
+        {
+          icon: '📋',
+          title: 'Application guidance',
+          desc: 'Get help organising documents, planning your timeline, and preparing for board interviews.',
+          href: '/selection-guide'
+        }
+      ];
+    %>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <% servicePillars.forEach(s => { %>
+        <div class="bg-white rounded-xl border border-cream-300 p-6 shadow-sm hover:shadow-md hover:border-cream-400 transition flex flex-col">
+          <div class="w-9 h-9 rounded-lg bg-crimson-50 border border-crimson-100 text-crimson-600 flex items-center justify-center text-base mb-5">
+            <%= s.icon %>
           </div>
-          <h3 class="font-bold text-slate-900 text-base leading-snug"><%= n.title %></h3>
-          <p class="text-sm text-slate-600 mt-2 line-clamp-3 flex-1"><%= n.excerpt %></p>
-          <a href="/notices/<%= n.slug %>" class="mt-4 inline-flex items-center text-sm font-semibold text-olive-800 hover:text-gold-600">
-            Read article →
+          <h3 class="font-bold text-slate-900 text-lg"><%= s.title %></h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed flex-1"><%= s.desc %></p>
+          <a href="<%= s.href %>" class="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-crimson-600 hover:text-crimson-700">
+            Learn more <span aria-hidden="true">→</span>
           </a>
         </div>
-      </article>
-    <% }) %>
+      <% }) %>
+    </div>
   </div>
 </section>
 
-<!-- 7. Success Stories & Community Feedback -->
-<section class="bg-olive-50/60 border-y border-slate-200 py-16">
+<!-- 3. Section 02 / PRACTICE PAPERS — "Choose your practice track" (Deep Forest Green Band) -->
+<section class="bg-forest-900 text-white py-16 lg:py-20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-end justify-between mb-10">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Proven Results</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Success Stories & Community Feedback</h2>
-      </div>
-      <a href="/success-stories" class="text-sm font-semibold text-olive-800 hover:underline">See All Stories →</a>
+    <div class="mb-10">
+      <div class="text-[11px] font-bold uppercase tracking-widest text-crimson-400 mb-2">02 / PRACTICE PAPERS</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Choose your practice track</h2>
+      <p class="text-sm sm:text-base text-forest-200 mt-1.5">Try independent sample papers for your chosen pathway. These are not official recruitment exams.</p>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <% (successStories || []).slice(0, 4).forEach(s => { %>
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col">
-          <div class="text-gold-500 text-sm tracking-widest mb-3"><%= '★'.repeat(s.rating || 5) %></div>
-          <p class="text-sm text-slate-700 leading-relaxed flex-1">"<%= s.testimonial %>"</p>
-          <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-100">
-            <img src="<%= s.photoUrl || 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80' %>"
-                 alt="<%= s.personName %>" class="w-11 h-11 rounded-full object-cover border border-slate-200" />
-            <div>
-              <div class="font-bold text-sm text-slate-900"><%= s.personName %></div>
-              <div class="text-xs text-olive-700 font-medium"><%= s.roleTag %></div>
-            </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Track 01: British Army -->
+      <div class="bg-white text-slate-900 rounded-xl p-6 sm:p-7 shadow-lg flex flex-col">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-crimson-600">TRACK 01 &nbsp;|&nbsp; SAMPLE PAPER</div>
+        <h3 class="text-2xl font-extrabold text-slate-900 mt-2">British Army</h3>
+        <p class="text-sm text-slate-600 mt-1">English comprehension, arithmetic, and numerical reasoning.</p>
+
+        <div class="mt-5 p-4 rounded-lg bg-cream-100 border border-cream-300 text-xs sm:text-sm text-slate-800 space-y-2 flex-1">
+          <p class="font-semibold">1. A 10 km walk takes 2 hours at a steady pace. How far do you walk in 45 minutes?</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 font-medium pt-1">
+            <span>2.5 km</span><span>|</span><span>3.75 km</span><span>|</span><span>4.5 km</span><span>|</span><span>5.0 km</span>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <a href="/practice?track=BRITISH_ARMY" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-crimson-600 hover:bg-crimson-700 text-white font-semibold text-xs sm:text-sm transition">
+            Start practice <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Track 02: Singapore Police -->
+      <div class="bg-white text-slate-900 rounded-xl p-6 sm:p-7 shadow-lg flex flex-col">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-crimson-600">TRACK 02 &nbsp;|&nbsp; SAMPLE PAPER</div>
+        <h3 class="text-2xl font-extrabold text-slate-900 mt-2">Singapore Police</h3>
+        <p class="text-sm text-slate-600 mt-1">English comprehension, logical reasoning, and basic numeracy.</p>
+
+        <div class="mt-5 p-4 rounded-lg bg-cream-100 border border-cream-300 text-xs sm:text-sm text-slate-800 space-y-2 flex-1">
+          <p class="font-semibold">1. What comes next in the sequence: 4, 8, 16, 32, ...?</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 font-medium pt-1">
+            <span>48</span><span>|</span><span>56</span><span>|</span><span>64</span><span>|</span><span>72</span>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <a href="/practice?track=SINGAPORE_POLICE" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-crimson-600 hover:bg-crimson-700 text-white font-semibold text-xs sm:text-sm transition">
+            Start practice <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Section 03 / GALLERY — "A look at the journey" -->
+<section class="bg-cream-100 py-16 lg:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-end justify-between gap-4 mb-10">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-widest text-crimson-600 mb-2">03 / GALLERY</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">A look at the journey</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1.5">See how candidates study, train, and support each other.</p>
+      </div>
+      <a href="/gallery" class="hidden sm:inline-flex text-xs font-semibold text-crimson-600 hover:underline">View all photos →</a>
+    </div>
+
+    <%
+      const galleryCards = (galleryPreview && galleryPreview.length >= 3)
+        ? galleryPreview.slice(0, 3).map((g, idx) => ({
+            tag: ['EXAM PREPARATION', 'FITNESS PREPARATION', 'APPLICATION GUIDANCE'][idx % 3],
+            title: g.title,
+            img: g.fileUrl,
+            caption: g.description || g.title
+          }))
+        : [
+            { tag: 'EXAM PREPARATION', title: 'Group study', img: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80', caption: 'Group study session' },
+            { tag: 'FITNESS PREPARATION', title: 'Morning conditioning', img: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=900&q=80', caption: 'Morning hill conditioning' },
+            { tag: 'APPLICATION GUIDANCE', title: 'Peer mentoring', img: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80', caption: 'Peer mentoring & interview prep' }
+          ];
+    %>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <% galleryCards.forEach(item => { %>
+        <button type="button" data-lightbox-src="<%= item.img %>" data-lightbox-caption="<%= item.title %> — <%= item.caption %>"
+                class="group text-left">
+          <div class="rounded-xl overflow-hidden border border-cream-300 aspect-[16/10] bg-cream-200 shadow-sm">
+            <img src="<%= item.img %>" alt="<%= item.title %>" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          </div>
+          <div class="mt-3 text-[10px] font-bold uppercase tracking-widest text-crimson-600"><%= item.tag %></div>
+          <div class="font-bold text-slate-900 text-base mt-0.5"><%= item.title %></div>
+        </button>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Section 04 / SUCCESS STORIES — "Our success stories" -->
+<section class="bg-white py-16 lg:py-20 border-t border-cream-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-end justify-between gap-4 mb-10">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-widest text-crimson-600 mb-2">04 / SUCCESS STORIES</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Our success stories</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1.5">Illustrative stories about the progress candidates make while preparing.</p>
+      </div>
+      <a href="/success-stories" class="hidden sm:inline-flex text-xs font-semibold text-crimson-600 hover:underline">All stories →</a>
+    </div>
+
+    <%
+      const storyCards = [
+        {
+          num: '01',
+          tag: 'BRITISH ARMY PATHWAY',
+          title: 'From guessing to checking every answer',
+          body: 'A candidate builds a weekly routine around untimed maths drills, then moves to timed papers once accuracy feels familiar.',
+          takeaway: 'Build accuracy before adding a timer.'
+        },
+        {
+          num: '02',
+          tag: 'SINGAPORE POLICE PATHWAY',
+          title: 'A study group makes practice stick',
+          body: 'Candidates meet weekly to compare answers and explain their reasoning. After each session, they pick one topic to revisit.',
+          takeaway: 'Explain why an answer works.'
+        },
+        {
+          num: '03',
+          tag: 'APPLICATION GUIDANCE',
+          title: 'An interview answer finds its focus',
+          body: 'A candidate practises aloud twice a week, then revises each answer to focus on one specific, honest example.',
+          takeaway: 'Use one clear example per answer.'
+        }
+      ];
+    %>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <% storyCards.forEach(st => { %>
+        <article class="bg-cream-100 rounded-xl border border-cream-300 p-6 flex flex-col">
+          <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest mb-3">
+            <span class="text-crimson-600"><%= st.tag %></span>
+            <span class="text-slate-400 font-mono"><%= st.num %></span>
+          </div>
+          <h3 class="font-bold text-slate-900 text-lg leading-snug"><%= st.title %></h3>
+          <p class="text-sm text-slate-600 mt-2.5 leading-relaxed flex-1"><%= st.body %></p>
+          <div class="mt-5 pt-4 border-t border-cream-300">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">TAKEAWAY</div>
+            <div class="text-xs font-bold text-slate-800 mt-1"><%= st.takeaway %></div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Section 05 / TESTIMONIALS — "In their own words" -->
+<section class="bg-cream-200/70 py-16 lg:py-20 border-t border-cream-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-10">
+      <div class="text-[11px] font-bold uppercase tracking-widest text-crimson-600 mb-2">05 / TESTIMONIALS</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">In their own words</h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-1.5">Hear directly from trainees and families preparing with GurkhaYouth.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <% (successStories || []).slice(0, 3).forEach(s => { %>
+        <div class="bg-white rounded-xl border border-cream-300 p-6 shadow-sm flex flex-col">
+          <div class="text-crimson-600 text-3xl font-serif leading-none mb-3">“</div>
+          <p class="text-sm text-slate-800 font-medium leading-relaxed flex-1"><%= s.testimonial %></p>
+          <div class="mt-5 pt-3 border-t border-cream-200 text-xs text-slate-500 font-medium">
+            <strong class="text-slate-800"><%= s.personName %></strong> — <%= s.roleTag %>
           </div>
         </div>
       <% }) %>
     </div>
-  </div>
-</section>
-
-<!-- 8. Infinite Horizontal Gallery Strip -->
-<section class="py-14 overflow-hidden">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end justify-between mb-6">
-    <div>
-      <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Inside Our Campus</span>
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Daily Training in Action</h2>
-    </div>
-    <a href="/gallery" class="text-sm font-semibold text-olive-800 hover:underline">Full Gallery →</a>
-  </div>
-  <div class="animate-gallery-strip flex gap-4 px-4">
-    <% const gList = [...(galleryPreview || []), ...(galleryPreview || [])]; %>
-    <% gList.forEach(img => { %>
-      <button type="button" data-lightbox-src="<%= img.fileUrl %>" data-lightbox-caption="<%= img.title %> — <%= img.description || '' %>"
-              class="shrink-0 w-72 h-48 rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:scale-[1.02] transition text-left relative group">
-        <img src="<%= img.fileUrl %>" alt="<%= img.title %>" class="w-full h-full object-cover" />
-        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3 text-white text-xs font-semibold">
-          <%= img.title %>
-        </div>
-      </button>
-    <% }) %>
-  </div>
-</section>
-
-<!-- 9. Categorized Tabbed FAQ Accordion -->
-<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-  <div class="text-center mb-8">
-    <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Got Questions?</span>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Frequently Asked Questions</h2>
-  </div>
-
-  <% const faqCats = ['General', 'Eligibility & Age', 'Physical & Medical', 'Fees & Hostel', 'Weekly Practice']; %>
-  <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-    <div class="flex flex-wrap gap-2">
-      <% faqCats.forEach((cat, idx) => { %>
-        <button type="button" data-faq-tab="<%= cat %>"
-                class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition <%= idx === 0 ? 'bg-olive-800 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' %>">
-          <%= cat %>
-        </button>
-      <% }) %>
-    </div>
-    <button type="button" id="faq-collapse-all" class="text-xs font-semibold text-slate-500 hover:text-olive-800 underline">Collapse all</button>
-  </div>
-
-  <div class="space-y-3">
-    <% (faqs || []).forEach(f => { %>
-      <div data-faq-item data-faq-category="<%= f.category %>" class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" data-faq-toggle class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-slate-900 text-sm sm:text-base hover:bg-slate-50">
-          <span><%= f.question %></span>
-          <span data-faq-chevron class="text-olive-800 transition-transform">▾</span>
-        </button>
-        <div data-faq-panel class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-          <%= f.answer %>
-        </div>
-      </div>
-    <% }) %>
-  </div>
-
-  <div class="mt-8 text-center text-sm text-slate-600">
-    Still stuck? <a href="/contact" class="font-bold text-olive-800 underline">Contact Us</a> or
-    <button type="button" data-open-consultation class="font-bold text-gold-600 underline">Book a Free Consultation</button>.
-  </div>
-</section>
-
-<!-- 10. Install Web App (PWA) Banner -->
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
-  <div class="rounded-2xl bg-slate-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-slate-800">
-    <div class="flex items-center gap-4">
-      <div class="w-12 h-12 rounded-xl bg-olive-800 border-2 border-gold-500 flex items-center justify-center font-extrabold text-lg shrink-0">GY</div>
-      <div>
-        <h3 class="font-bold text-lg"><%= settings.pwaBannerTitle || 'Install GurkhaYouth Web App' %></h3>
-        <p class="text-xs sm:text-sm text-slate-300 mt-0.5"><%= settings.pwaBannerSubtitle %></p>
-      </div>
-    </div>
-    <button id="pwa-install-btn" type="button" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-olive-950 font-bold text-sm shrink-0 transition">
-      📲 Install App
-    </button>
   </div>
 </section>

@@ -51,15 +51,46 @@ router.use((req, res, next) => {
 // ==================== DASHBOARD ====================
 router.get('/', async (req, res) => {
   try {
-    const resp = await adminRequest(req, res, { method: 'GET', url: '/admin/dashboard' });
+    const [dashResp, slidesResp, progsResp, setsResp, storiesResp] = await Promise.all([
+      adminRequest(req, res, { method: 'GET', url: '/admin/dashboard' }),
+      adminRequest(req, res, { method: 'GET', url: '/admin/hero-slides' }).catch(() => ({ data: { data: [] } })),
+      adminRequest(req, res, { method: 'GET', url: '/admin/programs' }).catch(() => ({ data: { data: [] } })),
+      adminRequest(req, res, { method: 'GET', url: '/admin/practice-sets' }).catch(() => ({ data: { data: [] } })),
+      adminRequest(req, res, { method: 'GET', url: '/admin/success-stories' }).catch(() => ({ data: { data: [] } }))
+    ]);
+
+    const stats = dashResp.data.data;
+    const slides = slidesResp.data.data || [];
+    const progs = progsResp.data.data || [];
+    const sets = setsResp.data.data || [];
+    const stories = storiesResp.data.data || [];
+
+    const recentContent = [];
+    if (slides[0]) recentContent.push({ title: slides[0].title, type: 'Carousel', status: slides[0].active ? 'Published' : 'Draft', updatedAt: slides[0].updatedAt, editUrl: '/admin/hero-slides' });
+    if (progs[0]) recentContent.push({ title: progs[0].title, type: 'Service', status: progs[0].archived ? 'Draft' : 'Published', updatedAt: progs[0].updatedAt, editUrl: '/admin/programs' });
+    if (sets[0]) recentContent.push({ title: sets[0].title, type: 'Practice paper', status: sets[0].status === 'PUBLISHED' ? 'Published' : 'Draft', updatedAt: sets[0].updatedAt, editUrl: `/admin/practice/${sets[0].id}/questions` });
+    if (stats.recentUploads && stats.recentUploads[0]) recentContent.push({ title: stats.recentUploads[0].title, type: 'Gallery', status: 'Published', updatedAt: stats.recentUploads[0].updatedAt, editUrl: '/admin/media' });
+    if (stories[0]) recentContent.push({ title: `${stories[0].personName} — ${stories[0].roleTag}`, type: 'Story', status: stories[0].active ? 'Published' : 'Draft', updatedAt: stories[0].updatedAt, editUrl: '/admin/success-stories' });
+
+    const trackCounts = {
+      britishArmy: sets.filter(s => s.track === 'BRITISH_ARMY' || s.track === 'COMBINED').length,
+      singaporePolice: sets.filter(s => s.track === 'SINGAPORE_POLICE' || s.track === 'COMBINED').length
+    };
+
     res.render('admin/dashboard', {
-      title: 'Dashboard — GurkhaYouth Admin',
-      stats: resp.data.data
+      title: 'Overview — GurkhaYouth Admin',
+      breadcrumb: 'Overview',
+      stats,
+      recentContent,
+      trackCounts
     });
   } catch (err) {
     res.render('admin/dashboard', {
-      title: 'Dashboard — GurkhaYouth Admin',
+      title: 'Overview — GurkhaYouth Admin',
+      breadcrumb: 'Overview',
       stats: { totalPrograms: 0, activeBatches: 0, publishedPracticeSets: 0, totalInquiries: 0, unreadInquiries: 0, successStories: 0, mediaFiles: 0, recentInquiries: [], recentUploads: [] },
+      recentContent: [],
+      trackCounts: { britishArmy: 0, singaporePolice: 0 },
       flashError: err.response?.data?.message || 'Could not load dashboard metrics.'
     });
   }
