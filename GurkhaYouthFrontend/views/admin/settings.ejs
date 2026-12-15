@@ -1,0 +1,54 @@
+<form method="POST" action="/admin/settings" class="max-w-4xl bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+  <div>
+    <h2 class="text-lg font-extrabold text-slate-900 mb-3">General & Contact Information</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div><label class="block text-xs font-semibold text-slate-700 mb-1">Center Name</label><input name="centerName" value="<%= siteSettings.centerName || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div><label class="block text-xs font-semibold text-slate-700 mb-1">Primary Phone</label><input name="phone" value="<%= siteSettings.phone || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div><label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label><input name="email" value="<%= siteSettings.email || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div><label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Number (digits)</label><input name="whatsappNumber" value="<%= siteSettings.whatsappNumber || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-700 mb-1">Tagline</label><input name="tagline" value="<%= siteSettings.tagline || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-700 mb-1">Address</label><input name="address" value="<%= siteSettings.address || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Community URL</label><input name="whatsappCommunityUrl" value="<%= siteSettings.whatsappCommunityUrl || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+    </div>
+  </div>
+
+  <div class="border-t pt-6">
+    <h2 class="text-lg font-extrabold text-slate-900 mb-3">Top Ongoing Intake Banner</h2>
+    <label class="inline-flex items-center gap-2 text-sm font-semibold text-slate-800 mb-3">
+      <input type="checkbox" name="bannerEnabled" <%= siteSettings.bannerEnabled ? 'checked' : '' %> class="accent-olive-800 w-4 h-4" />
+      <span>Show Top Intake Banner</span>
+    </label>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-700 mb-1">Banner Text</label><input name="bannerText" value="<%= siteSettings.bannerText || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div><label class="block text-xs font-semibold text-slate-700 mb-1">Link Text</label><input name="bannerLinkText" value="<%= siteSettings.bannerLinkText || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div class="sm:col-span-3"><label class="block text-xs font-semibold text-slate-700 mb-1">Link URL</label><input name="bannerLinkUrl" value="<%= siteSettings.bannerLinkUrl || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+    </div>
+  </div>
+
+  <div class="border-t pt-6">
+    <h2 class="text-lg font-extrabold text-slate-900 mb-3">Hero Copy & Dynamic Stat Counters</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-700 mb-1">Hero Kicker</label><input name="heroKicker" value="<%= siteSettings.heroKicker || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-700 mb-1">Hero Headline</label><input name="heroHeadline" value="<%= siteSettings.heroHeadline || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-700 mb-1">Hero Subheadline</label><textarea name="heroSubheadline" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"><%= siteSettings.heroSubheadline || '' %></textarea></div>
+      <div><label class="block text-xs font-semibold text-slate-700 mb-1">Trainees Count</label><input name="statTraineesCount" type="number" value="<%= siteSettings.statTraineesCount || 0 %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div><label class="block text-xs font-semibold text-slate-700 mb-1">Trainees Label</label><input name="statTraineesLabel" value="<%= siteSettings.statTraineesLabel || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div><label class="block text-xs font-semibold text-slate-700 mb-1">Selections Count</label><input name="statSelectionsCount" type="number" value="<%= siteSettings.statSelectionsCount || 0 %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div><label class="block text-xs font-semibold text-slate-700 mb-1">Selections Label</label><input name="statSelectionsLabel" value="<%= siteSettings.statSelectionsLabel || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+    </div>
+  </div>
+
+  <div class="border-t pt-6">
+    <h2 class="text-lg font-extrabold text-slate-900 mb-3">PWA Banner & Social Links</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div><label class="block text-xs font-semibold text-slate-700 mb-1">PWA Banner Title</label><input name="pwaBannerTitle" value="<%= siteSettings.pwaBannerTitle || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div><label class="block text-xs font-semibold text-slate-700 mb-1">PWA Banner Subtitle</label><input name="pwaBannerSubtitle" value="<%= siteSettings.pwaBannerSubtitle || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div><label class="block text-xs font-semibold text-slate-700 mb-1">Facebook URL</label><input name="facebookUrl" value="<%= siteSettings.facebookUrl || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div><label class="block text-xs font-semibold text-slate-700 mb-1">Instagram URL</label><input name="instagramUrl" value="<%= siteSettings.instagramUrl || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div><label class="block text-xs font-semibold text-slate-700 mb-1">YouTube URL</label><input name="youtubeUrl" value="<%= siteSettings.youtubeUrl || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+      <div><label class="block text-xs font-semibold text-slate-700 mb-1">Google Maps Embed URL</label><input name="mapEmbedUrl" value="<%= siteSettings.mapEmbedUrl || '' %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
+    </div>
+  </div>
+
+  <button type="submit" class="px-8 py-3 rounded-xl bg-olive-800 hover:bg-olive-900 text-white font-bold text-sm">Save All Site Settings</button>
+</form>

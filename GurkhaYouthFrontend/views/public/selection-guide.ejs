@@ -1,0 +1,63 @@
+<section class="bg-olive-900 text-white py-12">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Official Recruitment Roadmap</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold mt-1">British Army & Singapore Police Selection Guide</h1>
+    <p class="text-olive-100 mt-2 max-w-3xl text-sm sm:text-base">Step-by-step eligibility, physical standards, medical expectations, and interview stages for Nepali youth aged 18–21.</p>
+  </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+  <!-- Mandatory Free Recruitment Disclaimer -->
+  <div class="p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950">
+    <h2 class="font-extrabold text-base mb-1">⚠️ Important Official Recruitment Notice</h2>
+    <p class="text-sm leading-relaxed">
+      <strong>GurkhaYouth</strong> is an independent private training center. Official British Army (Brigade of Gurkhas) and Singapore Police Force (Gurkha Contingent) recruitment is strictly <strong>FREE, FAIR, and TRANSPARENT</strong>. Never pay any broker or agent promising guaranteed selection.
+    </p>
+  </div>
+
+  <!-- Eligibility Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <h2 class="text-xl font-extrabold text-olive-900 mb-3">1. Basic Eligibility (Age & Education)</h2>
+      <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+        <li><strong>Nationality:</strong> Citizen of Nepal with valid Citizenship & Passport.</li>
+        <li><strong>Age:</strong> 18 to 21 years old on the official intake cutoff date.</li>
+        <li><strong>Education:</strong> Minimum SEE / Grade 10 pass with required grades in English & Mathematics.</li>
+        <li><strong>Character:</strong> Clean police/character record, no visible disqualifying tattoos.</li>
+      </ul>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <h2 class="text-xl font-extrabold text-olive-900 mb-3">2. Physical & Anthropometric Standards</h2>
+      <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+        <li><strong>Height & BMI:</strong> Minimum height ~158 cm (British Army) / ~160 cm (SPF) with healthy BMI (18–28).</li>
+        <li><strong>2.4km Timed Run:</strong> Target under 8 min 30 sec for competitive scoring.</li>
+        <li><strong>25kg Doko Carry:</strong> 5km uphill timed carry (target well under 46 minutes).</li>
+        <li><strong>Strength Events:</strong> Heaves (pull-ups), jerry can carry, medicine ball throw, mid-thigh pull, push-ups & sit-ups.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4 Selection Stages -->
+  <div>
+    <h2 class="text-2xl font-extrabold text-slate-900 mb-5">Selection Stages at a Glance</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <% [
+        { step: 'Stage 1', title: 'Online & Regional Registration', desc: 'Document verification, height/weight check, initial physical screening & basic medical.' },
+        { step: 'Stage 2', title: 'Written Examinations', desc: 'English comprehension/grammar, Mathematics problem solving, and IQ/reasoning tests.' },
+        { step: 'Stage 3', title: 'Central Selection (Pokhara)', desc: 'Full physical battery (2.4km, 25kg Doko Carry, strength drills) and comprehensive medical.' },
+        { step: 'Stage 4', title: 'Selection Board Interview', desc: 'Formal English interview assessing motivation, honesty, leadership, and resilience.' }
+      ].forEach(st => { %>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+          <span class="text-xs font-bold uppercase text-gold-600"><%= st.step %></span>
+          <h3 class="font-bold text-slate-900 mt-1 mb-2"><%= st.title %></h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed"><%= st.desc %></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="text-center pt-4">
+    <a href="/practice" class="inline-flex items-center px-6 py-3.5 rounded-xl bg-olive-800 hover:bg-olive-900 text-white font-bold text-sm mr-3">Try Free Weekly Practice →</a>
+    <button type="button" data-open-consultation class="inline-flex items-center px-6 py-3.5 rounded-xl border-2 border-olive-800 text-olive-900 font-bold text-sm hover:bg-olive-50">Book Free Baseline Check</button>
+  </div>
+</section>

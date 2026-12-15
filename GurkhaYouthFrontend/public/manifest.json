@@ -1,0 +1,22 @@
+{
+  "name": "GurkhaYouth Training Center",
+  "short_name": "GurkhaYouth",
+  "description": "Pre-Recruitment Training for British Army (Brigade of Gurkhas) & Singapore Police Force (Gurkha Contingent) + Weekly Practice Questions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1b4332",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+<section class="bg-olive-900 text-white py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Get In Touch</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold mt-1">Contact & Student Inquiry</h1>
+    <p class="text-olive-100 mt-2 max-w-2xl text-sm sm:text-base">Visit our Pokhara training ground or send us an inquiry for admissions, hostel availability, or a free physical & BMI baseline check.</p>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
+  <div class="lg:col-span-5 space-y-6">
+    <div class="bg-olive-50 border border-olive-200 rounded-2xl p-6 space-y-4">
+      <h2 class="font-extrabold text-xl text-olive-950">Campus Details</h2>
+      <p class="text-sm text-slate-700">📍 <strong>Address:</strong> <%= settings.address %></p>
+      <p class="text-sm text-slate-700">📞 <strong>Phone:</strong> <a href="tel:<%= settings.phone %>" class="underline"><%= settings.phone %></a></p>
+      <p class="text-sm text-slate-700">✉ <strong>Email:</strong> <a href="mailto:<%= settings.email %>" class="underline"><%= settings.email %></a></p>
+      <p class="text-sm text-slate-700">🕒 <strong>Hours:</strong> Sun–Fri, 6:00 AM – 6:00 PM</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-100 h-64 flex items-center justify-center text-slate-500 text-sm p-6 text-center">
+      <% if (settings.mapEmbedUrl) { %>
+        <iframe src="<%= settings.mapEmbedUrl %>" class="w-full h-full border-0" loading="lazy"></iframe>
+      <% } else { %>
+        <div>
+          <div class="text-3xl mb-2">🗺️</div>
+          <div class="font-semibold text-slate-700">Amarsingh Chowk, Pokhara-10, Kaski</div>
+          <div class="text-xs mt-1">Configure Google Maps embed URL in Admin Site Settings</div>
+        </div>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+    <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Send an Inquiry</h2>
+    <p class="text-sm text-slate-600 mb-6">Fill out your details below and our counseling team will call or message you on WhatsApp.</p>
+
+    <% if (submitted) { %>
+      <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-semibold">
+        ✅ Thank you! Your inquiry has been received. Our team will contact you shortly.
+      </div>
+    <% } %>
+
+    <form method="POST" action="/inquiries" class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+          <input name="fullName" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" placeholder="Your full name" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Age (18–21)</label>
+          <input name="age" type="number" min="14" max="40" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" placeholder="19" />
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp *</label>
+          <input name="phone" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" placeholder="98XXXXXXXX" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Email (optional)</label>
+          <input name="email" type="email" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" placeholder="you@example.com" />
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">District</label>
+          <input name="district" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" placeholder="e.g. Kaski" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred Track</label>
+          <select name="preferredTrack" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+            <option value="British Army">British Army</option>
+            <option value="Singapore Police Force">Singapore Police Force</option>
+            <option value="Combined">Combined</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Inquiry Type</label>
+          <select name="inquiryType" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+            <option value="CONSULTATION">Free Consultation</option>
+            <option value="ADMISSION">Batch Admission</option>
+            <option value="HOSTEL">Hostel Seat</option>
+            <option value="GENERAL">General Question</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Message</label>
+        <textarea name="message" rows="4" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" placeholder="Share your goals, education, or any questions..."></textarea>
+      </div>
+      <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-olive-800 hover:bg-olive-900 text-white font-bold text-sm transition">
+        Submit Student Inquiry →
+      </button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+<article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <a href="/notices" class="text-sm font-semibold text-olive-800 hover:underline">← Back to Notices</a>
+  <div class="flex items-center gap-3 text-xs text-slate-500 mt-4">
+    <span class="px-2.5 py-1 rounded bg-olive-100 text-olive-900 font-bold"><%= notice.category %></span>
+    <span>Published <%= formatDate(notice.publishedAt, 'MMMM D, YYYY') %></span>
+  </div>
+  <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3"><%= notice.title %></h1>
+  <% if (notice.thumbnailUrl) { %>
+    <img src="<%= notice.thumbnailUrl %>" alt="<%= notice.title %>" class="w-full h-72 object-cover rounded-2xl border border-slate-200 my-6" />
+  <% } %>
+  <div class="prose-gy bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+    <%- notice.contentHtml %>
+  </div>
+  <% if (notice.attachmentUrl) { %>
+    <div class="mt-6">
+      <a href="<%= notice.attachmentUrl %>" target="_blank" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-olive-800 text-white font-semibold text-sm hover:bg-olive-900">
+        📄 Download Attached PDF
+      </a>
+    </div>
+  <% } %>
+</article>

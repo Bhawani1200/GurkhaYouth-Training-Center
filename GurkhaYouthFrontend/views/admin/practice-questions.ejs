@@ -1,0 +1,93 @@
+<div class="mb-4 flex items-center justify-between">
+  <a href="/admin/practice" class="text-sm font-semibold text-olive-800 hover:underline">← Back to Practice Sets</a>
+  <a href="/practice/<%= practiceSet.slug %>" target="_blank" class="text-xs font-semibold text-slate-600 hover:underline">Preview Public Runner ↗</a>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+  <!-- Add Question Form -->
+  <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm self-start">
+    <h2 class="font-bold text-slate-900 mb-4">Add Question to Week <%= practiceSet.weekNumber %></h2>
+    <form method="POST" action="/admin/practice/<%= practiceSet.id %>/questions" class="space-y-3">
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Order</label>
+          <input name="questionOrder" type="number" min="1" value="<%= questions.length + 1 %>" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Type</label>
+          <select name="questionType" id="q_type" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+            <option value="MCQ">MCQ (Multiple Choice)</option>
+            <option value="SHORT_ANSWER">Short Answer</option>
+            <option value="ESSAY">Essay</option>
+            <option value="INTERVIEW">Interview Prompt</option>
+            <option value="PICTURE_DESCRIPTION">Picture Description</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Question Text (English / नेपाली) *</label>
+        <textarea name="questionText" required rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Optional Image URL</label>
+        <input name="imageUrl" type="url" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+      </div>
+
+      <!-- MCQ Options -->
+      <div id="mcq-fields" class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+        <div class="text-xs font-bold text-slate-700">MCQ Options</div>
+        <input name="opt_A" placeholder="Option A" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm bg-white" />
+        <input name="opt_B" placeholder="Option B" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm bg-white" />
+        <input name="opt_C" placeholder="Option C" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm bg-white" />
+        <input name="opt_D" placeholder="Option D" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm bg-white" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Correct Option</label>
+          <select name="correctOption" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm bg-white">
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Model Answer (for Written / Interview)</label>
+        <textarea name="modelAnswer" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Explanation / Instructor Tip</label>
+        <textarea name="explanation" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-olive-800 hover:bg-olive-900 text-white font-bold text-sm">Add Question</button>
+    </form>
+  </div>
+
+  <!-- Questions List -->
+  <div class="lg:col-span-7 space-y-4">
+    <h2 class="font-bold text-slate-900">Questions in This Set (<%= questions.length %>)</h2>
+    <% questions.forEach(q => { %>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-olive-800">Q<%= q.questionOrder %> • <%= q.questionType %></span>
+          <form method="POST" action="/admin/practice/<%= practiceSet.id %>/questions/<%= q.id %>/delete" onsubmit="return confirm('Delete question?')">
+            <button type="submit" class="text-xs font-semibold text-red-600 hover:underline">Delete</button>
+          </form>
+        </div>
+        <div class="text-sm font-semibold text-slate-900 whitespace-pre-line"><%= q.questionText %></div>
+        <% if (q.questionType === 'MCQ') { const opts = safeJsonParse(q.optionsJson, []); %>
+          <ul class="mt-2 text-xs text-slate-600 space-y-1">
+            <% opts.forEach(o => { %>
+              <li class="<%= o.key === q.correctOption ? 'font-bold text-emerald-700' : '' %>"><%= o.key %>. <%= o.text %> <%= o.key === q.correctOption ? '✓' : '' %></li>
+            <% }) %>
+          </ul>
+        <% } else if (q.modelAnswer) { %>
+          <div class="mt-2 text-xs text-emerald-800 bg-emerald-50 p-2.5 rounded-lg"><strong>Model Answer:</strong> <%= q.modelAnswer %></div>
+        <% } %>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+<script>
+  const typeSel = document.getElementById('q_type');
+  const mcqBox = document.getElementById('mcq-fields');
+  typeSel.addEventListener('change', () => mcqBox.classList.toggle('hidden', typeSel.value !== 'MCQ'));
+</script>

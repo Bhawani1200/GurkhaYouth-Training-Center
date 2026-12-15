@@ -1,0 +1,61 @@
+<div class="space-y-8">
+  <!-- KPI Cards -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
+    <% [
+      ['Total Programs', stats.totalPrograms, 'text-olive-800'],
+      ['Active Batches', stats.activeBatches, 'text-emerald-700'],
+      ['Practice Sets', stats.publishedPracticeSets, 'text-indigo-700'],
+      ['Total Inquiries', stats.totalInquiries, 'text-slate-900'],
+      ['Unread Inquiries', stats.unreadInquiries, 'text-amber-600'],
+      ['Success Stories', stats.successStories, 'text-olive-700'],
+      ['Media Files', stats.mediaFiles, 'text-sky-700']
+    ].forEach(([label, val, cls]) => { %>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs text-slate-500 font-medium"><%= label %></div>
+        <div class="text-2xl font-extrabold mt-1 <%= cls %>"><%= val ?? 0 %></div>
+      </div>
+    <% }) %>
+  </div>
+
+  <!-- Recent Inquiries & Recent Media -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-bold text-slate-900">Recent Student Inquiries</h2>
+        <a href="/admin/inquiries" class="text-xs font-semibold text-olive-800 hover:underline">Manage All →</a>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead><tr class="text-left text-xs text-slate-500 border-b"><th class="pb-2">Student</th><th class="pb-2">Track</th><th class="pb-2">Status</th></tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            <% (stats.recentInquiries || []).forEach(i => { %>
+              <tr>
+                <td class="py-2.5"><div class="font-semibold text-slate-900"><%= i.fullName %></div><div class="text-xs text-slate-500"><%= i.phone %></div></td>
+                <td class="py-2.5 text-xs text-slate-600"><%= i.preferredTrack || '-' %></td>
+                <td class="py-2.5"><span class="px-2 py-0.5 rounded text-[11px] font-bold <%= i.status === 'NEW' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700' %>"><%= i.status %></span></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-bold text-slate-900">Recent Media Uploads</h2>
+        <a href="/admin/media" class="text-xs font-semibold text-olive-800 hover:underline">Open Library →</a>
+      </div>
+      <div class="space-y-2.5">
+        <% (stats.recentUploads || []).forEach(m => { %>
+          <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="min-w-0">
+              <div class="font-semibold text-sm text-slate-900 truncate"><%= m.title %></div>
+              <div class="text-xs text-slate-500"><%= m.category %> • <%= m.storageType %></div>
+            </div>
+            <a href="<%= m.fileUrl %>" target="_blank" class="text-xs font-semibold text-olive-800 hover:underline shrink-0">Open ↗</a>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</div>
