@@ -28,6 +28,9 @@ public class Inquiry extends BaseEntity {
     @Column(name = "preferred_track", length = 80)
     private String preferredTrack;
 
+    @Column(name = "selected_program", length = 120)
+    private String selectedProgram;
+
     @Column(name = "inquiry_type", nullable = false, length = 60)
     private String inquiryType;
 

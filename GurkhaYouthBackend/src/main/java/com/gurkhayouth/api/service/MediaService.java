@@ -34,10 +34,10 @@ public class MediaService {
     private final MediaAssetRepository mediaAssetRepository;
     private final Tika tika = new Tika();
 
-    @Value("${app.storage.upload-dir}")
+    @Value("${app.storage.upload-dir:./uploads}")
     private String uploadDir;
 
-    @Value("${app.storage.public-base-url}")
+    @Value("${app.storage.public-base-url:http://localhost:8080}")
     private String publicBaseUrl;
 
     public List<MediaAsset> search(String category, String q) {
@@ -48,8 +48,19 @@ public class MediaService {
         return mediaAssetRepository.findByCategoryOrderByCreatedAtDesc("Gallery");
     }
 
+    public List<MediaAsset> listGalleryHighlights() {
+        List<MediaAsset> highlights = mediaAssetRepository.findByShowOnHomeTrueOrderByDisplayOrderAscCreatedAtDesc();
+        if (highlights.isEmpty()) {
+            List<MediaAsset> all = listGalleryPublic();
+            return all.size() > 6 ? all.subList(0, 6) : all;
+        }
+        return highlights.size() > 6 ? highlights.subList(0, 6) : highlights;
+    }
+
     @Transactional
-    public MediaAsset uploadLocalFile(MultipartFile file, String title, String category, String description) {
+    public MediaAsset uploadLocalFile(MultipartFile file, String title, String category, String description,
+                                      String categoryLabel, String captionTitle, String locationOrBatch,
+                                      boolean showOnHome, Integer displayOrder) {
         if (file == null || file.isEmpty()) {
             throw new BadRequestException("File is required");
         }
@@ -78,6 +89,11 @@ public class MediaService {
             MediaAsset asset = MediaAsset.builder()
                     .title(title != null && !title.isBlank() ? title.trim() : file.getOriginalFilename())
                     .category(category != null && !category.isBlank() ? category : "Others")
+                    .categoryLabel(categoryLabel != null && !categoryLabel.isBlank() ? categoryLabel.toUpperCase() : "PHYSICAL DRILL")
+                    .captionTitle(captionTitle != null && !captionTitle.isBlank() ? captionTitle : title)
+                    .locationOrBatch(locationOrBatch != null && !locationOrBatch.isBlank() ? locationOrBatch : "Pokhara Campus")
+                    .showOnHome(showOnHome)
+                    .displayOrder(displayOrder != null ? displayOrder : 0)
                     .storageType("LOCAL_UPLOAD")
                     .fileUrl(fileUrl)
                     .mimeType(detectedMime)
@@ -96,6 +112,14 @@ public class MediaService {
         MediaAsset asset = MediaAsset.builder()
                 .title(req.getTitle().trim())
                 .category(req.getCategory())
+                .categoryLabel(req.getCategoryLabel() != null && !req.getCategoryLabel().isBlank()
+                        ? req.getCategoryLabel().toUpperCase() : "PHYSICAL DRILL")
+                .captionTitle(req.getCaptionTitle() != null && !req.getCaptionTitle().isBlank()
+                        ? req.getCaptionTitle() : req.getTitle().trim())
+                .locationOrBatch(req.getLocationOrBatch() != null && !req.getLocationOrBatch().isBlank()
+                        ? req.getLocationOrBatch() : "Pokhara Campus")
+                .showOnHome(req.isShowOnHome())
+                .displayOrder(req.getDisplayOrder() != null ? req.getDisplayOrder() : 0)
                 .storageType("GOOGLE_DRIVE")
                 .fileUrl(req.getFileUrl().trim())
                 .mimeType(req.getMimeType() != null && !req.getMimeType().isBlank()

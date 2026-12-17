@@ -9,6 +9,7 @@ import java.util.List;
 
 public interface MediaAssetRepository extends JpaRepository<MediaAsset, Long> {
     List<MediaAsset> findByCategoryOrderByCreatedAtDesc(String category);
+    List<MediaAsset> findByShowOnHomeTrueOrderByDisplayOrderAscCreatedAtDesc();
     List<MediaAsset> findTop8ByOrderByCreatedAtDesc();
 
     @Query("""

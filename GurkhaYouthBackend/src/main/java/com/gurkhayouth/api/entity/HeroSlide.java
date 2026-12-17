@@ -11,6 +11,9 @@ public class HeroSlide extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "eyebrow_label", length = 120)
+    private String eyebrowLabel;
+
     @Column(nullable = false, length = 180)
     private String title;
 
@@ -28,6 +31,12 @@ public class HeroSlide extends BaseEntity {
 
     @Column(name = "cta_link", length = 300)
     private String ctaLink;
+
+    @Column(name = "secondary_cta_text", length = 80)
+    private String secondaryCtaText;
+
+    @Column(name = "secondary_cta_link", length = 300)
+    private String secondaryCtaLink;
 
     @Column(name = "display_order", nullable = false)
     private Integer displayOrder;

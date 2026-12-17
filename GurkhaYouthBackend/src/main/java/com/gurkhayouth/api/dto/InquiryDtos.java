@@ -29,6 +29,9 @@ public class InquiryDtos {
         @Size(max = 80)
         private String preferredTrack;
 
+        @Size(max = 120)
+        private String selectedProgram;
+
         @Size(max = 60)
         private String inquiryType;
 

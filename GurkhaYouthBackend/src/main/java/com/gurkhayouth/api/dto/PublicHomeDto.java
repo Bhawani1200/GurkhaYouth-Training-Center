@@ -15,12 +15,34 @@ import java.util.List;
 public class PublicHomeDto {
     private SiteSettings settings;
     private List<HeroSlide> heroSlides;
+    private List<HighlightPillar> highlights;
+    private List<ServiceItem> services;
+    private List<PracticeTrackCardDto> practiceTracks;
+    private List<MediaAsset> galleryHighlights;
+    private List<SuccessStory> successStories;
+    private List<Testimonial> testimonials;
+    // Also retain supporting lists for inner pages/compat
     private List<MarqueeItem> marqueeItems;
     private List<Program> programs;
     private List<WhyChooseUs> whyChooseUs;
     private PracticeDtos.PublicPracticeSetSummaryDto latestPracticeSet;
     private List<Notice> notices;
-    private List<SuccessStory> successStories;
     private List<MediaAsset> galleryPreview;
     private List<Faq> faqs;
+
+    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    public static class SampleQuestionDto {
+        private String questionText;
+        private List<String> options;
+    }
+
+    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    public static class PracticeTrackCardDto {
+        private String trackCode;
+        private String trackBadge;
+        private String title;
+        private String description;
+        private String latestSetSlug;
+        private SampleQuestionDto sampleQuestion;
+    }
 }

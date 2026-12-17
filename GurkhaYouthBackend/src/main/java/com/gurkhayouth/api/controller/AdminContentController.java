@@ -34,6 +34,57 @@ public class AdminContentController {
         return ApiResponse.ok("Hero slide deleted", null);
     }
 
+    // ---- Services (01 / SERVICES) ----
+    @GetMapping("/services")
+    public ApiResponse<List<ServiceItem>> listServices() { return ApiResponse.ok(contentService.listAllServices()); }
+    @PostMapping("/services")
+    public ApiResponse<ServiceItem> createService(@Valid @RequestBody ContentDtos.ServiceItemRequest req) {
+        return ApiResponse.ok("Service created", contentService.saveService(null, req));
+    }
+    @PutMapping("/services/{id}")
+    public ApiResponse<ServiceItem> updateService(@PathVariable Long id, @Valid @RequestBody ContentDtos.ServiceItemRequest req) {
+        return ApiResponse.ok("Service updated", contentService.saveService(id, req));
+    }
+    @DeleteMapping("/services/{id}")
+    public ApiResponse<Void> deleteService(@PathVariable Long id) {
+        contentService.deleteService(id);
+        return ApiResponse.ok("Service deleted", null);
+    }
+
+    // ---- Highlight Pillars (3-Col Hero Strip) ----
+    @GetMapping("/highlight-pillars")
+    public ApiResponse<List<HighlightPillar>> listHighlightPillars() { return ApiResponse.ok(contentService.listAllHighlightPillars()); }
+    @PostMapping("/highlight-pillars")
+    public ApiResponse<HighlightPillar> createHighlightPillar(@Valid @RequestBody ContentDtos.HighlightPillarRequest req) {
+        return ApiResponse.ok("Highlight pillar created", contentService.saveHighlightPillar(null, req));
+    }
+    @PutMapping("/highlight-pillars/{id}")
+    public ApiResponse<HighlightPillar> updateHighlightPillar(@PathVariable Long id, @Valid @RequestBody ContentDtos.HighlightPillarRequest req) {
+        return ApiResponse.ok("Highlight pillar updated", contentService.saveHighlightPillar(id, req));
+    }
+    @DeleteMapping("/highlight-pillars/{id}")
+    public ApiResponse<Void> deleteHighlightPillar(@PathVariable Long id) {
+        contentService.deleteHighlightPillar(id);
+        return ApiResponse.ok("Highlight pillar deleted", null);
+    }
+
+    // ---- Testimonials (05 / TESTIMONIALS) ----
+    @GetMapping("/testimonials")
+    public ApiResponse<List<Testimonial>> listTestimonials() { return ApiResponse.ok(contentService.listAllTestimonials()); }
+    @PostMapping("/testimonials")
+    public ApiResponse<Testimonial> createTestimonial(@Valid @RequestBody ContentDtos.TestimonialRequest req) {
+        return ApiResponse.ok("Testimonial created", contentService.saveTestimonial(null, req));
+    }
+    @PutMapping("/testimonials/{id}")
+    public ApiResponse<Testimonial> updateTestimonial(@PathVariable Long id, @Valid @RequestBody ContentDtos.TestimonialRequest req) {
+        return ApiResponse.ok("Testimonial updated", contentService.saveTestimonial(id, req));
+    }
+    @DeleteMapping("/testimonials/{id}")
+    public ApiResponse<Void> deleteTestimonial(@PathVariable Long id) {
+        contentService.deleteTestimonial(id);
+        return ApiResponse.ok("Testimonial deleted", null);
+    }
+
     // ---- Marquee Items ----
     @GetMapping("/marquee-items")
     public ApiResponse<List<MarqueeItem>> listMarqueeItems() { return ApiResponse.ok(contentService.listAllMarqueeItems()); }

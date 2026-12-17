@@ -1,0 +1,64 @@
+<!-- 4-Column Dark Wilcon Footer -->
+<footer class="bg-brand-dark text-slate-300 border-t-4 border-brand-crimson">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <!-- Col 1: About GurkhaYouth -->
+    <div class="space-y-4">
+      <h3 class="font-heading text-white font-extrabold text-base uppercase tracking-wider">About GurkhaYouth</h3>
+      <p class="text-sm text-slate-400 leading-relaxed">
+        Preparing disciplined, fit, and academically confident Nepali youth (aged 18–21) for British Army &amp; Singapore Police Force selection.
+      </p>
+      <div class="flex items-center gap-2.5 text-xs font-bold">
+        <% if (settings.facebookUrl) { %><a href="<%= settings.facebookUrl %>" target="_blank" class="w-9 h-9 rounded bg-white/10 hover:bg-brand-crimson text-white flex items-center justify-center transition">FB</a><% } %>
+        <% if (settings.instagramUrl) { %><a href="<%= settings.instagramUrl %>" target="_blank" class="w-9 h-9 rounded bg-white/10 hover:bg-brand-crimson text-white flex items-center justify-center transition">IG</a><% } %>
+        <% if (settings.youtubeUrl) { %><a href="<%= settings.youtubeUrl %>" target="_blank" class="w-9 h-9 rounded bg-white/10 hover:bg-brand-crimson text-white flex items-center justify-center transition">YT</a><% } %>
+      </div>
+      <div class="p-3.5 rounded bg-white/5 border border-white/10 text-xs text-slate-300 leading-relaxed">
+        <strong class="text-brand-accent block mb-1">Official Recruitment Disclaimer:</strong>
+        <%= settings.recruitmentDisclaimer || 'GurkhaYouth is an independent private training center. Official British Army / SPF recruitment is strictly free, fair, and transparent.' %>
+      </div>
+    </div>
+
+    <!-- Col 2: Quick Links -->
+    <div>
+      <h3 class="font-heading text-white font-extrabold text-base uppercase tracking-wider mb-5">Quick Links</h3>
+      <ul class="space-y-3 text-sm">
+        <li><a href="/" class="hover:text-brand-accent transition">› Home</a></li>
+        <li><a href="/about" class="hover:text-brand-accent transition">› About Us</a></li>
+        <li><a href="/programs" class="hover:text-brand-accent transition">› Programs</a></li>
+        <li><a href="/practice" class="hover:text-brand-accent transition">› Weekly Practice</a></li>
+        <li><a href="/gallery" class="hover:text-brand-accent transition">› Gallery</a></li>
+        <li><a href="/notices" class="hover:text-brand-accent transition">› Notices</a></li>
+        <li><a href="/contact" class="hover:text-brand-accent transition">› Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 3: Training Tracks -->
+    <div>
+      <h3 class="font-heading text-white font-extrabold text-base uppercase tracking-wider mb-5">Training Tracks</h3>
+      <ul class="space-y-3 text-sm">
+        <li><a href="/programs" class="hover:text-brand-accent transition">› British Army Prep</a></li>
+        <li><a href="/programs" class="hover:text-brand-accent transition">› Singapore Police Prep</a></li>
+        <li><a href="/programs" class="hover:text-brand-accent transition">› Physical Conditioning</a></li>
+        <li><a href="/practice" class="hover:text-brand-accent transition">› Weekly Mock Tests</a></li>
+        <li><a href="/packages" class="hover:text-brand-accent transition">› Residential Hostel</a></li>
+        <li><a href="/selection-guide" class="hover:text-brand-accent transition">› Eligibility Guide (18–21)</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 4: Have a Question? -->
+    <div class="space-y-3.5">
+      <h3 class="font-heading text-white font-extrabold text-base uppercase tracking-wider mb-5">Have a Question?</h3>
+      <p class="text-sm text-slate-300 flex items-start gap-2.5"><span class="text-brand-accent">📍</span><span><%= settings.address %></span></p>
+      <p class="text-sm text-slate-300 flex items-center gap-2.5"><span class="text-brand-accent">📞</span><a href="tel:<%= settings.hotlinePhone || settings.phone %>" class="hover:text-white"><%= settings.hotlinePhone || settings.phone %></a></p>
+      <p class="text-sm text-slate-300 flex items-center gap-2.5"><span class="text-brand-accent">✉</span><a href="mailto:<%= settings.email %>" class="hover:text-white"><%= settings.email %></a></p>
+      <button type="button" data-open-consultation class="mt-3 inline-flex items-center px-5 py-2.5 rounded-sm bg-brand-crimson hover:bg-brand-accent text-white text-sm font-bold uppercase tracking-wider transition">
+        Inquire Now →
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom Copyright Bar -->
+  <div class="bg-black/30 border-t border-white/10 py-5 text-center text-sm text-slate-400">
+    Copyright © <%= new Date().getFullYear() %> <strong><%= settings.centerName || 'GurkhaYouth Training Center' %></strong>. All rights reserved.
+  </div>
+</footer>

@@ -59,6 +59,15 @@ public class SiteSettingsService {
         current.setPwaBannerTitle(updated.getPwaBannerTitle());
         current.setPwaBannerSubtitle(updated.getPwaBannerSubtitle());
         current.setMapEmbedUrl(updated.getMapEmbedUrl());
+        current.setHotlinePhone(updated.getHotlinePhone());
+        current.setSupportHoursLabel(updated.getSupportHoursLabel());
+        current.setAboutHeading(updated.getAboutHeading());
+        current.setAboutDescription(updated.getAboutDescription());
+        current.setAboutVideoUrl(updated.getAboutVideoUrl());
+        current.setAboutImageUrl(updated.getAboutImageUrl());
+        current.setCtaBannerTitle(updated.getCtaBannerTitle());
+        current.setCtaBannerSubtitle(updated.getCtaBannerSubtitle());
+        current.setRecruitmentDisclaimer(updated.getRecruitmentDisclaimer());
         return siteSettingsRepository.save(current);
     }
 }

@@ -9,13 +9,50 @@ public class ContentDtos {
 
     @Data
     public static class HeroSlideRequest {
+        private String eyebrowLabel = "00 / THE PREPARATION HUB";
         @NotBlank private String title;
         private String subtitle;
         private String caption;
         @NotBlank private String imageUrl;
         private String ctaText;
         private String ctaLink;
+        private String secondaryCtaText;
+        private String secondaryCtaLink;
         private Integer displayOrder = 0;
+        private boolean active = true;
+    }
+
+    @Data
+    public static class ServiceItemRequest {
+        @NotBlank private String title;
+        private String slug;
+        private String iconName = "book";
+        @NotBlank private String shortDescription;
+        @NotBlank private String fullContentHtml;
+        private Integer displayOrder = 0;
+        private boolean active = true;
+    }
+
+    @Data
+    public static class HighlightPillarRequest {
+        @NotBlank private String title;
+        @NotBlank private String description;
+        private String iconName = "shield";
+        private String themeVariant = "DARK"; // DARK | ACCENT
+        private Integer displayOrder = 0;
+        private boolean active = true;
+    }
+
+    @Data
+    public static class TestimonialRequest {
+        @NotBlank private String quoteText;
+        private String authorName;
+        @NotBlank private String preparationLabel;
+        private String roleOrSelectionTag;
+        private String avatarUrl;
+        @Min(1) @Max(5) private Integer rating = 5;
+        private Integer displayOrder = 0;
+        private boolean featured = true;
         private boolean active = true;
     }
 
@@ -39,6 +76,8 @@ public class ContentDtos {
         @NotBlank private String duration;
         @NotBlank private String feeLabel;
         private String thumbnailUrl;
+        private String iconName = "shield";
+        private Integer displayOrder = 0;
         private boolean featured = false;
         private boolean archived = false;
     }
@@ -78,13 +117,19 @@ public class ContentDtos {
 
     @Data
     public static class SuccessStoryRequest {
-        @NotBlank private String personName;
-        @NotBlank private String roleTag;
+        private String personName;
+        private String roleTag;
         private Integer selectionYear;
-        @NotBlank private String track;
+        private String track = "BRITISH_ARMY";
         @Min(1) @Max(5) private Integer rating = 5;
-        @NotBlank private String testimonial;
+        private String testimonial;
         private String photoUrl;
+        private String pathwayTag;
+        private String storyNumber;
+        @NotBlank private String title;
+        @NotBlank private String narrative;
+        @NotBlank private String takeaway;
+        private Integer displayOrder = 0;
         private boolean featured = true;
         private boolean active = true;
     }
@@ -99,6 +144,7 @@ public class ContentDtos {
         private String thumbnailUrl;
         private String attachmentUrl;
         private Instant publishedAt;
+        private String authorName = "Admin";
         private String status = "PUBLISHED";
     }
 

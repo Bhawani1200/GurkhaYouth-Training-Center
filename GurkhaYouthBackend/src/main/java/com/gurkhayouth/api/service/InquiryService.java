@@ -31,6 +31,8 @@ public class InquiryService {
                 .email(req.getEmail() != null ? req.getEmail().trim() : null)
                 .district(req.getDistrict() != null ? req.getDistrict().trim() : null)
                 .preferredTrack(req.getPreferredTrack() != null ? req.getPreferredTrack() : "British Army")
+                .selectedProgram(req.getSelectedProgram() != null && !req.getSelectedProgram().isBlank()
+                        ? req.getSelectedProgram() : req.getPreferredTrack())
                 .inquiryType(req.getInquiryType() != null && !req.getInquiryType().isBlank()
                         ? req.getInquiryType() : "CONSULTATION")
                 .message(req.getMessage())

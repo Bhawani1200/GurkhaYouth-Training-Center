@@ -17,19 +17,53 @@ router.get('/', async (req, res) => {
     homeData = {
       settings: fallback.settings,
       heroSlides: fallback.heroSlides,
+      services: fallback.services,
+      practiceTracks: fallback.practiceTracks,
+      galleryHighlights: fallback.galleryHighlights,
+      successStories: fallback.successStories,
+      testimonials: fallback.testimonials,
       marqueeItems: fallback.marqueeItems,
       programs: fallback.programs,
       whyChooseUs: fallback.whyChooseUs,
       latestPracticeSet: fallback.practiceSets[0],
       notices: fallback.notices,
-      successStories: fallback.successStories,
       galleryPreview: fallback.galleryPreview,
       faqs: fallback.faqs
     };
   }
   res.render('public/home', {
-    title: `${homeData.settings?.centerName || 'GurkhaYouth'} — British Army & SPF Pre-Recruitment Training`,
+    title: `${homeData.settings?.centerName || 'GurkhaYouth'} — The Preparation Hub`,
     ...homeData
+  });
+});
+
+// 1b. Services Catalog & Detail
+router.get('/services', async (req, res) => {
+  let services;
+  try {
+    const resp = await http.get('/public/services');
+    services = resp.data.data;
+  } catch {
+    services = fallback.services;
+  }
+  res.render('public/services', {
+    title: 'Preparation Services — GurkhaYouth',
+    services
+  });
+});
+
+router.get('/services/:slug', async (req, res) => {
+  let service;
+  try {
+    const resp = await http.get(`/public/services/${encodeURIComponent(req.params.slug)}`);
+    service = resp.data.data;
+  } catch {
+    service = fallback.services.find((s) => s.slug === req.params.slug);
+  }
+  if (!service) return res.status(404).render('public/404', { title: 'Service Not Found' });
+  res.render('public/service-detail', {
+    title: `${service.title} — GurkhaYouth`,
+    service
   });
 });
 
@@ -241,7 +275,8 @@ router.post(
       phone: req.body.phone,
       email: req.body.email || null,
       district: req.body.district || null,
-      preferredTrack: req.body.preferredTrack || 'British Army',
+      preferredTrack: req.body.preferredTrack || req.body.selectedProgram || 'British Army',
+      selectedProgram: req.body.selectedProgram || req.body.preferredTrack || 'British Army',
       inquiryType: req.body.inquiryType || 'CONSULTATION',
       message: req.body.message || ''
     };

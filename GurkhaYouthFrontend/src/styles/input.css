@@ -8,36 +8,88 @@
     font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
   }
   body {
-    @apply bg-white text-slate-800 antialiased;
+    @apply bg-white text-ink antialiased;
+  }
+  h1, h2, h3, .font-heading {
+    font-family: 'Montserrat', 'Inter', 'Noto Sans Devanagari', sans-serif;
   }
 }
 
-@layer utilities {
-  .animate-marquee {
-    display: flex;
-    width: max-content;
-    animation: gy-marquee 30s linear infinite;
-  }
-  .animate-marquee:hover {
-    animation-play-state: paused;
-  }
-  .animate-gallery-strip {
-    display: flex;
-    width: max-content;
-    animation: gy-marquee 42s linear infinite;
-  }
-  .animate-gallery-strip:hover {
-    animation-play-state: paused;
+/* ==================== WILCON + SCROLL REVEAL ANIMATIONS ==================== */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+[data-reveal="fade-left"] {
+  transform: translateX(-32px);
+}
+[data-reveal="fade-right"] {
+  transform: translateX(32px);
+}
+[data-reveal="zoom-in"] {
+  transform: scale(0.94);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Hero Staggered Entrance */
+@keyframes gy-hero-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-animate-1 { animation: gy-hero-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+.hero-animate-2 { animation: gy-hero-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+.hero-animate-3 { animation: gy-hero-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
+
+/* Subtle Ken Burns Slow Zoom on Hero Photo */
+@keyframes gy-ken-burns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.07); }
+}
+.animate-ken-burns {
+  animation: gy-ken-burns 14s ease-out forwards;
+}
+
+/* Pulse Ring for Play Video Button */
+@keyframes gy-pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  70% { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+.animate-pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid #D94E2A;
+  animation: gy-pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Modal Pop-In */
+@keyframes gy-modal-in {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-modal-in {
+  animation: gy-modal-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], .hero-animate-1, .hero-animate-2, .hero-animate-3, .animate-ken-burns {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
-@keyframes gy-marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.prose-gy h2 { @apply text-xl font-bold text-slate-900 mt-6 mb-2; }
-.prose-gy h3 { @apply text-lg font-semibold text-olive-900 mt-5 mb-2; }
+.prose-gy h2 { @apply text-xl font-bold text-ink mt-6 mb-2; }
+.prose-gy h3 { @apply text-lg font-semibold text-brand-surface mt-5 mb-2; }
 .prose-gy p { @apply text-slate-700 leading-relaxed mb-3; }
 .prose-gy ul { @apply list-disc pl-6 space-y-1.5 text-slate-700 mb-4; }
 .prose-gy li { @apply leading-relaxed; }

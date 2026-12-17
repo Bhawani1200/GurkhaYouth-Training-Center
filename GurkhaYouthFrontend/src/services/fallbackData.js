@@ -29,31 +29,51 @@ const settings = {
 const heroSlides = [
   {
     id: 1,
-    title: 'Morning Doko Carry & Hill Conditioning',
-    subtitle: 'Pokhara Hill Track Training',
-    caption: 'Trainees completing timed 5km hill doko carry under ex-servicemen supervision.',
-    imageUrl: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=80',
-    ctaText: 'Explore Physical Training',
-    ctaLink: '/programs'
+    eyebrowLabel: '00 / THE PREPARATION HUB',
+    title: 'Your next chapter starts here.',
+    subtitle: 'Prepare for the British Army or Singapore Police with practice papers, structured guidance, and a community that understands the journey.',
+    imageUrl: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1800&q=85',
+    ctaText: 'Explore practice papers',
+    ctaLink: '/practice',
+    secondaryCtaText: 'View services',
+    secondaryCtaLink: '#services'
   },
   {
     id: 2,
-    title: 'English, Math & IQ Classroom Sessions',
-    subtitle: 'Weekly Mock Assessments',
-    caption: 'Focused academic coaching tailored for British Gurkha & SPF written examinations.',
-    imageUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80',
-    ctaText: 'Try Weekly Practice',
-    ctaLink: '/practice'
+    eyebrowLabel: '00 / THE PREPARATION HUB',
+    title: 'Disciplined daily training.',
+    subtitle: 'Structured physical conditioning, 2.4km & doko carry drills, and weekly mock exams led by ex-servicemen.',
+    imageUrl: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1800&q=85',
+    ctaText: 'Explore practice papers',
+    ctaLink: '/practice',
+    secondaryCtaText: 'View services',
+    secondaryCtaLink: '#services'
+  }
+];
+
+const services = [
+  { id: 1, title: 'Exam preparation', slug: 'exam-preparation', iconName: 'book', shortDescription: 'Build your English, maths, and reasoning skills with focused exercises and timed mock papers.', fullContentHtml: '<h3>Structured Written Exam Coaching</h3><p>Arithmetic, English comprehension, and timed IQ mock papers.</p>' },
+  { id: 2, title: 'Fitness preparation', slug: 'fitness-preparation', iconName: 'activity', shortDescription: 'Build a routine for conditioning, recovery, and tracking your progress.', fullContentHtml: '<h3>Progressive Physical Conditioning</h3><p>2.4km pacing, 25kg doko carry, and strength drills.</p>' },
+  { id: 3, title: 'Application guidance', slug: 'application-guidance', iconName: 'clipboard', shortDescription: 'Get help organising documents, planning your timeline, and preparing for interviews.', fullContentHtml: '<h3>Documentation &amp; Selection Board Readiness</h3><p>Document checklists and 1-on-1 mock selection interviews.</p>' }
+];
+
+const practiceTracks = [
+  {
+    trackCode: 'BRITISH_ARMY', trackBadge: 'TRACK 01 · SAMPLE PAPER', title: 'British Army',
+    description: 'English comprehension, arithmetic, and numerical reasoning.',
+    sampleQuestion: { questionText: '1. A 12 km walk takes 3 hours at a steady pace. How far do you walk in 45 minutes?', options: ['2 km', '3 km', '4 km', '4.5 km'] }
   },
   {
-    id: 3,
-    title: '2.4km Track Timing & Strength Drills',
-    subtitle: 'Phase-by-Phase Readiness',
-    caption: 'Bi-weekly timed trials tracking heaves, jerry can carry, shuttle runs, and endurance.',
-    imageUrl: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
-    ctaText: 'View Selection Guide',
-    ctaLink: '/selection-guide'
+    trackCode: 'SINGAPORE_POLICE', trackBadge: 'TRACK 02 · SAMPLE PAPER', title: 'Singapore Police',
+    description: 'English comprehension, logical reasoning, and basic numeracy.',
+    sampleQuestion: { questionText: '1. What comes next in the sequence: 4, 8, 16, 32, ...?', options: ['48', '60', '64', '96'] }
   }
+];
+
+const testimonials = [
+  { id: 1, quoteText: 'Timed papers showed me where I rushed. I started checking my working before moving on.', preparationLabel: 'BRITISH ARMY PREPARATION' },
+  { id: 2, quoteText: 'Talking through the answers with my study group helped me see why I kept missing the same questions.', preparationLabel: 'SINGAPORE POLICE PREPARATION' },
+  { id: 3, quoteText: 'Practising my answers out loud helped me keep them short and give a specific example.', preparationLabel: 'INTERVIEW PREPARATION' }
 ];
 
 const marqueeItems = [
@@ -233,9 +253,19 @@ const practiceSets = [
   }
 ];
 
+const highlights = [
+  { id: 1, title: 'Ex-Servicemen Instructors', description: 'Authentic British Army & SPF physical and interview coaching.', iconName: 'shield', themeVariant: 'DARK' },
+  { id: 2, title: 'Daily Physical Drills', description: 'Doko carry, 2.4km run, heaves, and pre-medical conditioning.', iconName: 'dumbbell', themeVariant: 'ACCENT' },
+  { id: 3, title: 'Weekly Practice Tests', description: 'Free weekly online MCQs, mock papers, and model answers.', iconName: 'clipboard', themeVariant: 'DARK' }
+];
+
 module.exports = {
   settings,
   heroSlides,
+  highlights,
+  services,
+  practiceTracks,
+  testimonials,
   marqueeItems,
   programs,
   packages,
@@ -245,5 +275,6 @@ module.exports = {
   notices,
   faqs,
   galleryPreview,
+  galleryHighlights: galleryPreview.slice(0, 3),
   practiceSets
 };

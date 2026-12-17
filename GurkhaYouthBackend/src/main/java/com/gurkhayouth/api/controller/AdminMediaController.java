@@ -32,10 +32,16 @@ public class AdminMediaController {
             @RequestPart("file") MultipartFile file,
             @RequestParam(required = false) String title,
             @RequestParam(defaultValue = "Gallery") String category,
-            @RequestParam(required = false) String description
+            @RequestParam(required = false) String description,
+            @RequestParam(required = false) String categoryLabel,
+            @RequestParam(required = false) String captionTitle,
+            @RequestParam(required = false) String locationOrBatch,
+            @RequestParam(defaultValue = "false") boolean showOnHome,
+            @RequestParam(defaultValue = "0") Integer displayOrder
     ) {
         return ApiResponse.ok("File uploaded successfully",
-                mediaService.uploadLocalFile(file, title, category, description));
+                mediaService.uploadLocalFile(file, title, category, description,
+                        categoryLabel, captionTitle, locationOrBatch, showOnHome, displayOrder));
     }
 
     @PostMapping("/drive-link")

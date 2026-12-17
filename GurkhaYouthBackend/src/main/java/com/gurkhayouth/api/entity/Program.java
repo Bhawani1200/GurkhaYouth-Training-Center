@@ -41,6 +41,12 @@ public class Program extends BaseEntity {
     @Column(name = "thumbnail_url", length = 500)
     private String thumbnailUrl;
 
+    @Column(name = "icon_name", length = 60)
+    private String iconName;
+
+    @Column(name = "display_order", nullable = false)
+    private Integer displayOrder;
+
     @Column(name = "is_featured", nullable = false)
     private boolean featured;
 

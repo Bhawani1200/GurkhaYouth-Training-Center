@@ -1,7 +1,10 @@
 package com.gurkhayouth.api.service;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gurkhayouth.api.common.ResourceNotFoundException;
 import com.gurkhayouth.api.dto.PracticeDtos;
+import com.gurkhayouth.api.dto.PublicHomeDto;
 import com.gurkhayouth.api.entity.PracticeQuestion;
 import com.gurkhayouth.api.entity.PracticeSet;
 import com.gurkhayouth.api.repository.PracticeQuestionRepository;
@@ -12,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -19,6 +23,7 @@ public class PracticeService {
 
     private final PracticeSetRepository practiceSetRepository;
     private final PracticeQuestionRepository questionRepository;
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     // ==================== PUBLIC (WITH SERVER-SIDE ANSWER GATING) ====================
 
@@ -36,6 +41,62 @@ public class PracticeService {
     public PracticeDtos.PublicPracticeSetSummaryDto getLatestPublishedSet() {
         List<PracticeDtos.PublicPracticeSetSummaryDto> sets = listPublishedSets(null, null);
         return sets.isEmpty() ? null : sets.get(0);
+    }
+
+    public List<PublicHomeDto.PracticeTrackCardDto> buildHomepagePracticeTracks() {
+        Instant now = Instant.now();
+        List<PracticeSet> published = practiceSetRepository
+                .findByStatusAndPublishAtLessThanEqualOrderByWeekNumberDescPublishAtDesc("PUBLISHED", now);
+
+        return List.of(
+                buildTrackCard("BRITISH_ARMY", "TRACK 01 · SAMPLE PAPER", "British Army",
+                        "English comprehension, arithmetic, and numerical reasoning.", published),
+                buildTrackCard("SINGAPORE_POLICE", "TRACK 02 · SAMPLE PAPER", "Singapore Police",
+                        "English comprehension, logical reasoning, and basic numeracy.", published)
+        );
+    }
+
+    private PublicHomeDto.PracticeTrackCardDto buildTrackCard(
+            String trackCode, String badge, String title, String description, List<PracticeSet> published
+    ) {
+        PracticeSet set = published.stream()
+                .filter(s -> trackCode.equalsIgnoreCase(s.getTrack()))
+                .findFirst()
+                .orElseGet(() -> published.stream().findFirst().orElse(null));
+
+        PublicHomeDto.SampleQuestionDto sample = null;
+        if (set != null) {
+            List<PracticeQuestion> qs = questionRepository.findByPracticeSetIdOrderByQuestionOrderAscIdAsc(set.getId());
+            PracticeQuestion mcq = qs.stream()
+                    .filter(q -> "MCQ".equalsIgnoreCase(q.getQuestionType()))
+                    .findFirst()
+                    .orElse(null);
+            if (mcq != null) {
+                sample = PublicHomeDto.SampleQuestionDto.builder()
+                        .questionText("1. " + mcq.getQuestionText())
+                        .options(extractOptionTexts(mcq.getOptionsJson()))
+                        .build();
+            }
+        }
+
+        return PublicHomeDto.PracticeTrackCardDto.builder()
+                .trackCode(trackCode)
+                .trackBadge(badge)
+                .title(title)
+                .description(description)
+                .latestSetSlug(set != null ? set.getSlug() : null)
+                .sampleQuestion(sample)
+                .build();
+    }
+
+    private List<String> extractOptionTexts(String optionsJson) {
+        if (optionsJson == null || optionsJson.isBlank()) return List.of();
+        try {
+            List<Map<String, String>> list = objectMapper.readValue(optionsJson, new TypeReference<>() {});
+            return list.stream().map(m -> m.getOrDefault("text", "")).filter(t -> !t.isBlank()).toList();
+        } catch (Exception e) {
+            return List.of();
+        }
     }
 
     public PracticeDtos.PublicPracticeSetDetailDto getPublishedSetBySlug(String slug) {

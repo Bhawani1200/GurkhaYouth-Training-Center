@@ -28,19 +28,43 @@ public class PublicController {
     public ApiResponse<PublicHomeDto> getHomeData() {
         List<Notice> notices = contentService.listPublishedNotices();
         List<MediaAsset> gallery = mediaService.listGalleryPublic();
+        List<ServiceItem> services = contentService.listActiveServices();
+        List<SuccessStory> stories = contentService.listActiveSuccessStories();
+        List<Testimonial> testimonials = contentService.listActiveTestimonials();
+
         PublicHomeDto dto = PublicHomeDto.builder()
                 .settings(siteSettingsService.getSettings())
                 .heroSlides(contentService.listActiveHeroSlides())
+                .highlights(contentService.listActiveHighlightPillars())
+                .services(services.size() > 3 ? services.subList(0, 3) : services)
+                .practiceTracks(practiceService.buildHomepagePracticeTracks())
+                .galleryHighlights(mediaService.listGalleryHighlights())
+                .successStories(stories.size() > 3 ? stories.subList(0, 3) : stories)
+                .testimonials(testimonials)
                 .marqueeItems(contentService.listActiveMarqueeItems())
                 .programs(contentService.listPublicPrograms())
                 .whyChooseUs(contentService.listActiveWhyChooseUs())
                 .latestPracticeSet(practiceService.getLatestPublishedSet())
                 .notices(notices.size() > 3 ? notices.subList(0, 3) : notices)
-                .successStories(contentService.listActiveSuccessStories())
                 .galleryPreview(gallery.size() > 10 ? gallery.subList(0, 10) : gallery)
                 .faqs(contentService.listActiveFaqs())
                 .build();
         return ApiResponse.ok(dto);
+    }
+
+    @GetMapping("/services")
+    public ApiResponse<List<ServiceItem>> listServices() {
+        return ApiResponse.ok(contentService.listActiveServices());
+    }
+
+    @GetMapping("/services/{slug}")
+    public ApiResponse<ServiceItem> getService(@PathVariable String slug) {
+        return ApiResponse.ok(contentService.getActiveServiceBySlug(slug));
+    }
+
+    @GetMapping("/testimonials")
+    public ApiResponse<List<Testimonial>> listTestimonials() {
+        return ApiResponse.ok(contentService.listActiveTestimonials());
     }
 
     @GetMapping("/settings")

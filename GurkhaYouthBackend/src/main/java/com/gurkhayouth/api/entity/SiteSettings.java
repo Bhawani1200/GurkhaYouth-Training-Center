@@ -91,4 +91,31 @@ public class SiteSettings extends BaseEntity {
 
     @Column(name = "map_embed_url", columnDefinition = "TEXT")
     private String mapEmbedUrl;
+
+    @Column(name = "hotline_phone", length = 60)
+    private String hotlinePhone;
+
+    @Column(name = "support_hours_label", length = 100)
+    private String supportHoursLabel;
+
+    @Column(name = "about_heading", length = 220)
+    private String aboutHeading;
+
+    @Column(name = "about_description", columnDefinition = "TEXT")
+    private String aboutDescription;
+
+    @Column(name = "about_video_url", length = 500)
+    private String aboutVideoUrl;
+
+    @Column(name = "about_image_url", length = 500)
+    private String aboutImageUrl;
+
+    @Column(name = "cta_banner_title", length = 220)
+    private String ctaBannerTitle;
+
+    @Column(name = "cta_banner_subtitle", length = 300)
+    private String ctaBannerSubtitle;
+
+    @Column(name = "recruitment_disclaimer", columnDefinition = "TEXT")
+    private String recruitmentDisclaimer;
 }

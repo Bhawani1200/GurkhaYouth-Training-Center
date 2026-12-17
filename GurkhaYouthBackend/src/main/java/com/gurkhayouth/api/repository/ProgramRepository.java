@@ -7,7 +7,9 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ProgramRepository extends JpaRepository<Program, Long> {
+    List<Program> findByArchivedFalseOrderByDisplayOrderAscFeaturedDescCreatedAtDesc();
     List<Program> findByArchivedFalseOrderByFeaturedDescCreatedAtDesc();
+    List<Program> findAllByOrderByDisplayOrderAscCreatedAtDesc();
     List<Program> findAllByOrderByCreatedAtDesc();
     Optional<Program> findBySlugAndArchivedFalse(String slug);
     boolean existsBySlug(String slug);

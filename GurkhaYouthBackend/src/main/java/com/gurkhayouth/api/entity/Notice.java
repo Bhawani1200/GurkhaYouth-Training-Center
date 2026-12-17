@@ -37,6 +37,9 @@ public class Notice extends BaseEntity {
     @Column(name = "published_at", nullable = false)
     private Instant publishedAt;
 
+    @Column(name = "author_name", nullable = false, length = 100)
+    private String authorName;
+
     @Column(nullable = false, length = 30)
     private String status;
 }

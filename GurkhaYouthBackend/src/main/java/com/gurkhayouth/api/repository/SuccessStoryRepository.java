@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface SuccessStoryRepository extends JpaRepository<SuccessStory, Long> {
-    List<SuccessStory> findByActiveTrueOrderByFeaturedDescCreatedAtDesc();
-    List<SuccessStory> findAllByOrderByCreatedAtDesc();
+    List<SuccessStory> findByActiveTrueOrderByDisplayOrderAscFeaturedDescCreatedAtDesc();
+    List<SuccessStory> findAllByOrderByDisplayOrderAscCreatedAtDesc();
     long countByActiveTrue();
 }

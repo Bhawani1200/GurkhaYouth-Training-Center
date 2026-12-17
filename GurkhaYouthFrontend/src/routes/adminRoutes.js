@@ -102,19 +102,79 @@ const CONTENT_MODULES = {
     title: 'Hero Carousel Slides',
     apiPath: '/admin/hero-slides',
     columns: [
-      { key: 'title', label: 'Title' },
-      { key: 'subtitle', label: 'Subtitle' },
+      { key: 'title', label: 'Headline' },
+      { key: 'eyebrowLabel', label: 'Eyebrow' },
       { key: 'displayOrder', label: 'Order' },
       { key: 'active', label: 'Active', type: 'bool' }
     ],
     fields: [
-      { name: 'title', label: 'Title', type: 'text', required: true },
-      { name: 'subtitle', label: 'Subtitle / Kicker', type: 'text' },
-      { name: 'caption', label: 'Caption', type: 'textarea' },
+      { name: 'eyebrowLabel', label: 'Eyebrow Badge', type: 'text', default: '00 / THE PREPARATION HUB' },
+      { name: 'title', label: 'Headline', type: 'text', required: true },
+      { name: 'subtitle', label: 'Subtitle', type: 'textarea' },
       { name: 'imageUrl', label: 'Image URL', type: 'url', required: true },
-      { name: 'ctaText', label: 'CTA Text', type: 'text' },
-      { name: 'ctaLink', label: 'CTA Link', type: 'text' },
+      { name: 'ctaText', label: 'Primary CTA Text', type: 'text', default: 'Explore practice papers' },
+      { name: 'ctaLink', label: 'Primary CTA Link', type: 'text', default: '/practice' },
+      { name: 'secondaryCtaText', label: 'Secondary CTA Text', type: 'text', default: 'View services' },
+      { name: 'secondaryCtaLink', label: 'Secondary CTA Link', type: 'text', default: '#services' },
       { name: 'displayOrder', label: 'Display Order', type: 'number', default: 1 },
+      { name: 'active', label: 'Active', type: 'checkbox', default: true }
+    ]
+  },
+  services: {
+    title: 'Preparation Services (01 / SERVICES)',
+    apiPath: '/admin/services',
+    columns: [
+      { key: 'title', label: 'Service Title' },
+      { key: 'iconName', label: 'Icon' },
+      { key: 'displayOrder', label: 'Order' },
+      { key: 'active', label: 'Active', type: 'bool' }
+    ],
+    fields: [
+      { name: 'title', label: 'Service Title', type: 'text', required: true },
+      { name: 'slug', label: 'Slug (optional auto)', type: 'text' },
+      { name: 'iconName', label: 'Icon', type: 'select', options: ['book', 'activity', 'clipboard', 'shield', 'dumbbell'] },
+      { name: 'shortDescription', label: 'Short Description (2 lines)', type: 'textarea', required: true },
+      { name: 'fullContentHtml', label: 'Detail Page Content (HTML)', type: 'textarea', required: true },
+      { name: 'displayOrder', label: 'Display Order', type: 'number', default: 1 },
+      { name: 'active', label: 'Active', type: 'checkbox', default: true }
+    ]
+  },
+  'highlight-pillars': {
+    title: 'Hero Highlight Pillars (3-Column Strip)',
+    apiPath: '/admin/highlight-pillars',
+    columns: [
+      { key: 'title', label: 'Title' },
+      { key: 'themeVariant', label: 'Variant' },
+      { key: 'displayOrder', label: 'Order' },
+      { key: 'active', label: 'Active', type: 'bool' }
+    ],
+    fields: [
+      { name: 'title', label: 'Pillar Title', type: 'text', required: true },
+      { name: 'description', label: 'Description', type: 'textarea', required: true },
+      { name: 'iconName', label: 'Icon', type: 'select', options: ['shield', 'dumbbell', 'clipboard'] },
+      { name: 'themeVariant', label: 'Card Theme', type: 'select', options: ['DARK', 'ACCENT'] },
+      { name: 'displayOrder', label: 'Display Order', type: 'number', default: 1 },
+      { name: 'active', label: 'Active', type: 'checkbox', default: true }
+    ]
+  },
+  testimonials: {
+    title: 'Candidate Testimonials',
+    apiPath: '/admin/testimonials',
+    columns: [
+      { key: 'authorName', label: 'Candidate' },
+      { key: 'roleOrSelectionTag', label: 'Selection Tag' },
+      { key: 'displayOrder', label: 'Order' },
+      { key: 'active', label: 'Active', type: 'bool' }
+    ],
+    fields: [
+      { name: 'authorName', label: 'Candidate / Parent Name', type: 'text', required: true },
+      { name: 'roleOrSelectionTag', label: 'Selection Tag (e.g. Selected — British Army 2025)', type: 'text', required: true },
+      { name: 'preparationLabel', label: 'Pathway Label', type: 'text', default: 'BRITISH ARMY PREPARATION', required: true },
+      { name: 'avatarUrl', label: 'Avatar Photo URL', type: 'url' },
+      { name: 'quoteText', label: 'Testimonial Quote (English / Nepali)', type: 'textarea', required: true },
+      { name: 'rating', label: 'Rating (1–5)', type: 'number', default: 5 },
+      { name: 'displayOrder', label: 'Order', type: 'number', default: 1 },
+      { name: 'featured', label: 'Featured', type: 'checkbox', default: true },
       { name: 'active', label: 'Active', type: 'checkbox', default: true }
     ]
   },
@@ -217,24 +277,24 @@ const CONTENT_MODULES = {
     ]
   },
   'success-stories': {
-    title: 'Success Stories & Reviews',
+    title: 'Success Stories (04 / SUCCESS STORIES)',
     apiPath: '/admin/success-stories',
     columns: [
-      { key: 'personName', label: 'Name' },
-      { key: 'roleTag', label: 'Selection Tag' },
-      { key: 'track', label: 'Track' },
-      { key: 'rating', label: 'Rating' },
+      { key: 'storyNumber', label: '#' },
+      { key: 'pathwayTag', label: 'Pathway Tag' },
+      { key: 'title', label: 'Title' },
+      { key: 'takeaway', label: 'Takeaway' },
       { key: 'active', label: 'Active', type: 'bool' }
     ],
     fields: [
-      { name: 'personName', label: 'Person Name', type: 'text', required: true },
-      { name: 'roleTag', label: 'Role / Selection Tag', type: 'text', required: true },
-      { name: 'selectionYear', label: 'Selection Year', type: 'number', default: 2025 },
+      { name: 'pathwayTag', label: 'Pathway Tag (e.g. BRITISH ARMY PATHWAY)', type: 'text', required: true },
+      { name: 'storyNumber', label: 'Story Number (e.g. 01)', type: 'text', default: '01' },
+      { name: 'title', label: 'Story Title', type: 'text', required: true },
+      { name: 'narrative', label: 'Progress Narrative', type: 'textarea', required: true },
+      { name: 'takeaway', label: 'Key Takeaway (1 line)', type: 'text', required: true },
       { name: 'track', label: 'Track', type: 'select', options: ['BRITISH_ARMY', 'SINGAPORE_POLICE', 'COMBINED'], required: true },
-      { name: 'rating', label: 'Rating (1–5)', type: 'number', default: 5 },
-      { name: 'testimonial', label: 'Testimonial (English / Nepali)', type: 'textarea', required: true },
-      { name: 'photoUrl', label: 'Photo URL', type: 'url' },
-      { name: 'featured', label: 'Featured', type: 'checkbox', default: true },
+      { name: 'displayOrder', label: 'Order', type: 'number', default: 1 },
+      { name: 'featured', label: 'Featured on Home', type: 'checkbox', default: true },
       { name: 'active', label: 'Active', type: 'checkbox', default: true }
     ]
   },
@@ -510,6 +570,10 @@ router.post('/media/upload', upload.single('file'), async (req, res) => {
     form.append('file', req.file.buffer, { filename: req.file.originalname, contentType: req.file.mimetype });
     form.append('title', req.body.title || req.file.originalname);
     form.append('category', req.body.category || 'Gallery');
+    form.append('categoryLabel', req.body.categoryLabel || 'PHYSICAL DRILL');
+    form.append('captionTitle', req.body.captionTitle || req.body.title || '');
+    form.append('locationOrBatch', req.body.locationOrBatch || 'Pokhara Campus');
+    form.append('showOnHome', req.body.showOnHome === 'on' ? 'true' : 'false');
     form.append('description', req.body.description || '');
     await adminRequest(req, res, {
       method: 'POST',
@@ -531,6 +595,10 @@ router.post('/media/drive-link', async (req, res) => {
       data: {
         title: req.body.title,
         category: req.body.category,
+        categoryLabel: req.body.categoryLabel || 'PHYSICAL DRILL',
+        captionTitle: req.body.captionTitle || req.body.title,
+        locationOrBatch: req.body.locationOrBatch || 'Pokhara Campus',
+        showOnHome: req.body.showOnHome === 'on',
         fileUrl: req.body.fileUrl,
         mimeType: req.body.mimeType || 'image/jpeg',
         description: req.body.description || ''

@@ -1,0 +1,64 @@
+<!-- Wilcon "Request Quote" Style Inquire Now Modal -->
+<div id="consultation-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="animate-modal-in bg-white rounded max-w-lg w-full shadow-2xl overflow-hidden border-t-4 border-brand-crimson">
+    <div class="bg-brand-surface text-white px-6 py-4 flex items-center justify-between">
+      <div>
+        <h3 class="font-heading font-bold text-lg uppercase tracking-wide">Inquire Now</h3>
+        <p class="text-xs text-slate-300">Book a free consultation, baseline physical check &amp; batch guidance</p>
+      </div>
+      <button type="button" data-close-consultation class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+    </div>
+
+    <form id="consultation-modal-form" class="p-6 space-y-4">
+      <div id="consultation-modal-feedback" class="hidden"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold uppercase text-ink mb-1">Full Name *</label>
+          <input name="fullName" required class="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm focus:border-brand-crimson focus:outline-none" placeholder="e.g. Kiran Gurung" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-ink mb-1">Age (18–21)</label>
+          <input name="age" type="number" min="14" max="40" class="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm focus:border-brand-crimson focus:outline-none" placeholder="19" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold uppercase text-ink mb-1">Phone / WhatsApp *</label>
+          <input name="phone" required class="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm focus:border-brand-crimson focus:outline-none" placeholder="98XXXXXXXX" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-ink mb-1">Email</label>
+          <input name="email" type="email" class="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm focus:border-brand-crimson focus:outline-none" placeholder="you@example.com" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold uppercase text-ink mb-1">District</label>
+          <input name="district" class="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm focus:border-brand-crimson focus:outline-none" placeholder="e.g. Kaski / Syangja" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-ink mb-1">Select Program</label>
+          <select name="selectedProgram" class="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm bg-white focus:border-brand-crimson focus:outline-none">
+            <option value="British Army">British Army</option>
+            <option value="Singapore Police Force">Singapore Police Force</option>
+            <option value="Physical Only">Physical Only</option>
+            <option value="Academic & Interview">Academic &amp; Interview</option>
+            <option value="Hostel + Full Training">Hostel + Full Training</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold uppercase text-ink mb-1">Message</label>
+        <textarea name="message" rows="3" class="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm focus:border-brand-crimson focus:outline-none" placeholder="Share your goals, age, or batch questions..."></textarea>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" data-close-consultation class="px-4 py-2 text-xs font-bold uppercase rounded-sm border border-slate-300 text-muted hover:bg-subtle">Cancel</button>
+        <button type="submit" class="px-5 py-2.5 text-xs font-bold uppercase rounded-sm bg-brand-crimson hover:bg-brand-accent text-white transition">Submit Inquiry</button>
+      </div>
+    </form>
+  </div>
+</div>

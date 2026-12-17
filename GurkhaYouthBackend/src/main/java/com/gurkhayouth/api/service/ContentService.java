@@ -17,6 +17,9 @@ import java.util.List;
 public class ContentService {
 
     private final HeroSlideRepository heroSlideRepository;
+    private final HighlightPillarRepository highlightPillarRepository;
+    private final ServiceItemRepository serviceItemRepository;
+    private final TestimonialRepository testimonialRepository;
     private final MarqueeItemRepository marqueeItemRepository;
     private final ProgramRepository programRepository;
     private final TrainingPackageRepository packageRepository;
@@ -36,12 +39,15 @@ public class ContentService {
         HeroSlide slide = id != null
                 ? heroSlideRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Hero slide not found"))
                 : new HeroSlide();
+        slide.setEyebrowLabel(req.getEyebrowLabel() != null && !req.getEyebrowLabel().isBlank() ? req.getEyebrowLabel() : "00 / THE PREPARATION HUB");
         slide.setTitle(req.getTitle());
         slide.setSubtitle(req.getSubtitle());
         slide.setCaption(req.getCaption());
         slide.setImageUrl(req.getImageUrl());
         slide.setCtaText(req.getCtaText());
         slide.setCtaLink(req.getCtaLink());
+        slide.setSecondaryCtaText(req.getSecondaryCtaText());
+        slide.setSecondaryCtaLink(req.getSecondaryCtaLink());
         slide.setDisplayOrder(req.getDisplayOrder() != null ? req.getDisplayOrder() : 0);
         slide.setActive(req.isActive());
         return heroSlideRepository.save(slide);
@@ -49,6 +55,82 @@ public class ContentService {
 
     @Transactional
     public void deleteHeroSlide(Long id) { heroSlideRepository.deleteById(id); }
+
+    // ==================== SERVICES (01 / SERVICES) ====================
+    public List<ServiceItem> listActiveServices() { return serviceItemRepository.findByActiveTrueOrderByDisplayOrderAsc(); }
+    public List<ServiceItem> listAllServices() { return serviceItemRepository.findAllByOrderByDisplayOrderAsc(); }
+    public ServiceItem getActiveServiceBySlug(String slug) {
+        return serviceItemRepository.findBySlugAndActiveTrue(slug)
+                .orElseThrow(() -> new ResourceNotFoundException("Service not found"));
+    }
+
+    @Transactional
+    public ServiceItem saveService(Long id, ContentDtos.ServiceItemRequest req) {
+        ServiceItem svc = id != null
+                ? serviceItemRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Service not found"))
+                : new ServiceItem();
+        svc.setTitle(req.getTitle().trim());
+        String slug = toSlug(req.getSlug(), req.getTitle());
+        if (id == null && serviceItemRepository.existsBySlug(slug)) {
+            slug = slug + "-" + (System.currentTimeMillis() % 10000);
+        }
+        svc.setSlug(slug);
+        svc.setIconName(req.getIconName() != null && !req.getIconName().isBlank() ? req.getIconName() : "book");
+        svc.setShortDescription(req.getShortDescription());
+        svc.setFullContentHtml(htmlSanitizer.sanitize(req.getFullContentHtml()));
+        svc.setDisplayOrder(req.getDisplayOrder() != null ? req.getDisplayOrder() : 0);
+        svc.setActive(req.isActive());
+        return serviceItemRepository.save(svc);
+    }
+
+    @Transactional
+    public void deleteService(Long id) { serviceItemRepository.deleteById(id); }
+
+    // ==================== HIGHLIGHT PILLARS (3-Col Hero Strip) ====================
+    public List<HighlightPillar> listActiveHighlightPillars() { return highlightPillarRepository.findByActiveTrueOrderByDisplayOrderAsc(); }
+    public List<HighlightPillar> listAllHighlightPillars() { return highlightPillarRepository.findAllByOrderByDisplayOrderAsc(); }
+
+    @Transactional
+    public HighlightPillar saveHighlightPillar(Long id, ContentDtos.HighlightPillarRequest req) {
+        HighlightPillar hp = id != null
+                ? highlightPillarRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Highlight pillar not found"))
+                : new HighlightPillar();
+        hp.setTitle(req.getTitle());
+        hp.setDescription(req.getDescription());
+        hp.setIconName(req.getIconName() != null ? req.getIconName() : "shield");
+        hp.setThemeVariant(req.getThemeVariant() != null ? req.getThemeVariant().toUpperCase() : "DARK");
+        hp.setDisplayOrder(req.getDisplayOrder() != null ? req.getDisplayOrder() : 0);
+        hp.setActive(req.isActive());
+        return highlightPillarRepository.save(hp);
+    }
+
+    @Transactional
+    public void deleteHighlightPillar(Long id) { highlightPillarRepository.deleteById(id); }
+
+    // ==================== TESTIMONIALS (05 / TESTIMONIALS) ====================
+    public List<Testimonial> listActiveTestimonials() { return testimonialRepository.findByActiveTrueOrderByDisplayOrderAscCreatedAtDesc(); }
+    public List<Testimonial> listAllTestimonials() { return testimonialRepository.findAllByOrderByDisplayOrderAscCreatedAtDesc(); }
+
+    @Transactional
+    public Testimonial saveTestimonial(Long id, ContentDtos.TestimonialRequest req) {
+        Testimonial t = id != null
+                ? testimonialRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Testimonial not found"))
+                : new Testimonial();
+        t.setQuoteText(req.getQuoteText());
+        t.setAuthorName(req.getAuthorName());
+        t.setPreparationLabel(req.getPreparationLabel().toUpperCase());
+        t.setRoleOrSelectionTag(req.getRoleOrSelectionTag() != null && !req.getRoleOrSelectionTag().isBlank()
+                ? req.getRoleOrSelectionTag() : req.getPreparationLabel());
+        t.setAvatarUrl(req.getAvatarUrl());
+        t.setRating(req.getRating() != null ? req.getRating() : 5);
+        t.setDisplayOrder(req.getDisplayOrder() != null ? req.getDisplayOrder() : 0);
+        t.setFeatured(req.isFeatured());
+        t.setActive(req.isActive());
+        return testimonialRepository.save(t);
+    }
+
+    @Transactional
+    public void deleteTestimonial(Long id) { testimonialRepository.deleteById(id); }
 
     // ==================== MARQUEE ITEMS ====================
     public List<MarqueeItem> listActiveMarqueeItems() { return marqueeItemRepository.findByActiveTrueOrderByDisplayOrderAsc(); }
@@ -70,8 +152,8 @@ public class ContentService {
     public void deleteMarqueeItem(Long id) { marqueeItemRepository.deleteById(id); }
 
     // ==================== PROGRAMS ====================
-    public List<Program> listPublicPrograms() { return programRepository.findByArchivedFalseOrderByFeaturedDescCreatedAtDesc(); }
-    public List<Program> listAllPrograms() { return programRepository.findAllByOrderByCreatedAtDesc(); }
+    public List<Program> listPublicPrograms() { return programRepository.findByArchivedFalseOrderByDisplayOrderAscFeaturedDescCreatedAtDesc(); }
+    public List<Program> listAllPrograms() { return programRepository.findAllByOrderByDisplayOrderAscCreatedAtDesc(); }
 
     public Program getPublicProgramBySlug(String slug) {
         return programRepository.findBySlugAndArchivedFalse(slug)
@@ -97,6 +179,8 @@ public class ContentService {
         p.setDuration(req.getDuration());
         p.setFeeLabel(req.getFeeLabel());
         p.setThumbnailUrl(req.getThumbnailUrl());
+        p.setIconName(req.getIconName() != null && !req.getIconName().isBlank() ? req.getIconName() : "shield");
+        p.setDisplayOrder(req.getDisplayOrder() != null ? req.getDisplayOrder() : 0);
         p.setFeatured(req.isFeatured());
         p.setArchived(req.isArchived());
         return programRepository.save(p);
@@ -172,20 +256,26 @@ public class ContentService {
     public void deleteInstructor(Long id) { instructorRepository.deleteById(id); }
 
     // ==================== SUCCESS STORIES ====================
-    public List<SuccessStory> listActiveSuccessStories() { return successStoryRepository.findByActiveTrueOrderByFeaturedDescCreatedAtDesc(); }
-    public List<SuccessStory> listAllSuccessStories() { return successStoryRepository.findAllByOrderByCreatedAtDesc(); }
+    public List<SuccessStory> listActiveSuccessStories() { return successStoryRepository.findByActiveTrueOrderByDisplayOrderAscFeaturedDescCreatedAtDesc(); }
+    public List<SuccessStory> listAllSuccessStories() { return successStoryRepository.findAllByOrderByDisplayOrderAscCreatedAtDesc(); }
 
     @Transactional
     public SuccessStory saveSuccessStory(Long id, ContentDtos.SuccessStoryRequest req) {
         SuccessStory s = id != null
                 ? successStoryRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Success story not found"))
                 : new SuccessStory();
-        s.setPersonName(req.getPersonName());
-        s.setRoleTag(req.getRoleTag());
+        s.setPathwayTag(req.getPathwayTag() != null && !req.getPathwayTag().isBlank() ? req.getPathwayTag().toUpperCase() : "BRITISH ARMY PATHWAY");
+        s.setStoryNumber(req.getStoryNumber() != null && !req.getStoryNumber().isBlank() ? req.getStoryNumber() : "01");
+        s.setTitle(req.getTitle());
+        s.setNarrative(req.getNarrative());
+        s.setTakeaway(req.getTakeaway());
+        s.setDisplayOrder(req.getDisplayOrder() != null ? req.getDisplayOrder() : 0);
+        s.setPersonName(req.getPersonName() != null && !req.getPersonName().isBlank() ? req.getPersonName() : req.getTitle());
+        s.setRoleTag(req.getRoleTag() != null && !req.getRoleTag().isBlank() ? req.getRoleTag() : s.getPathwayTag());
         s.setSelectionYear(req.getSelectionYear());
-        s.setTrack(req.getTrack());
+        s.setTrack(req.getTrack() != null ? req.getTrack() : "BRITISH_ARMY");
         s.setRating(req.getRating() != null ? req.getRating() : 5);
-        s.setTestimonial(req.getTestimonial());
+        s.setTestimonial(req.getTestimonial() != null && !req.getTestimonial().isBlank() ? req.getTestimonial() : req.getNarrative());
         s.setPhotoUrl(req.getPhotoUrl());
         s.setFeatured(req.isFeatured());
         s.setActive(req.isActive());
@@ -221,6 +311,7 @@ public class ContentService {
         n.setThumbnailUrl(req.getThumbnailUrl());
         n.setAttachmentUrl(req.getAttachmentUrl());
         n.setPublishedAt(req.getPublishedAt() != null ? req.getPublishedAt() : Instant.now());
+        n.setAuthorName(req.getAuthorName() != null && !req.getAuthorName().isBlank() ? req.getAuthorName() : "Admin");
         n.setStatus(req.getStatus() != null ? req.getStatus() : "PUBLISHED");
         return noticeRepository.save(n);
     }

@@ -32,6 +32,24 @@ public class SuccessStory extends BaseEntity {
     @Column(name = "photo_url", length = 500)
     private String photoUrl;
 
+    @Column(name = "pathway_tag", length = 120)
+    private String pathwayTag;
+
+    @Column(name = "story_number", length = 10)
+    private String storyNumber;
+
+    @Column(length = 220)
+    private String title;
+
+    @Column(columnDefinition = "TEXT")
+    private String narrative;
+
+    @Column(length = 255)
+    private String takeaway;
+
+    @Column(name = "display_order", nullable = false)
+    private Integer displayOrder;
+
     @Column(name = "is_featured", nullable = false)
     private boolean featured;
 

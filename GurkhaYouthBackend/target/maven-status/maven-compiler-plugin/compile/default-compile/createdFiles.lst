@@ -7,6 +7,7 @@ com\gurkhayouth\api\dto\ContentDtos.class
 com\gurkhayouth\api\common\PageMeta$PageMetaBuilder.class
 com\gurkhayouth\api\controller\AuthController.class
 com\gurkhayouth\api\entity\RefreshToken.class
+com\gurkhayouth\api\dto\ContentDtos$TestimonialRequest.class
 com\gurkhayouth\api\dto\ContentDtos$FaqRequest.class
 com\gurkhayouth\api\dto\AuthDtos$AuthResponse$AuthResponseBuilder.class
 com\gurkhayouth\api\common\ResourceNotFoundException.class
@@ -21,6 +22,7 @@ com\gurkhayouth\api\service\SiteSettingsService.class
 com\gurkhayouth\api\dto\ContentDtos$HeroSlideRequest.class
 com\gurkhayouth\api\common\ApiResponse$ApiResponseBuilder.class
 com\gurkhayouth\api\entity\Faq$FaqBuilder.class
+com\gurkhayouth\api\entity\Testimonial.class
 com\gurkhayouth\api\entity\MediaAsset$MediaAssetBuilder.class
 com\gurkhayouth\api\repository\FaqRepository.class
 com\gurkhayouth\api\repository\SuccessStoryRepository.class
@@ -28,8 +30,10 @@ com\gurkhayouth\api\repository\SiteSettingsRepository.class
 com\gurkhayouth\api\dto\PracticeDtos$AdminPracticeSetRequest.class
 com\gurkhayouth\api\entity\PracticeQuestion.class
 com\gurkhayouth\api\entity\RefreshToken$RefreshTokenBuilder.class
+com\gurkhayouth\api\dto\PublicHomeDto$PracticeTrackCardDto.class
 com\gurkhayouth\api\repository\RefreshTokenRepository.class
 com\gurkhayouth\api\dto\InquiryDtos$PublicInquiryRequest.class
+com\gurkhayouth\api\entity\ServiceItem$ServiceItemBuilder.class
 com\gurkhayouth\api\repository\WhyChooseUsRepository.class
 com\gurkhayouth\api\repository\InquiryRepository.class
 com\gurkhayouth\api\service\MediaService.class
@@ -53,6 +57,7 @@ com\gurkhayouth\api\dto\MediaDtos$GoogleDriveMediaRequest.class
 com\gurkhayouth\api\dto\AuthDtos$AdminProfileDto$AdminProfileDtoBuilder.class
 com\gurkhayouth\api\common\BadRequestException.class
 com\gurkhayouth\api\common\PageMeta.class
+com\gurkhayouth\api\repository\TestimonialRepository.class
 com\gurkhayouth\api\common\GlobalExceptionHandler.class
 com\gurkhayouth\api\security\AdminUserDetailsService.class
 com\gurkhayouth\api\security\JwtService.class
@@ -64,9 +69,12 @@ com\gurkhayouth\api\entity\Instructor$InstructorBuilder.class
 com\gurkhayouth\api\dto\PracticeDtos$PublicPracticeSetSummaryDto$PublicPracticeSetSummaryDtoBuilder.class
 com\gurkhayouth\api\entity\Faq.class
 com\gurkhayouth\api\entity\TrainingPackage$TrainingPackageBuilder.class
+com\gurkhayouth\api\dto\ContentDtos$ServiceItemRequest.class
 com\gurkhayouth\api\entity\PracticeSet$PracticeSetBuilder.class
 com\gurkhayouth\api\entity\Program.class
+com\gurkhayouth\api\repository\ServiceItemRepository.class
 com\gurkhayouth\api\entity\Notice.class
+com\gurkhayouth\api\service\PracticeService$1.class
 com\gurkhayouth\api\dto\PracticeDtos.class
 com\gurkhayouth\api\dto\ContentDtos$MarqueeItemRequest.class
 com\gurkhayouth\api\common\ApiResponse.class
@@ -93,6 +101,7 @@ com\gurkhayouth\api\entity\PracticeSet.class
 com\gurkhayouth\api\config\RateLimitFilter.class
 com\gurkhayouth\api\repository\HeroSlideRepository.class
 com\gurkhayouth\api\config\AdminPasswordBootstrap.class
+com\gurkhayouth\api\dto\PublicHomeDto$SampleQuestionDto.class
 com\gurkhayouth\api\controller\PublicController.class
 com\gurkhayouth\api\config\WebMvcConfig.class
 com\gurkhayouth\api\entity\TrainingPackage.class
@@ -101,10 +110,12 @@ com\gurkhayouth\api\entity\Inquiry.class
 com\gurkhayouth\api\repository\ProgramRepository.class
 com\gurkhayouth\api\service\DashboardService.class
 com\gurkhayouth\api\dto\ContentDtos$NoticeRequest.class
+com\gurkhayouth\api\dto\PublicHomeDto$SampleQuestionDto$SampleQuestionDtoBuilder.class
 com\gurkhayouth\api\security\JwtAuthenticationFilter.class
 com\gurkhayouth\api\dto\InquiryDtos.class
 com\gurkhayouth\api\entity\HeroSlide.class
 com\gurkhayouth\api\entity\Notice$NoticeBuilder.class
+com\gurkhayouth\api\entity\ServiceItem.class
 com\gurkhayouth\api\entity\BaseEntity.class
 com\gurkhayouth\api\repository\NoticeRepository.class
 com\gurkhayouth\api\entity\Admin.class
@@ -112,6 +123,8 @@ com\gurkhayouth\api\controller\AdminMediaController.class
 com\gurkhayouth\api\entity\WhyChooseUs.class
 com\gurkhayouth\api\dto\ContentDtos$ProgramRequest.class
 com\gurkhayouth\api\entity\Admin$AdminBuilder.class
+com\gurkhayouth\api\entity\Testimonial$TestimonialBuilder.class
 com\gurkhayouth\api\controller\AdminInquiryController.class
+com\gurkhayouth\api\dto\PublicHomeDto$PracticeTrackCardDto$PracticeTrackCardDtoBuilder.class
 com\gurkhayouth\api\entity\MarqueeItem.class
 com\gurkhayouth\api\repository\InstructorRepository.class

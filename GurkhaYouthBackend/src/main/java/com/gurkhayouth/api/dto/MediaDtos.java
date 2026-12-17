@@ -16,6 +16,12 @@ public class MediaDtos {
         @Size(max = 60)
         private String category;
 
+        private String categoryLabel;
+        private String captionTitle;
+        private String locationOrBatch;
+        private boolean showOnHome = false;
+        private Integer displayOrder = 0;
+
         @NotBlank
         @Size(max = 600)
         private String fileUrl;

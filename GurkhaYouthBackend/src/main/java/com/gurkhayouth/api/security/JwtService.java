@@ -25,9 +25,9 @@ public class JwtService {
     private final SecureRandom secureRandom = new SecureRandom();
 
     public JwtService(
-            @Value("${app.jwt.secret}") String secret,
-            @Value("${app.jwt.access-expiration-ms}") long accessExpirationMs,
-            @Value("${app.jwt.refresh-expiration-ms}") long refreshExpirationMs
+            @Value("${app.jwt.secret:GurkhaYouthSuperSecretJwtKey2026ForHS256SigningMustBeLongEnough!}") String secret,
+            @Value("${app.jwt.access-expiration-ms:900000}") long accessExpirationMs,
+            @Value("${app.jwt.refresh-expiration-ms:604800000}") long refreshExpirationMs
     ) {
         this.signingKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         this.accessExpirationMs = accessExpirationMs;
