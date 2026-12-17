@@ -1,0 +1,148 @@
+import 'dotenv/config';
+import path from 'node:path';
+import express, { Request, Response } from 'express';
+import cookieParser from 'cookie-parser';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import compression from 'compression';
+import axios, { AxiosRequestConfig } from 'axios';
+import multer from 'multer';
+import FormData from 'form-data';
+
+const app = express();
+const PORT = Number(process.env.PORT || 3001);
+const API_BASE_URL = process.env.API_BASE_URL || 'http://localhost:8080/api/v1';
+
+const http = axios.create({ baseURL: API_BASE_URL, timeout: 12000 });
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 15 * 1024 * 1024 } });
+
+app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
+app.use(compression());
+app.use(morgan('dev'));
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser(process.env.COOKIE_SECRET || 'gurkhayouth-secret'));
+
+function setAuthCookies(res: Response, authData: { accessToken: string; refreshToken: string }) {
+  const isProd = process.env.NODE_ENV === 'production';
+  res.cookie('gy_access_token', authData.accessToken, { httpOnly: true, sameSite: 'lax', secure: isProd, maxAge: 15 * 60 * 1000 });
+  res.cookie('gy_refresh_token', authData.refreshToken, { httpOnly: true, sameSite: 'lax', secure: isProd, maxAge: 7 * 24 * 60 * 60 * 1000 });
+}
+
+async function adminForward(req: Request, res: Response, config: AxiosRequestConfig) {
+  const accessToken = req.cookies?.gy_access_token;
+  const refreshToken = req.cookies?.gy_refresh_token;
+
+  const callWith = (token: string) =>
+    http({ ...config, headers: { ...(config.headers || {}), Authorization: `Bearer ${token}` } });
+
+  if (accessToken) {
+    try {
+      return await callWith(accessToken);
+    } catch (err: any) {
+      if (err?.response?.status !== 401 || !refreshToken) throw err;
+    }
+  }
+  if (!refreshToken) throw Object.assign(new Error('Unauthorized'), { status: 401 });
+
+  const refreshResp = await http.post('/auth/refresh', { refreshToken });
+  const authData = refreshResp.data.data;
+  setAuthCookies(res, authData);
+  return callWith(authData.accessToken);
+}
+
+// Auth BFF
+app.post('/api/bff/auth/login', async (req, res) => {
+  try {
+    const resp = await http.post('/auth/login', req.body);
+    setAuthCookies(res, resp.data.data);
+    res.json({ success: true, admin: resp.data.data.admin });
+  } catch (err: any) {
+    res.status(err?.response?.status || 401).json(err?.response?.data || { success: false, message: 'Login failed' });
+  }
+});
+
+app.post('/api/bff/auth/logout', async (req, res) => {
+  try {
+    if (req.cookies?.gy_refresh_token) await http.post('/auth/logout', { refreshToken: req.cookies.gy_refresh_token });
+  } catch {}
+  res.clearCookie('gy_access_token');
+  res.clearCookie('gy_refresh_token');
+  res.json({ success: true });
+});
+
+app.get('/api/bff/auth/me', async (req, res) => {
+  try {
+    const resp = await adminForward(req, res, { method: 'GET', url: '/auth/me' });
+    res.json(resp.data);
+  } catch (err: any) {
+    res.status(err?.response?.status || 401).json({ success: false, message: 'Unauthorized' });
+  }
+});
+
+// Public Proxy
+app.use('/api/bff/public', async (req, res) => {
+  try {
+    const resp = await http({
+      method: req.method as any,
+      url: `/public${req.url}`,
+      data: req.method !== 'GET' ? req.body : undefined
+    });
+    res.status(resp.status).json(resp.data);
+  } catch (err: any) {
+    res.status(err?.response?.status || 500).json(err?.response?.data || { success: false, message: 'Backend error' });
+  }
+});
+
+// Admin Media Upload
+app.post('/api/bff/admin/media/upload', upload.single('file'), async (req, res) => {
+  try {
+    if (!req.file) return res.status(400).json({ success: false, message: 'File required' });
+    const form = new FormData();
+    form.append('file', req.file.buffer, { filename: req.file.originalname, contentType: req.file.mimetype });
+    form.append('title', req.body.title || req.file.originalname);
+    form.append('category', req.body.category || 'Gallery');
+    const resp = await adminForward(req, res, { method: 'POST', url: '/admin/media/upload', data: form, headers: form.getHeaders() });
+    res.json(resp.data);
+  } catch (err: any) {
+    res.status(err?.response?.status || 500).json(err?.response?.data || { success: false, message: 'Upload failed' });
+  }
+});
+
+// Admin CSV Export
+app.get('/api/bff/admin/inquiries/export', async (req, res) => {
+  try {
+    const resp = await adminForward(req, res, { method: 'GET', url: '/admin/inquiries/export', responseType: 'arraybuffer' });
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename=gurkhayouth-inquiries.csv');
+    res.send(Buffer.from(resp.data));
+  } catch (err: any) {
+    res.status(err?.response?.status || 401).send('Export failed');
+  }
+});
+
+// Generic Admin Proxy
+app.use('/api/bff/admin', async (req, res) => {
+  try {
+    const resp = await adminForward(req, res, {
+      method: req.method as any,
+      url: `/admin${req.url}`,
+      data: req.method !== 'GET' ? req.body : undefined
+    });
+    res.status(resp.status).json(resp.data);
+  } catch (err: any) {
+    res.status(err?.response?.status || 500).json(err?.response?.data || { success: false, message: 'Admin API error' });
+  }
+});
+
+// Serve built React SPA + public assets
+const distDir = path.join(__dirname, '..', 'dist');
+app.use(express.static(path.join(__dirname, '..', 'public')));
+app.use(express.static(distDir));
+app.get('*', (_req, res) => {
+  res.sendFile(path.join(distDir, 'index.html'));
+});
+
+app.listen(PORT, () => {
+  console.log(`GurkhaYouth TypeScript Frontend + BFF running at http://localhost:${PORT}`);
+});

@@ -1,0 +1,56 @@
+import React, { useEffect, useState } from 'react';
+import { publicApi } from '../../services/api';
+import { useParallax, useScrollReveal } from '../../hooks/useAnimations';
+import type { PublicHomeData } from '../../types';
+import { HeroBanner } from '../../components/home/HeroBanner';
+import { HighlightStrip } from '../../components/home/HighlightStrip';
+import { AboutSection } from '../../components/home/AboutSection';
+import {
+  CtaStrip,
+  GalleryGrid,
+  NoticesSection,
+  PracticeCallout,
+  ProgramsSection,
+  StatsBand,
+  TestimonialsSlider
+} from '../../components/home/HomeSections';
+
+interface HomePageProps {
+  onOpenInquiry: () => void;
+  onOpenVideo: (url: string) => void;
+  onOpenLightbox: (item: { src: string; caption: string }) => void;
+}
+
+export const HomePage: React.FC<HomePageProps> = ({ onOpenInquiry, onOpenVideo, onOpenLightbox }) => {
+  const [data, setData] = useState<PublicHomeData | null>(null);
+
+  useEffect(() => {
+    publicApi.getHome().then(setData).catch(() => {});
+  }, []);
+
+  useScrollReveal([data]);
+  useParallax();
+
+  if (!data) {
+    return (
+      <div className="min-h-[70vh] flex items-center justify-center bg-brand-dark text-white text-sm font-semibold">
+        Loading GurkhaYouth...
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <HeroBanner slides={data.heroSlides || []} settings={data.settings} />
+      <HighlightStrip highlights={data.highlights || []} />
+      <AboutSection settings={data.settings} onOpenVideo={onOpenVideo} />
+      <CtaStrip settings={data.settings} onOpenInquiry={onOpenInquiry} />
+      <ProgramsSection programs={data.programs || []} />
+      <StatsBand settings={data.settings} />
+      <PracticeCallout latestPracticeSet={data.latestPracticeSet} />
+      <GalleryGrid items={data.galleryHighlights || []} onSelect={onOpenLightbox} />
+      <TestimonialsSlider testimonials={data.testimonials || []} />
+      <NoticesSection notices={data.notices || []} />
+    </>
+  );
+};

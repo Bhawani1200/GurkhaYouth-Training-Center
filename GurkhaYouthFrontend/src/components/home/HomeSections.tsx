@@ -1,0 +1,195 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { useCountUp } from '../../hooks/useAnimations';
+import type { MediaAsset, Notice, PracticeSetSummary, Program, SiteSettings, Testimonial } from '../../types';
+import { NoticeCard, ProgramCard, SectionHeader } from '../ui/SharedCards';
+
+export const CtaStrip: React.FC<{ settings: SiteSettings; onOpenInquiry: () => void }> = ({ settings, onOpenInquiry }) => (
+  <section className="bg-brand-surface text-white py-14 border-y-4 border-brand-crimson">
+    <div data-reveal="zoom-in" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div>
+        <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-wide">
+          {settings.ctaBannerTitle || 'Preparing Young Men Aged 18–21 for Final Selection'}
+        </h2>
+        <p className="text-sm sm:text-base text-slate-300 mt-1.5">
+          {settings.ctaBannerSubtitle || 'Book a free physical baseline check, BMI assessment, and academic consultation in Pokhara.'}
+        </p>
+      </div>
+      <button
+        type="button"
+        onClick={onOpenInquiry}
+        className="shrink-0 px-8 py-4 rounded-sm bg-brand-crimson hover:bg-brand-accent text-white text-sm font-bold uppercase tracking-wider shadow-lg transition transform hover:-translate-y-0.5"
+      >
+        Inquire Now
+      </button>
+    </div>
+  </section>
+);
+
+export const ProgramsSection: React.FC<{ programs: Program[] }> = ({ programs }) => (
+  <section className="bg-subtle py-20 lg:py-28">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeader eyebrow="OUR PROGRAMS" title="We Offer Structured Training" />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {programs.slice(0, 3).map((p, idx) => (
+          <ProgramCard key={p.id} program={p} delay={idx * 120} />
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+export const StatsBand: React.FC<{ settings: SiteSettings }> = ({ settings }) => {
+  const trainees = useCountUp(settings.statTraineesCount || 1480);
+  const selections = useCountUp(settings.statSelectionsCount || 342);
+
+  return (
+    <section className="grid grid-cols-1 lg:grid-cols-12 overflow-hidden min-h-[420px]">
+      <div className="lg:col-span-6 relative bg-brand-dark text-white p-12 sm:p-16 lg:p-20 flex items-center overflow-hidden">
+        <img
+          data-parallax="0.15"
+          src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80"
+          alt="GurkhaYouth Track"
+          className="absolute inset-0 w-full h-[120%] -top-[10%] object-cover opacity-25"
+        />
+        <div data-reveal="fade-left" className="relative z-10 max-w-lg space-y-5">
+          <div className="text-sm font-bold uppercase tracking-[0.2em] text-brand-accent">GURKHAYOUTH TRAINING CENTER</div>
+          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+            Best Pre-Recruitment Preparation in Nepal
+          </h2>
+          <p className="text-base text-slate-300 leading-relaxed">
+            Every trainee receives measurable weekly progress tracking across 2.4km run timings, 25kg doko carry endurance, written Mathematics &amp; English mock scores, and board interview readiness.
+          </p>
+        </div>
+      </div>
+
+      <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2">
+        <div ref={trainees.ref} data-reveal="fade-up" className="bg-brand-crimson text-white p-12 sm:p-16 flex flex-col justify-center items-center text-center">
+          <div className="font-heading text-6xl sm:text-7xl font-black">{trainees.value.toLocaleString()}+</div>
+          <div className="text-sm font-bold uppercase tracking-[0.18em] mt-4 text-white/95">{settings.statTraineesLabel || 'Trainees Trained'}</div>
+        </div>
+        <div ref={selections.ref} data-reveal="fade-up" data-delay={150} className="bg-brand-surface text-white p-12 sm:p-16 flex flex-col justify-center items-center text-center">
+          <div className="font-heading text-6xl sm:text-7xl font-black text-brand-accent">{selections.value.toLocaleString()}+</div>
+          <div className="text-sm font-bold uppercase tracking-[0.18em] mt-4 text-slate-300">{settings.statSelectionsLabel || 'Final Selections'}</div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export const PracticeCallout: React.FC<{ latestPracticeSet?: PracticeSetSummary }> = ({ latestPracticeSet }) => {
+  if (!latestPracticeSet) return null;
+  return (
+    <section className="bg-white py-16 border-b border-slate-200">
+      <div data-reveal="fade-up" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded bg-subtle border-l-4 border-brand-crimson p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm">
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs font-bold uppercase">
+              <span className="px-3 py-1 rounded-sm bg-brand-crimson text-white">Week {latestPracticeSet.weekNumber}</span>
+              <span className="px-3 py-1 rounded-sm bg-brand-surface text-white">{latestPracticeSet.track.replace('_', ' ')}</span>
+              <span className="text-muted text-sm">⏱ {latestPracticeSet.durationMinutes} Minutes</span>
+            </div>
+            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-ink">{latestPracticeSet.title}</h2>
+            <p className="text-sm sm:text-base text-muted">{latestPracticeSet.description}</p>
+          </div>
+          <Link
+            to={`/practice/${latestPracticeSet.slug}`}
+            className="shrink-0 inline-flex items-center px-7 py-4 rounded-sm bg-brand-crimson hover:bg-brand-accent text-white text-sm font-bold uppercase tracking-wider shadow transition transform hover:-translate-y-0.5"
+          >
+            Start Practice Now →
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export const GalleryGrid: React.FC<{ items: MediaAsset[]; onSelect: (item: { src: string; caption: string }) => void }> = ({ items, onSelect }) => (
+  <section className="bg-white py-20 lg:py-28">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeader eyebrow="OUR TRAINING GROUND" title="Latest Gallery & Batches" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        {items.slice(0, 6).map((item, idx) => (
+          <button
+            key={item.id}
+            type="button"
+            data-reveal="zoom-in"
+            data-delay={(idx % 3) * 100}
+            onClick={() => onSelect({ src: item.fileUrl, caption: `${item.captionTitle || item.title} — ${item.locationOrBatch || ''}` })}
+            className="group relative h-72 sm:h-80 rounded overflow-hidden shadow-sm hover:shadow-xl transition text-left bg-brand-dark"
+          >
+            <img src={item.fileUrl} alt={item.title} className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-85 group-hover:opacity-95 transition" />
+            <div className="absolute bottom-0 inset-x-0 p-6 text-white">
+              <span className="inline-block px-2.5 py-1 rounded-sm bg-brand-crimson text-xs font-bold uppercase tracking-wider mb-2">
+                {item.categoryLabel || 'PHYSICAL DRILL'}
+              </span>
+              <h3 className="font-heading font-bold text-lg sm:text-xl leading-snug">{item.captionTitle || item.title}</h3>
+              <p className="text-sm text-slate-300 mt-1">{item.locationOrBatch || 'Pokhara Campus'}</p>
+            </div>
+          </button>
+        ))}
+      </div>
+      <div className="text-center mt-12">
+        <Link to="/gallery" className="inline-flex items-center px-8 py-4 rounded-sm bg-brand-surface hover:bg-brand-crimson text-white text-sm font-bold uppercase tracking-wider transition">
+          View Full Gallery →
+        </Link>
+      </div>
+    </div>
+  </section>
+);
+
+export const TestimonialsSlider: React.FC<{ testimonials: Testimonial[] }> = ({ testimonials }) => {
+  const [idx, setIdx] = React.useState(0);
+
+  React.useEffect(() => {
+    if (testimonials.length <= 1) return;
+    const t = window.setInterval(() => setIdx((i) => (i + 1) % testimonials.length), 6500);
+    return () => window.clearInterval(t);
+  }, [testimonials.length]);
+
+  return (
+    <section className="bg-brand-surface text-white py-20 lg:py-28 overflow-hidden">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeader eyebrow="CANDIDATE VOICES" title="Read Testimonials" light />
+        <div className="overflow-hidden">
+          <div className="flex transition-transform duration-500 ease-out" style={{ transform: `translateX(-${idx * 100}%)` }}>
+            {testimonials.map((t) => (
+              <div key={t.id} className="w-full shrink-0 px-2 sm:px-8">
+                <div className="bg-white/5 border border-white/10 rounded p-10 sm:p-12 text-center max-w-3xl mx-auto">
+                  <img
+                    src={t.avatarUrl || 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80'}
+                    alt={t.authorName || 'Candidate'}
+                    className="w-24 h-24 rounded-full object-cover mx-auto border-4 border-brand-crimson shadow-lg mb-6"
+                  />
+                  <p className="text-lg sm:text-xl lg:text-2xl text-slate-100 leading-relaxed italic">“{t.quoteText}”</p>
+                  <div className="mt-6 font-heading font-bold text-white text-lg sm:text-xl">{t.authorName || 'GurkhaYouth Trainee'}</div>
+                  <div className="text-sm font-bold uppercase tracking-wider text-brand-accent mt-1">{t.roleOrSelectionTag || t.preparationLabel}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        {testimonials.length > 1 && (
+          <div className="flex items-center justify-center gap-3 mt-8">
+            <button type="button" onClick={() => setIdx((i) => (i - 1 + testimonials.length) % testimonials.length)} className="w-11 h-11 rounded-sm bg-white/10 hover:bg-brand-crimson text-white font-bold text-lg transition">←</button>
+            <button type="button" onClick={() => setIdx((i) => (i + 1) % testimonials.length)} className="w-11 h-11 rounded-sm bg-white/10 hover:bg-brand-crimson text-white font-bold text-lg transition">→</button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
+
+export const NoticesSection: React.FC<{ notices: Notice[] }> = ({ notices }) => (
+  <section className="bg-subtle py-20 lg:py-28">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeader eyebrow="OUR NOTICES" title="Latest Recruitment & Exam Updates" />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {notices.slice(0, 3).map((n, idx) => (
+          <NoticeCard key={n.id} notice={n} delay={idx * 120} />
+        ))}
+      </div>
+    </div>
+  </section>
+);
