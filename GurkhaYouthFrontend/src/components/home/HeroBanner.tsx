@@ -7,19 +7,24 @@ interface HeroBannerProps {
   settings: SiteSettings;
 }
 
+const DEFAULT_CAROUSEL_IMAGES = [
+  '/images/ca1.webp',
+  '/images/image1.jpeg',
+  '/images/pro2.jpg',
+  '/images/pro3.jpg'
+];
+
 export const HeroBanner: React.FC<HeroBannerProps> = ({ slides, settings }) => {
   const activeSlides = slides.length
     ? slides
-    : [
-        {
-          id: 1,
-          title: 'WE BUILD FUTURE GURKHAS',
-          subtitle: settings.heroSubheadline || '',
-          imageUrl: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1800&q=85',
-          displayOrder: 1,
-          active: true
-        }
-      ];
+    : DEFAULT_CAROUSEL_IMAGES.map((img, i) => ({
+        id: i + 1,
+        title: 'WE BUILD FUTURE GURKHAS',
+        subtitle: settings.heroSubheadline || '',
+        imageUrl: img,
+        displayOrder: i + 1,
+        active: true
+      }));
 
   const [idx, setIdx] = useState(0);
 
@@ -30,23 +35,24 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ slides, settings }) => {
   }, [activeSlides.length]);
 
   return (
-    <section className="relative bg-brand-dark overflow-hidden min-h-[660px] lg:min-h-[740px] flex items-center">
+    <section className="relative bg-brand-dark overflow-hidden min-h-[700px] lg:min-h-[780px] flex items-center">
       {activeSlides.map((slide, i) => (
         <div
           key={slide.id}
           className={`absolute inset-0 transition-opacity duration-700 ${i === idx ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
         >
-          <img
-            data-parallax="0.25"
-            src={slide.imageUrl}
-            alt={slide.title}
-            className="w-full h-[115%] -top-[7%] relative object-cover object-center animate-ken-burns"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0E1A16]/95 via-[#13221D]/75 to-[#13221D]/25" />
+          <div data-parallax="0.06" className="w-full h-[108%] -top-[4%] relative">
+            <img
+              src={slide.imageUrl}
+              alt={slide.title}
+              className="w-full h-full object-cover object-center animate-ken-burns"
+            />
+          </div>
+          <div className="absolute inset-0 bg-[#0E1A16]/45" />
         </div>
       ))}
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+      <div className="relative z-10 max-w-[1320px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-28 pb-36 lg:pt-32 lg:pb-44">
         <div className="max-w-3xl space-y-6">
           <div className="hero-animate-1 inline-block text-sm font-bold uppercase tracking-[0.22em] text-brand-accent">
             {settings.heroKicker || 'PRE-RECRUITMENT ACADEMY • NEPAL'}
@@ -76,16 +82,36 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ slides, settings }) => {
         </div>
 
         {activeSlides.length > 1 && (
-          <div className="mt-12 flex items-center gap-2.5">
-            {activeSlides.map((s, i) => (
+          <div className="mt-12 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2.5">
+              {activeSlides.map((s, i) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-label={`Slide ${i + 1}`}
+                  onClick={() => setIdx(i)}
+                  className={`h-2 rounded-sm transition-all ${i === idx ? 'bg-brand-accent w-10' : 'bg-white/40 w-5'}`}
+                />
+              ))}
+            </div>
+            <div className="flex items-center gap-2">
               <button
-                key={s.id}
                 type="button"
-                aria-label={`Slide ${i + 1}`}
-                onClick={() => setIdx(i)}
-                className={`h-2 rounded-sm transition-all ${i === idx ? 'bg-brand-accent w-10' : 'bg-white/40 w-5'}`}
-              />
-            ))}
+                aria-label="Previous slide"
+                onClick={() => setIdx((i) => (i - 1 + activeSlides.length) % activeSlides.length)}
+                className="w-10 h-10 rounded-sm bg-black/40 hover:bg-brand-crimson text-white font-bold transition"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                aria-label="Next slide"
+                onClick={() => setIdx((i) => (i + 1) % activeSlides.length)}
+                className="w-10 h-10 rounded-sm bg-black/40 hover:bg-brand-crimson text-white font-bold transition"
+              >
+                →
+              </button>
+            </div>
           </div>
         )}
       </div>

@@ -15,15 +15,15 @@ export const PracticeListPage: React.FC = () => {
 
   return (
     <>
-      <section className="bg-brand-surface text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-brand-surface text-white py-20 pt-24">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-sm font-bold uppercase tracking-[0.2em] text-brand-accent">Open Access — No Login Required</div>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-2">Weekly Practice Questions Portal</h1>
-          <p className="text-slate-300 mt-2 max-w-2xl text-base">Practice Mathematics, English, GK, IQ reasoning, and Interview prompts every week. Supports English &amp; Nepali (देवनागरी).</p>
+          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold mt-2">Weekly Practice Questions Portal</h1>
+          <p className="text-slate-300 mt-3 max-w-2xl text-base sm:text-lg">Practice Mathematics, English, GK, IQ reasoning, and Interview prompts every week. Supports English &amp; Nepali (देवनागरी).</p>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+      <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-8">
         <div className="bg-subtle border border-slate-200 rounded p-4 flex flex-wrap gap-4">
           <select value={track} onChange={(e) => setSearchParams({ track: e.target.value, category })} className="rounded-sm border border-slate-300 px-3 py-2 text-sm bg-white">
             <option value="ALL">All Tracks</option>

@@ -15,51 +15,51 @@
   }
 }
 
-/* ==================== WILCON + SCROLL REVEAL ANIMATIONS ==================== */
+/* ==================== SMOOTH WILCON SCROLL & ENTRANCE ANIMATIONS ==================== */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 32px, 0);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 [data-reveal="fade-left"] {
-  transform: translateX(-32px);
+  transform: translate3d(-36px, 0, 0);
 }
 [data-reveal="fade-right"] {
-  transform: translateX(32px);
+  transform: translate3d(36px, 0, 0);
 }
 [data-reveal="zoom-in"] {
-  transform: scale(0.94);
+  transform: translate3d(0, 16px, 0) scale(0.95);
 }
 [data-reveal].is-visible {
   opacity: 1;
-  transform: translate(0, 0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* Hero Staggered Entrance */
+/* Smooth Hero Staggered Entrance */
 @keyframes gy-hero-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate3d(0, 28px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-.hero-animate-1 { animation: gy-hero-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
-.hero-animate-2 { animation: gy-hero-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
-.hero-animate-3 { animation: gy-hero-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
+.hero-animate-1 { animation: gy-hero-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+.hero-animate-2 { animation: gy-hero-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both; }
+.hero-animate-3 { animation: gy-hero-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both; }
 
-/* Subtle Ken Burns Slow Zoom on Hero Photo */
+/* Subtle Ken Burns Drift on Hero Photo (minimal zoom) */
 @keyframes gy-ken-burns {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.07); }
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.015) translate3d(0, 0, 0); }
 }
 .animate-ken-burns {
-  animation: gy-ken-burns 14s ease-out forwards;
+  animation: gy-ken-burns 16s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
 }
 
-/* Pulse Ring for Play Video Button */
+/* Smooth Pulse Ring for Play Video Button */
 @keyframes gy-pulse-ring {
-  0% { transform: scale(0.95); opacity: 0.7; }
-  70% { transform: scale(1.35); opacity: 0; }
-  100% { transform: scale(1.35); opacity: 0; }
+  0% { transform: scale(0.95); opacity: 0.75; }
+  75% { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
 }
 .animate-pulse-ring::before {
   content: '';
@@ -67,16 +67,16 @@
   inset: -4px;
   border-radius: 9999px;
   border: 2px solid #D94E2A;
-  animation: gy-pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  animation: gy-pulse-ring 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-/* Modal Pop-In */
+/* Smooth Modal Pop-In */
 @keyframes gy-modal-in {
-  from { opacity: 0; transform: scale(0.95) translateY(10px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
+  from { opacity: 0; transform: scale(0.96) translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
 }
 .animate-modal-in {
-  animation: gy-modal-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: gy-modal-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

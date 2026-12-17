@@ -22,15 +22,15 @@ export const ProgramsPage: React.FC = () => {
 
   return (
     <>
-      <section className="bg-brand-surface text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-brand-surface text-white py-20 pt-24">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-sm font-bold uppercase tracking-[0.2em] text-brand-accent">Training Catalog</div>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-2">All Pre-Recruitment Programs</h1>
-          <p className="text-slate-300 mt-2 max-w-2xl text-base">Choose from full 6-month British Army &amp; SPF tracks or specialized physical, academic, interview, and pre-medical bootcamps.</p>
+          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold mt-2">All Pre-Recruitment Programs</h1>
+          <p className="text-slate-300 mt-3 max-w-2xl text-base sm:text-lg">Choose from full 6-month British Army &amp; SPF tracks or specialized physical, academic, interview, and pre-medical bootcamps.</p>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
           <div className="flex flex-wrap gap-2">
             {['ALL', 'ONGOING', 'UPCOMING'].map((st) => (
@@ -77,14 +77,14 @@ export const ProgramDetailPage: React.FC<{ onOpenInquiry: () => void }> = ({ onO
 
   return (
     <>
-      <section className="bg-brand-surface text-white py-12">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-brand-surface text-white py-20 pt-24">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           <Link to="/programs" className="text-xs font-bold uppercase tracking-wider text-brand-accent hover:underline">← All Programs</Link>
-          <h1 className="font-heading text-3xl sm:text-4xl font-extrabold mt-3">{program.title}</h1>
-          <p className="text-slate-300 mt-3 text-base max-w-3xl">{program.shortDescription}</p>
+          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold mt-3">{program.title}</h1>
+          <p className="text-slate-300 mt-3 text-base sm:text-lg max-w-3xl">{program.shortDescription}</p>
         </div>
       </section>
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-3 gap-10">
         <div className="lg:col-span-2 space-y-6">
           {program.thumbnailUrl && <img src={program.thumbnailUrl} alt={program.title} className="w-full h-72 object-cover rounded border border-slate-200 shadow-sm" />}
           <div className="bg-white rounded border border-slate-200 p-6 sm:p-8 prose-gy" dangerouslySetInnerHTML={{ __html: program.fullDescription }} />
@@ -113,15 +113,15 @@ export const AboutPage: React.FC = () => {
 
   return (
     <>
-      <section className="bg-brand-surface text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-brand-surface text-white py-20 pt-24">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-sm font-bold uppercase tracking-[0.2em] text-brand-accent">About Us</div>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-2">Built by Veterans, Focused on Character</h1>
-          <p className="text-slate-300 mt-2 max-w-2xl text-base">GurkhaYouth Training Center in Pokhara combines retired military discipline with modern sports science and academic coaching.</p>
+          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold mt-2">Built by Veterans, Focused on Character</h1>
+          <p className="text-slate-300 mt-3 max-w-2xl text-base sm:text-lg">GurkhaYouth Training Center in Pokhara combines retired military discipline with modern sports science and academic coaching.</p>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+      <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <div className="bg-subtle border border-slate-200 rounded p-6 sm:p-8">
           <h2 className="font-heading text-2xl font-extrabold text-ink mb-5">Daily Residential Training Timetable</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
@@ -158,13 +158,13 @@ export const GalleryPage: React.FC<{ onOpenLightbox: (item: { src: string; capti
 
   return (
     <>
-      <section className="bg-brand-surface text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-brand-surface text-white py-20 pt-24">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-sm font-bold uppercase tracking-[0.2em] text-brand-accent">Campus &amp; Ground</div>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-2">Training Photo Gallery</h1>
+          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold mt-2">Training Photo Gallery</h1>
         </div>
       </section>
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {items.map((img) => (
           <button
             key={img.id}
@@ -172,12 +172,12 @@ export const GalleryPage: React.FC<{ onOpenLightbox: (item: { src: string; capti
             onClick={() => onOpenLightbox({ src: img.fileUrl, caption: `${img.captionTitle || img.title} — ${img.description || ''}` })}
             className="group rounded overflow-hidden border border-slate-200 shadow-sm text-left bg-white hover:shadow-lg transition"
           >
-            <div className="h-64 overflow-hidden bg-slate-100">
+            <div className="h-[270px] overflow-hidden bg-slate-100">
               <img src={img.fileUrl} alt={img.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             </div>
-            <div className="p-5">
-              <div className="font-bold text-ink text-base">{img.captionTitle || img.title}</div>
-              {img.description && <p className="text-xs text-muted mt-1">{img.description}</p>}
+            <div className="p-6">
+              <div className="font-heading font-bold text-ink text-lg min-h-[1.75rem] truncate">{img.captionTitle || img.title}</div>
+              {img.description && <p className="text-sm text-muted mt-1 line-clamp-2 min-h-[2.5rem]">{img.description}</p>}
             </div>
           </button>
         ))}
@@ -193,13 +193,13 @@ export const NoticesPage: React.FC = () => {
 
   return (
     <>
-      <section className="bg-brand-surface text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-brand-surface text-white py-20 pt-24">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-sm font-bold uppercase tracking-[0.2em] text-brand-accent">Updates &amp; Articles</div>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-2">Recruitment Notices &amp; Training Guides</h1>
+          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold mt-2">Recruitment Notices &amp; Training Guides</h1>
         </div>
       </section>
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-3 gap-8">
         {notices.map((n, idx) => (
           <NoticeCard key={n.id} notice={n} delay={idx * 80} />
         ))}
@@ -238,13 +238,13 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
 
   return (
     <>
-      <section className="bg-brand-surface text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-brand-surface text-white py-20 pt-24">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-sm font-bold uppercase tracking-[0.2em] text-brand-accent">Get In Touch</div>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-2">Contact &amp; Student Inquiry</h1>
+          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold mt-2">Contact &amp; Student Inquiry</h1>
         </div>
       </section>
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-5 space-y-4 bg-subtle border border-slate-200 rounded p-6">
           <h2 className="font-heading font-extrabold text-xl text-ink">Campus Details</h2>
           <p className="text-sm text-muted">📍 <strong>Address:</strong> {settings.address}</p>

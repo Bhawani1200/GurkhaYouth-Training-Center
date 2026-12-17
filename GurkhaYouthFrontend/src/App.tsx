@@ -38,7 +38,7 @@ const PublicLayout: React.FC<{
 }> = ({ settings, onOpenInquiry }) => (
   <>
     <Header settings={settings} onOpenInquiry={onOpenInquiry} />
-    <main>
+    <main className="overflow-x-hidden">
       <Outlet />
     </main>
     <Footer settings={settings} onOpenInquiry={onOpenInquiry} />

@@ -19,7 +19,7 @@ export function useScrollReveal(deps: unknown[] = []) {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.05, rootMargin: '0px 0px 40px 0px' }
     );
 
     els.forEach((el) => observer.observe(el));
@@ -38,17 +38,21 @@ export function useParallax() {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
+        const vhHalf = window.innerHeight / 2;
         els.forEach((el) => {
-          const speed = parseFloat(el.dataset.parallax || '0.2');
+          const speed = parseFloat(el.dataset.parallax || '0.15');
           const parent = el.parentElement;
           if (!parent) return;
-          const offset = parent.getBoundingClientRect().top * speed;
+          const rect = parent.getBoundingClientRect();
+          const raw = (rect.top + rect.height / 2 - vhHalf) * speed;
+          const offset = Math.max(-45, Math.min(45, raw));
           el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
         });
         ticking = false;
       });
     };
 
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);

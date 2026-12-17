@@ -6,7 +6,7 @@ import { NoticeCard, ProgramCard, SectionHeader } from '../ui/SharedCards';
 
 export const CtaStrip: React.FC<{ settings: SiteSettings; onOpenInquiry: () => void }> = ({ settings, onOpenInquiry }) => (
   <section className="bg-brand-surface text-white py-14 border-y-4 border-brand-crimson">
-    <div data-reveal="zoom-in" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div data-reveal="zoom-in" className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
       <div>
         <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-wide">
           {settings.ctaBannerTitle || 'Preparing Young Men Aged 18–21 for Final Selection'}
@@ -28,7 +28,7 @@ export const CtaStrip: React.FC<{ settings: SiteSettings; onOpenInquiry: () => v
 
 export const ProgramsSection: React.FC<{ programs: Program[] }> = ({ programs }) => (
   <section className="bg-subtle py-20 lg:py-28">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
       <SectionHeader eyebrow="OUR PROGRAMS" title="We Offer Structured Training" />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {programs.slice(0, 3).map((p, idx) => (
@@ -47,10 +47,10 @@ export const StatsBand: React.FC<{ settings: SiteSettings }> = ({ settings }) =>
     <section className="grid grid-cols-1 lg:grid-cols-12 overflow-hidden min-h-[420px]">
       <div className="lg:col-span-6 relative bg-brand-dark text-white p-12 sm:p-16 lg:p-20 flex items-center overflow-hidden">
         <img
-          data-parallax="0.15"
+          data-parallax="0.12"
           src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80"
           alt="GurkhaYouth Track"
-          className="absolute inset-0 w-full h-[120%] -top-[10%] object-cover opacity-25"
+          className="absolute inset-0 w-full h-[130%] -top-[15%] object-cover opacity-25"
         />
         <div data-reveal="fade-left" className="relative z-10 max-w-lg space-y-5">
           <div className="text-sm font-bold uppercase tracking-[0.2em] text-brand-accent">GURKHAYOUTH TRAINING CENTER</div>
@@ -81,7 +81,7 @@ export const PracticeCallout: React.FC<{ latestPracticeSet?: PracticeSetSummary 
   if (!latestPracticeSet) return null;
   return (
     <section className="bg-white py-16 border-b border-slate-200">
-      <div data-reveal="fade-up" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div data-reveal="fade-up" className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded bg-subtle border-l-4 border-brand-crimson p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm">
           <div className="space-y-2.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5 text-xs font-bold uppercase">
@@ -106,7 +106,7 @@ export const PracticeCallout: React.FC<{ latestPracticeSet?: PracticeSetSummary 
 
 export const GalleryGrid: React.FC<{ items: MediaAsset[]; onSelect: (item: { src: string; caption: string }) => void }> = ({ items, onSelect }) => (
   <section className="bg-white py-20 lg:py-28">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
       <SectionHeader eyebrow="OUR TRAINING GROUND" title="Latest Gallery & Batches" />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
         {items.slice(0, 6).map((item, idx) => (
@@ -116,16 +116,16 @@ export const GalleryGrid: React.FC<{ items: MediaAsset[]; onSelect: (item: { src
             data-reveal="zoom-in"
             data-delay={(idx % 3) * 100}
             onClick={() => onSelect({ src: item.fileUrl, caption: `${item.captionTitle || item.title} — ${item.locationOrBatch || ''}` })}
-            className="group relative h-72 sm:h-80 rounded overflow-hidden shadow-sm hover:shadow-xl transition text-left bg-brand-dark"
+            className="group relative h-[340px] sm:h-[360px] rounded overflow-hidden shadow-sm hover:shadow-xl transition text-left bg-brand-dark"
           >
             <img src={item.fileUrl} alt={item.title} className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-85 group-hover:opacity-95 transition" />
-            <div className="absolute bottom-0 inset-x-0 p-6 text-white">
-              <span className="inline-block px-2.5 py-1 rounded-sm bg-brand-crimson text-xs font-bold uppercase tracking-wider mb-2">
+            <div className="absolute bottom-0 inset-x-0 p-7 text-white">
+              <span className="inline-block px-3 py-1 rounded-sm bg-brand-crimson text-xs font-bold uppercase tracking-wider mb-2.5">
                 {item.categoryLabel || 'PHYSICAL DRILL'}
               </span>
-              <h3 className="font-heading font-bold text-lg sm:text-xl leading-snug">{item.captionTitle || item.title}</h3>
-              <p className="text-sm text-slate-300 mt-1">{item.locationOrBatch || 'Pokhara Campus'}</p>
+              <h3 className="font-heading font-bold text-xl sm:text-2xl leading-snug">{item.captionTitle || item.title}</h3>
+              <p className="text-base text-slate-300 mt-1">{item.locationOrBatch || 'Pokhara Campus'}</p>
             </div>
           </button>
         ))}
@@ -183,7 +183,7 @@ export const TestimonialsSlider: React.FC<{ testimonials: Testimonial[] }> = ({ 
 
 export const NoticesSection: React.FC<{ notices: Notice[] }> = ({ notices }) => (
   <section className="bg-subtle py-20 lg:py-28">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
       <SectionHeader eyebrow="OUR NOTICES" title="Latest Recruitment & Exam Updates" />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {notices.slice(0, 3).map((n, idx) => (

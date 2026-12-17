@@ -117,7 +117,7 @@ export const AdminLayout: React.FC = () => {
           <div className="text-xs sm:text-sm text-muted">Workspace / <strong className="text-ink">{pathname}</strong></div>
           <div className="text-xs font-semibold text-ink">{adminName}</div>
         </header>
-        <main className="p-6 lg:p-8 flex-1 max-w-7xl w-full mx-auto">
+        <main className="p-6 lg:p-8 flex-1 max-w-[1320px] w-full mx-auto">
           <Outlet />
         </main>
       </div>

@@ -17,19 +17,21 @@ export const ProgramCard: React.FC<{ program: Program; delay?: number }> = ({ pr
     data-delay={delay}
     className="bg-white rounded shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 overflow-hidden flex flex-col border border-slate-200/80"
   >
-    <div className="relative h-64 bg-slate-200 overflow-hidden">
-      <img src={program.thumbnailUrl} alt={program.title} className="w-full h-full object-cover transition duration-500 hover:scale-105" />
-      <div className="absolute -bottom-6 left-7 w-14 h-14 rounded-sm bg-brand-crimson text-white flex items-center justify-center text-2xl shadow-md">
+    <div className="relative h-[270px] bg-slate-200">
+      <div className="w-full h-full overflow-hidden">
+        <img src={program.thumbnailUrl} alt={program.title} className="w-full h-full object-cover transition duration-500 hover:scale-105" />
+      </div>
+      <div className="absolute -bottom-7 left-8 w-16 h-16 rounded-sm bg-brand-crimson text-white flex items-center justify-center text-3xl shadow-md z-10">
         {PROG_ICONS[program.iconName || 'shield'] || '🎖️'}
       </div>
     </div>
-    <div className="p-7 pt-10 flex-1 flex flex-col">
-      <div className="text-xs font-bold uppercase tracking-wider text-brand-crimson mb-1.5">{program.category}</div>
-      <h3 className="font-heading font-bold text-xl sm:text-2xl text-ink leading-snug">{program.title}</h3>
-      <p className="text-sm sm:text-base text-muted mt-2.5 leading-relaxed flex-1">{program.shortDescription}</p>
+    <div className="p-8 pt-12 flex-1 flex flex-col">
+      <div className="text-xs font-bold uppercase tracking-wider text-brand-crimson mb-2">{program.category}</div>
+      <h3 className="font-heading font-bold text-xl sm:text-2xl text-ink leading-snug min-h-[3.75rem] line-clamp-2">{program.title}</h3>
+      <p className="text-base text-muted mt-3 leading-relaxed min-h-[4.75rem] line-clamp-3 flex-1">{program.shortDescription}</p>
       <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
         <span className="text-sm font-semibold text-slate-600">⏱ {program.duration}</span>
-        <Link to={`/programs/${program.slug}`} className="px-5 py-2.5 rounded-sm bg-brand-surface hover:bg-brand-crimson text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition">
+        <Link to={`/programs/${program.slug}`} className="px-5 py-3 rounded-sm bg-brand-surface hover:bg-brand-crimson text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition">
           Read more
         </Link>
       </div>
@@ -41,14 +43,14 @@ export const NoticeCard: React.FC<{ notice: Notice; delay?: number }> = ({ notic
   <article
     data-reveal="fade-up"
     data-delay={delay}
-    className="bg-white rounded shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 overflow-hidden border border-slate-200/80 flex flex-col"
+    className="h-full bg-white rounded shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 overflow-hidden border border-slate-200/80 flex flex-col"
   >
     <img
       src={notice.thumbnailUrl || 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80'}
       alt={notice.title}
-      className="h-56 sm:h-60 w-full object-cover"
+      className="h-[270px] w-full object-cover"
     />
-    <div className="p-7 flex-1 flex flex-col">
+    <div className="p-8 flex-1 flex flex-col">
       <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-muted uppercase tracking-wider mb-3">
         <span>📅 {new Date(notice.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
         <span>|</span>
@@ -56,10 +58,10 @@ export const NoticeCard: React.FC<{ notice: Notice; delay?: number }> = ({ notic
         <span>|</span>
         <span className="text-brand-crimson font-bold">{notice.category}</span>
       </div>
-      <h3 className="font-heading font-bold text-ink text-xl leading-snug">{notice.title}</h3>
-      <p className="text-sm sm:text-base text-muted mt-2.5 line-clamp-3 flex-1">{notice.excerpt}</p>
+      <h3 className="font-heading font-bold text-ink text-xl sm:text-2xl leading-snug min-h-[3.75rem] line-clamp-2">{notice.title}</h3>
+      <p className="text-base text-muted mt-3 leading-relaxed min-h-[4.75rem] line-clamp-3 flex-1">{notice.excerpt}</p>
       <div className="mt-6">
-        <Link to={`/notices/${notice.slug}`} className="inline-flex items-center px-5 py-2.5 rounded-sm bg-brand-crimson hover:bg-brand-accent text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition">
+        <Link to={`/notices/${notice.slug}`} className="inline-flex items-center px-5 py-3 rounded-sm bg-brand-crimson hover:bg-brand-accent text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition">
           Read more
         </Link>
       </div>
