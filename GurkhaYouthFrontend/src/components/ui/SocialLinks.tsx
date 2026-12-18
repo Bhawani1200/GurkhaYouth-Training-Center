@@ -13,7 +13,7 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({ settings, size = 'sm' 
   const links = [
     {
       name: 'Facebook',
-      href: settings.facebookUrl || 'https://facebook.com/gurkhayouthnepal',
+      href: 'https://www.facebook.com/profile.php?id=100086789394536&mibextid=LQQJ4d',
       colorCls: 'bg-[#1877F2] hover:bg-[#166FE5] text-white',
       icon: (
         <svg className={iconCls} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -23,7 +23,7 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({ settings, size = 'sm' 
     },
     {
       name: 'Instagram',
-      href: settings.instagramUrl || 'https://instagram.com/gurkhayouthnepal',
+      href: 'https://www.instagram.com/gurkha_youths?fbclid=IwY2xjawWSPz1leHRuA2FlbQIxMABwZG9mBWJyaWQRMVZnQktuejJINWxpT2FkMTNzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfj-y80oC_AKn8TBB-_8mLLpjxtKbhwEUCEVpuFQgxWP1t289FxuNzmm3stug_aem_bcxwHi86MxjO4Lpb37-oPw',
       colorCls: 'bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] hover:opacity-90 text-white',
       icon: (
         <svg className={iconCls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

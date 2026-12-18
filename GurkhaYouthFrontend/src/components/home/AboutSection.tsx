@@ -51,13 +51,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ settings, onOpenVide
 
         {/* Wilcon-style Video Thumbnail Card + Label */}
         <div data-reveal="drag-right" data-reveal-delay="2" className="pt-3 flex flex-wrap items-center gap-6">
-          <button
-            type="button"
-            onClick={() => onOpenVideo(settings.aboutVideoUrl || 'https://www.youtube.com/embed/dQw4w9WgXcQ')}
-            className="group relative w-48 h-28 rounded-sm overflow-hidden shadow-md shrink-0"
+          <a
+            href="https://www.facebook.com/profile.php?id=100086789394536&sk=photos"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative w-48 h-28 rounded-sm overflow-hidden shadow-md shrink-0 block"
           >
             <img
-              src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=500&q=80"
+              src="/images/link.jpg"
               alt="Watch Training Video"
               className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
             />
@@ -66,9 +67,17 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ settings, onOpenVide
                 ▶
               </span>
             </div>
-          </button>
+          </a>
           <span className="text-sm sm:text-base font-medium text-ink max-w-xs">
-            This is how we train our candidates, <strong className="text-brand-crimson">Watch video</strong>
+            This is how we train our candidates,{' '}
+            <a
+              href="https://www.facebook.com/profile.php?id=100086789394536&sk=photos"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-brand-crimson hover:underline"
+            >
+              Watch video
+            </a>
           </span>
         </div>
       </div>
