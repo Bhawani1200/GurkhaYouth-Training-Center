@@ -11,7 +11,7 @@ import FormData from 'form-data';
 
 const app = express();
 const PORT = Number(process.env.PORT || 3001);
-const API_BASE_URL = process.env.API_BASE_URL || 'http://localhost:8080/api/v1';
+const API_BASE_URL = process.env.API_BASE_URL || 'http://127.0.0.1:8080/api/v1';
 
 const http = axios.create({ baseURL: API_BASE_URL, timeout: 12000 });
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 15 * 1024 * 1024 } });

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import type { SiteSettings } from '../../types';
+import { SocialLinks } from '../ui/SocialLinks';
 
 interface FooterProps {
   settings: SiteSettings;
@@ -26,10 +27,8 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
           <p className="text-sm text-slate-400 leading-relaxed">
             {settings.recruitmentDisclaimer || 'GurkhaYouth is an independent pre-recruitment training center. Official British Army & SPF recruitment is strictly free, fair, and transparent.'}
           </p>
-          <div className="flex items-center gap-3 text-xs font-bold pt-1">
-            {settings.facebookUrl && <a href={settings.facebookUrl} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-crimson text-white flex items-center justify-center transition">f</a>}
-            {settings.instagramUrl && <a href={settings.instagramUrl} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-crimson text-white flex items-center justify-center transition">ig</a>}
-            {settings.youtubeUrl && <a href={settings.youtubeUrl} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-crimson text-white flex items-center justify-center transition">yt</a>}
+          <div className="pt-1">
+            <SocialLinks settings={settings} size="md" />
           </div>
         </div>
 

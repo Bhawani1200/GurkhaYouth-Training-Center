@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import type { SiteSettings } from '../../types';
+import { SocialLinks } from '../ui/SocialLinks';
 
 interface HeaderProps {
   settings: SiteSettings;
@@ -31,11 +32,7 @@ export const Header: React.FC<HeaderProps> = ({ settings, onOpenInquiry }) => {
             <span>{settings.email}</span>
           </a>
           <div className="flex items-center gap-4">
-            <div className="hidden sm:flex items-center gap-2.5 text-slate-300 text-xs font-bold">
-              {settings.facebookUrl && <a href={settings.facebookUrl} target="_blank" rel="noreferrer" className="w-7 h-7 rounded-full bg-white/10 hover:bg-brand-crimson text-brand-accent hover:text-white flex items-center justify-center transition">f</a>}
-              {settings.instagramUrl && <a href={settings.instagramUrl} target="_blank" rel="noreferrer" className="w-7 h-7 rounded-full bg-white/10 hover:bg-brand-crimson text-brand-accent hover:text-white flex items-center justify-center transition">ig</a>}
-              {settings.youtubeUrl && <a href={settings.youtubeUrl} target="_blank" rel="noreferrer" className="w-7 h-7 rounded-full bg-white/10 hover:bg-brand-crimson text-brand-accent hover:text-white flex items-center justify-center transition">yt</a>}
-            </div>
+            <SocialLinks settings={settings} size="sm" />
             <button
               type="button"
               onClick={onOpenInquiry}
