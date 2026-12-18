@@ -10,9 +10,9 @@ interface HeaderProps {
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
+  { to: '/services', label: 'Services' },
+  { to: '/classes', label: 'Classes' },
   { to: '/about', label: 'About' },
-  { to: '/programs', label: 'Programs' },
-  { to: '/practice', label: 'Practice' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/notices', label: 'Notices' },
   { to: '/contact', label: 'Contact' }

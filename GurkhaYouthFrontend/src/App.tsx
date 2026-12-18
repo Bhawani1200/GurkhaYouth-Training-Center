@@ -8,7 +8,13 @@ import { InquiryModal } from './components/ui/InquiryModal';
 import { VideoModal } from './components/ui/VideoModal';
 import { GalleryLightbox } from './components/ui/GalleryLightbox';
 import { HomePage } from './pages/public/HomePage';
-import { AboutPage, ContactPage, GalleryPage, NoticeDetailPage, NoticesPage, ProgramDetailPage, ProgramsPage } from './pages/public/PublicPages';
+import { ProgramDetailPage, ProgramsPage, NoticeDetailPage } from './pages/public/PublicPages';
+import { Services } from './components/pages/Services';
+import { Classes } from './components/pages/Classes';
+import { About } from './components/pages/About';
+import { Gallery } from './components/pages/Gallery';
+import { Notices } from './components/pages/Notices';
+import { Contact } from './components/pages/Contact';
 import { PracticeListPage, PracticeRunnerPage } from './pages/public/PracticePages';
 import {
   AdminCrudPage,
@@ -60,15 +66,17 @@ export const App: React.FC = () => {
       <Routes>
         <Route element={<PublicLayout settings={settings} onOpenInquiry={() => setInquiryOpen(true)} />}>
           <Route path="/" element={<HomePage onOpenInquiry={() => setInquiryOpen(true)} onOpenVideo={setVideoUrl} onOpenLightbox={setLightbox} />} />
-          <Route path="/about" element={<AboutPage />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/classes" element={<Classes />} />
+          <Route path="/about" element={<About />} />
           <Route path="/programs" element={<ProgramsPage />} />
           <Route path="/programs/:slug" element={<ProgramDetailPage onOpenInquiry={() => setInquiryOpen(true)} />} />
           <Route path="/practice" element={<PracticeListPage />} />
           <Route path="/practice/:slug" element={<PracticeRunnerPage />} />
-          <Route path="/gallery" element={<GalleryPage onOpenLightbox={setLightbox} />} />
-          <Route path="/notices" element={<NoticesPage />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/notices" element={<Notices />} />
           <Route path="/notices/:slug" element={<NoticeDetailPage />} />
-          <Route path="/contact" element={<ContactPage settings={settings} />} />
+          <Route path="/contact" element={<Contact />} />
         </Route>
 
         <Route path="/admin/login" element={<AdminLoginPage />} />

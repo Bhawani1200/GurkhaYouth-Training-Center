@@ -7,20 +7,20 @@ interface AboutSectionProps {
 }
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ settings, onOpenVideo }) => (
-  <section className="bg-white py-20 lg:py-28">
-    <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
-      {/* Left: Tall Portrait Photo with Top-Left Orange Triangle + Right-Edge Overlapping Icon Box */}
-      <div data-reveal="fade-left" className="lg:col-span-5 relative">
-        <div className="relative overflow-hidden shadow-xl">
+  <section className="bg-white py-20 lg:py-28 overflow-x-hidden">
+    <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 items-stretch">
+      {/* Left: Tall Card Aligned with Right Content + Top-Left Orange Triangle + Right-Edge Overlapping Icon Box */}
+      <div data-reveal="fade-left" className="lg:col-span-5 relative flex">
+        <div className="relative w-full h-full min-h-[440px] overflow-hidden shadow-xl">
           {/* Top-left orange triangle accent */}
           <div
             className="absolute top-0 left-0 w-24 h-24 bg-brand-crimson z-10 pointer-events-none"
             style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)' }}
           />
           <img
-            src={settings.aboutImageUrl || 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=900&q=80'}
+            src="/images/field.jpg"
             alt="Welcome to GurkhaYouth"
-            className="w-full h-[540px] lg:h-[620px] object-cover"
+            className="w-full h-full object-cover object-center block"
           />
         </div>
         {/* Overlapping Orange Square Icon Box on Right Edge */}
@@ -29,26 +29,28 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ settings, onOpenVide
         </div>
       </div>
 
-      {/* Right: Welcome Content + Video Thumbnail Card */}
-      <div data-reveal="fade-right" className="lg:col-span-7 space-y-6 lg:pl-8">
-        <div className="text-xs font-bold uppercase tracking-[0.22em] text-brand-crimson">WELCOME TO GURKHAYOUTH</div>
-        <h2 className="font-heading text-4xl sm:text-5xl font-extrabold text-ink leading-[1.15]">
-          {settings.aboutHeading || 'Disciplined Training for British Army & Singapore Police'}
-        </h2>
+      {/* Right: Welcome Content + Video Thumbnail Card (Dragged from Right on Scroll) */}
+      <div className="lg:col-span-7 space-y-6 lg:pl-8">
+        <div data-reveal="drag-right" className="space-y-6">
+          <div className="text-xs font-bold uppercase tracking-[0.22em] text-brand-crimson">WELCOME TO GURKHAYOUTH</div>
+          <h2 className="font-heading text-4xl sm:text-5xl font-extrabold text-ink leading-[1.15]">
+            {settings.aboutHeading || 'Disciplined Training for British Army & Singapore Police'}
+          </h2>
 
-        <div className="flex items-start gap-4 pt-1">
-          <div className="text-3xl text-brand-crimson shrink-0">🛡️</div>
-          <p className="text-base sm:text-lg font-bold text-ink leading-snug">
-            Preparing disciplined Nepali youth aged 18–21 with authentic physical &amp; academic coaching
-          </p>
+          <div className="flex items-start gap-4 pt-1">
+            <div className="text-3xl text-brand-crimson shrink-0">🛡️</div>
+            <p className="text-base sm:text-lg font-bold text-ink leading-snug">
+              Preparing disciplined Nepali youth aged 18–21 with authentic physical &amp; academic coaching
+            </p>
+          </div>
         </div>
 
-        <p className="text-base text-muted leading-relaxed">
+        <p data-reveal="drag-right" data-reveal-delay="1" className="text-base text-muted leading-relaxed">
           {settings.aboutDescription || settings.heroSubheadline}
         </p>
 
         {/* Wilcon-style Video Thumbnail Card + Label */}
-        <div className="pt-3 flex flex-wrap items-center gap-6">
+        <div data-reveal="drag-right" data-reveal-delay="2" className="pt-3 flex flex-wrap items-center gap-6">
           <button
             type="button"
             onClick={() => onOpenVideo(settings.aboutVideoUrl || 'https://www.youtube.com/embed/dQw4w9WgXcQ')}
