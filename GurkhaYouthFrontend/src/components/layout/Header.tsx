@@ -25,10 +25,10 @@ export const Header: React.FC<HeaderProps> = ({ settings, onOpenInquiry }) => {
   return (
     <div className="relative z-40">
       {/* TIER 1: Top Dark Utility Bar */}
-      <div className="bg-brand-dark text-slate-300 text-sm">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
-          <a href={`mailto:${settings.email}`} className="hover:text-white transition flex items-center gap-2">
-            <span className="text-brand-accent">✉</span>
+      <div className="bg-brand-dark text-slate-200 text-sm sm:text-base">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+          <a href={`mailto:${settings.email}`} className="hover:text-white transition flex items-center gap-2.5 font-medium">
+            <span className="text-brand-accent text-lg">✉</span>
             <span>{settings.email}</span>
           </a>
           <div className="flex items-center gap-4">
@@ -36,7 +36,7 @@ export const Header: React.FC<HeaderProps> = ({ settings, onOpenInquiry }) => {
             <button
               type="button"
               onClick={onOpenInquiry}
-              className="px-5 py-2 rounded-sm bg-brand-crimson hover:bg-brand-accent text-white font-bold uppercase tracking-wider text-xs transition"
+              className="px-5 py-2.5 rounded-sm bg-brand-crimson hover:bg-brand-accent text-white font-bold uppercase tracking-wider text-xs sm:text-sm transition"
             >
               Inquire Now
             </button>
@@ -55,26 +55,26 @@ export const Header: React.FC<HeaderProps> = ({ settings, onOpenInquiry }) => {
             </div>
             <div>
               <div className="font-heading font-black text-ink text-2xl sm:text-3xl tracking-tight leading-none uppercase">GurkhaYouth</div>
-              <div className="text-xs text-brand-crimson font-bold uppercase tracking-widest mt-1.5">British Army &amp; SPF Training</div>
+              <div className="text-xs sm:text-sm text-brand-crimson font-bold uppercase tracking-widest mt-1.5">British Army &amp; SPF Training</div>
             </div>
           </Link>
 
           <div className="hidden md:flex items-center gap-12">
-            <div className="flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-sm border border-slate-200 flex items-center justify-center text-brand-crimson text-lg">📞</div>
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-sm border border-slate-200 bg-subtle flex items-center justify-center text-brand-crimson text-2xl shrink-0">📞</div>
               <div>
-                <div className="text-sm font-bold text-ink">
+                <div className="text-base sm:text-lg font-extrabold text-ink">
                   <span className="text-brand-crimson">Free Call</span> {settings.hotlinePhone || settings.phone}
                 </div>
-                <div className="text-xs text-muted mt-0.5">{settings.supportHoursLabel || 'Call Us Now 24/7 Candidate Support'}</div>
+                <div className="text-sm text-muted font-medium mt-0.5">{settings.supportHoursLabel || 'Call Us Now 24/7 Candidate Support'}</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-sm border border-slate-200 flex items-center justify-center text-brand-crimson text-lg">📍</div>
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-sm border border-slate-200 bg-subtle flex items-center justify-center text-brand-crimson text-2xl shrink-0">📍</div>
               <div>
-                <div className="text-sm font-bold text-ink">Our Location</div>
-                <div className="text-xs text-muted mt-0.5 max-w-xs truncate">{settings.address}</div>
+                <div className="text-base sm:text-lg font-extrabold text-ink">Our Location</div>
+                <div className="text-sm text-muted font-medium mt-0.5 max-w-sm truncate">{settings.address}</div>
               </div>
             </div>
           </div>
