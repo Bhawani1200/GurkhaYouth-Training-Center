@@ -6,12 +6,12 @@ import { HeroBanner } from '../../components/home/HeroBanner';
 import { HighlightStrip } from '../../components/home/HighlightStrip';
 import { AboutSection } from '../../components/home/AboutSection';
 import { TeamSection } from '../../components/home/TeamSection';
+import { StatsSection } from '../../components/home/StatsSection';
 import {
   CtaStrip,
   GalleryGrid,
   NoticesSection,
   ProgramsSection,
-  StatsBand,
   TestimonialsSlider
 } from '../../components/home/HomeSections';
 
@@ -46,7 +46,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenInquiry, onOpenVideo, 
       <AboutSection settings={data.settings} onOpenVideo={onOpenVideo} />
       <CtaStrip settings={data.settings} onOpenInquiry={onOpenInquiry} />
       <ProgramsSection programs={data.programs || []} />
-      <StatsBand settings={data.settings} />
+      <StatsSection settings={data.settings} onOpenVideo={onOpenVideo} />
       <TeamSection />
       <GalleryGrid items={data.galleryHighlights || []} onSelect={onOpenLightbox} />
       <TestimonialsSlider testimonials={data.testimonials || []} />

@@ -2,28 +2,48 @@ import { useEffect, useRef, useState } from 'react';
 
 export function useScrollReveal(deps: unknown[] = []) {
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
     if (!('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('is-visible'));
+      document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
       return;
     }
+
+    const revealEl = (target: HTMLElement) => {
+      const delay = parseInt(target.dataset.delay || '0', 10);
+      window.setTimeout(() => target.classList.add('is-visible'), delay);
+    };
 
     const observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const target = entry.target as HTMLElement;
-            const delay = parseInt(target.dataset.delay || '0', 10);
-            window.setTimeout(() => target.classList.add('is-visible'), delay);
-            obs.unobserve(target);
+            revealEl(entry.target as HTMLElement);
+            obs.unobserve(entry.target);
           }
         });
       },
       { threshold: 0.05, rootMargin: '0px 0px 40px 0px' }
     );
 
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const observeAll = () => {
+      document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)').forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+          revealEl(el);
+        } else {
+          observer.observe(el);
+        }
+      });
+    };
+
+    observeAll();
+
+    const mutationObserver = new MutationObserver(() => observeAll());
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      mutationObserver.disconnect();
+    };
   }, deps);
 }
 

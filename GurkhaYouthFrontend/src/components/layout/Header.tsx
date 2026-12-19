@@ -91,9 +91,8 @@ export const Header: React.FC<HeaderProps> = ({ settings, onOpenInquiry }) => {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`h-full inline-flex items-center px-7 transition ${
-                    active ? 'bg-brand-crimson text-white' : 'text-slate-200 hover:text-white hover:bg-white/5'
-                  }`}
+                  className={`h-full inline-flex items-center px-7 transition ${active ? 'bg-brand-crimson text-white' : 'text-slate-200 hover:text-white hover:bg-white/5'
+                    }`}
                 >
                   {item.label}
                 </Link>
@@ -109,17 +108,19 @@ export const Header: React.FC<HeaderProps> = ({ settings, onOpenInquiry }) => {
             <span className="text-xl">☰</span> <span>Menu</span>
           </button>
 
-          <div className="flex items-center gap-4">
-            <Link to="/admin/login" className="text-xs sm:text-sm text-slate-300 hover:text-white font-semibold transition">
-              Admin Login
-            </Link>
-            <button
-              type="button"
-              onClick={onOpenInquiry}
-              className="px-5 py-2.5 rounded-sm bg-black/35 hover:bg-brand-crimson border border-white/10 text-white text-xs font-bold uppercase tracking-wider transition"
+          <div className="flex items-center gap-3 pr-2">
+            <Link
+              to="/admin/login"
+              aria-label="Profile"
+              title="Profile"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-brand-crimson border border-white/20 text-white text-xs font-bold uppercase tracking-wider transition"
             >
-              Inquire Now
-            </button>
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span className="hidden sm:inline">Profile</span>
+            </Link>
           </div>
         </header>
 

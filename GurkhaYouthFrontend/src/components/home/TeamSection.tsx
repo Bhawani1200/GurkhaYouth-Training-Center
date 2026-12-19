@@ -37,22 +37,42 @@ const TEAM_MEMBERS: TeamMember[] = [
     role: 'Agility & Endurance Coach',
     experience: '8+ Years Experience',
     specialty: 'SPF agility circuits, sprint intervals, posture correction, and injury-free recovery drills.'
+  },
+  {
+    id: 5,
+    name: 'Bikram Limbu',
+    role: 'Pre-Medical & Documentation Advisor',
+    experience: '10+ Years Experience',
+    specialty: 'BMI & eyesight readiness, dental/ear screening guidance, and official registration document checks.'
   }
 ];
 
 export const TeamSection: React.FC = () => {
-  const [page, setPage] = useState(0);
+  const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const totalPages = 2;
-  const visible = page === 0 ? TEAM_MEMBERS.slice(0, 3) : TEAM_MEMBERS.slice(1, 4);
+  const [perView, setPerView] = useState(3);
 
   useEffect(() => {
-    if (paused) return;
+    const updatePerView = () => {
+      if (window.innerWidth < 768) setPerView(1);
+      else if (window.innerWidth < 1024) setPerView(2);
+      else setPerView(3);
+    };
+    updatePerView();
+    window.addEventListener('resize', updatePerView);
+    return () => window.removeEventListener('resize', updatePerView);
+  }, []);
+
+  const maxIndex = Math.max(0, TEAM_MEMBERS.length - perView);
+  const safeIndex = Math.min(index, maxIndex);
+
+  useEffect(() => {
+    if (paused || maxIndex === 0) return;
     const timer = setInterval(() => {
-      setPage((prev) => (prev + 1) % totalPages);
+      setIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
     }, 5000);
     return () => clearInterval(timer);
-  }, [paused, totalPages]);
+  }, [paused, maxIndex]);
 
   return (
     <section
@@ -61,7 +81,7 @@ export const TeamSection: React.FC = () => {
       className="bg-white py-20 lg:py-24 border-b border-slate-200/80"
     >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Row matching screenshot */}
+        {/* Header Row */}
         <div data-reveal="fade-up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
           <div>
             <div className="text-xs font-bold uppercase tracking-[0.2em] italic flex items-center gap-2">
@@ -85,62 +105,68 @@ export const TeamSection: React.FC = () => {
             </Link>
 
             <div className="flex items-center gap-2.5">
-              {Array.from({ length: totalPages }).map((_, idx) => (
+              {Array.from({ length: maxIndex + 1 }).map((_, idx) => (
                 <button
                   key={idx}
                   type="button"
                   aria-label={`Team slide ${idx + 1}`}
-                  onClick={() => setPage(idx)}
+                  onClick={() => setIndex(idx)}
                   className={`transition-all rounded-full ${
-                    page === idx
+                    safeIndex === idx
                       ? 'w-5 h-5 border-2 border-brand-crimson flex items-center justify-center'
                       : 'w-2.5 h-2.5 bg-brand-crimson/40 hover:bg-brand-crimson'
                   }`}
                 >
-                  {page === idx && <span className="w-2 h-2 rounded-full bg-brand-crimson block" />}
+                  {safeIndex === idx && <span className="w-2 h-2 rounded-full bg-brand-crimson block" />}
                 </button>
               ))}
             </div>
           </div>
         </div>
 
-        {/* 3-Column Dark Blank Photo Cards with Hover Pop-up Details */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {visible.map((member, idx) => (
-            <article
-              key={member.id}
-              data-reveal="fade-up"
-              data-delay={idx * 100}
-              className="group relative h-[420px] bg-[#24262B] overflow-hidden shadow-md border border-slate-800/40 cursor-pointer"
-            >
-              {/* Blank Photo Area with subtle watermark ring */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none">
-                <div className="w-40 h-40 rounded-full border-2 border-dashed border-white/10 flex items-center justify-center">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/25">
-                    Photo Coming Soon
-                  </span>
-                </div>
-              </div>
+        {/* 3-Card Auto-Sliding Carousel with Larger Blank Photo Cards & Hover Pop-up Details */}
+        <div className="overflow-hidden">
+          <div
+            className="flex transition-transform duration-700 ease-out"
+            style={{ transform: `translateX(-${safeIndex * (100 / perView)}%)` }}
+          >
+            {TEAM_MEMBERS.map((member) => (
+              <div
+                key={member.id}
+                className="shrink-0 px-3.5"
+                style={{ width: `${100 / perView}%` }}
+              >
+                <article className="group relative h-[480px] bg-[#24262B] overflow-hidden shadow-md border border-slate-800/40 cursor-pointer">
+                  {/* Blank Photo Area with subtle watermark ring */}
+                  <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none">
+                    <div className="w-36 h-36 rounded-full border-2 border-dashed border-white/10 flex items-center justify-center">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/25">
+                        Photo Coming Soon
+                      </span>
+                    </div>
+                  </div>
 
-              {/* Hover Pop-up Details Card */}
-              <div className="absolute inset-x-4 bottom-4 p-6 rounded-sm bg-white/95 backdrop-blur-sm shadow-2xl border-l-4 border-brand-crimson opacity-0 translate-y-5 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-300 ease-out">
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-crimson">
-                    {member.role}
-                  </span>
-                  <span className="text-[11px] font-semibold text-slate-500">
-                    {member.experience}
-                  </span>
-                </div>
-                <h3 className="font-heading text-xl font-extrabold text-ink leading-snug">
-                  {member.name}
-                </h3>
-                <p className="text-sm text-muted mt-2 leading-relaxed">
-                  {member.specialty}
-                </p>
+                  {/* Hover Pop-up Details Card */}
+                  <div className="absolute inset-x-4 bottom-4 p-5 rounded-sm bg-white/95 backdrop-blur-sm shadow-2xl border-l-4 border-brand-crimson opacity-0 translate-y-5 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-300 ease-out">
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-brand-crimson">
+                        {member.role}
+                      </span>
+                      <span className="text-[10px] font-semibold text-slate-500">
+                        {member.experience}
+                      </span>
+                    </div>
+                    <h3 className="font-heading text-lg font-extrabold text-ink leading-snug">
+                      {member.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
+                      {member.specialty}
+                    </p>
+                  </div>
+                </article>
               </div>
-            </article>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
