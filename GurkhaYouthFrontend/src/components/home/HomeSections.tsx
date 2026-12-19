@@ -4,27 +4,26 @@ import { useCountUp } from '../../hooks/useAnimations';
 import type { MediaAsset, Notice, PracticeSetSummary, Program, SiteSettings, Testimonial } from '../../types';
 import { NoticeCard, ProgramCard, SectionHeader } from '../ui/SharedCards';
 
-export const CtaStrip: React.FC<{ settings: SiteSettings; onOpenInquiry: () => void }> = ({ settings, onOpenInquiry }) => (
-  <section className="bg-brand-surface text-white py-14 border-y-4 border-brand-crimson">
-    <div data-reveal="zoom-in" className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-      <div>
-        <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-wide">
-          {settings.ctaBannerTitle || 'Preparing Young Men Aged 18–21 for Final Selection'}
-        </h2>
-        <p className="text-sm sm:text-base text-slate-300 mt-1.5">
-          {settings.ctaBannerSubtitle || 'Book a free physical baseline check, BMI assessment, and academic consultation in Pokhara.'}
-        </p>
+export const CtaStrip: React.FC<{ settings: SiteSettings; onOpenInquiry?: () => void }> = ({ settings }) => {
+  const phone = settings.phone || '+977-9841704581';
+  return (
+    <section className="bg-[#FFFDF5] py-12 lg:py-16">
+      <div data-reveal="zoom-in" className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+        <a
+          href={`tel:${phone.replace(/[^+\d]/g, '')}`}
+          aria-label="Call GurkhaYouth to start your training"
+          className="block overflow-hidden shadow-lg hover:shadow-xl transition-shadow"
+        >
+          <img
+            src="/logo/banner1.jpeg"
+            alt="Call Us To Start Your Training"
+            className="w-full h-auto object-cover block"
+          />
+        </a>
       </div>
-      <button
-        type="button"
-        onClick={onOpenInquiry}
-        className="shrink-0 px-8 py-4 rounded-sm bg-brand-crimson hover:bg-brand-accent text-white text-sm font-bold uppercase tracking-wider shadow-lg transition transform hover:-translate-y-0.5"
-      >
-        Inquire Now
-      </button>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 const STRUCTURED_TRACKS: Program[] = [
   {

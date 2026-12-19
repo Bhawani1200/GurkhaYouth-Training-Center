@@ -5,6 +5,7 @@ import type { PublicHomeData } from '../../types';
 import { HeroBanner } from '../../components/home/HeroBanner';
 import { HighlightStrip } from '../../components/home/HighlightStrip';
 import { AboutSection } from '../../components/home/AboutSection';
+import { TeamSection } from '../../components/home/TeamSection';
 import {
   CtaStrip,
   GalleryGrid,
@@ -46,6 +47,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenInquiry, onOpenVideo, 
       <CtaStrip settings={data.settings} onOpenInquiry={onOpenInquiry} />
       <ProgramsSection programs={data.programs || []} />
       <StatsBand settings={data.settings} />
+      <TeamSection />
       <GalleryGrid items={data.galleryHighlights || []} onSelect={onOpenLightbox} />
       <TestimonialsSlider testimonials={data.testimonials || []} />
       <NoticesSection notices={data.notices || []} />
