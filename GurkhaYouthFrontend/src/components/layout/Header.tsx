@@ -83,7 +83,7 @@ export const Header: React.FC<HeaderProps> = ({ settings, onOpenInquiry }) => {
 
       {/* TIER 3: Boxed Floating Dark Navbar (overlapping Hero top edge like Wilcon screenshot) */}
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 mt-0 md:-mt-8 md:-mb-8 relative z-30">
-        <header className="bg-brand-surface text-white shadow-xl h-16 flex items-center justify-between pr-4">
+        <header className="bg-[#165B38] text-white shadow-xl h-16 flex items-center justify-between pr-4">
           <nav className="hidden lg:flex items-center h-full text-sm font-bold uppercase tracking-wider">
             {NAV_LINKS.map((item) => {
               const active = item.to === '/' ? pathname === '/' : pathname.startsWith(item.to);
@@ -125,7 +125,7 @@ export const Header: React.FC<HeaderProps> = ({ settings, onOpenInquiry }) => {
         </header>
 
         {mobileOpen && (
-          <div className="lg:hidden bg-brand-dark border-t border-white/10 px-4 py-4 space-y-1 text-sm font-bold uppercase tracking-wider shadow-xl">
+          <div className="lg:hidden bg-[#165B38] border-t border-white/10 px-4 py-4 space-y-1 text-sm font-bold uppercase tracking-wider shadow-xl">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.to}

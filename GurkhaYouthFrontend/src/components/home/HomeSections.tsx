@@ -162,36 +162,51 @@ export const PracticeCallout: React.FC<{ latestPracticeSet?: PracticeSetSummary 
 };
 
 export const GalleryGrid: React.FC<{ items: MediaAsset[]; onSelect: (item: { src: string; caption: string }) => void }> = ({ items, onSelect }) => (
-  <section className="bg-white py-14 sm:py-20 lg:py-28">
+  <section className="bg-white w-full overflow-hidden pt-14 sm:pt-20 lg:pt-24">
     <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
       <SectionHeader eyebrow="OUR TRAINING GROUND" title="Latest Gallery & Batches" />
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-        {items.slice(0, 6).map((item, idx) => (
-          <button
-            key={item.id}
-            type="button"
-            data-reveal="zoom-in"
-            data-delay={(idx % 3) * 100}
-            onClick={() => onSelect({ src: item.fileUrl, caption: `${item.captionTitle || item.title} — ${item.locationOrBatch || ''}` })}
-            className="group relative h-[260px] sm:h-[320px] lg:h-[360px] rounded overflow-hidden shadow-sm hover:shadow-xl transition text-left bg-brand-dark"
-          >
-            <img src={item.fileUrl} alt={item.title} className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-85 group-hover:opacity-95 transition" />
-            <div className="absolute bottom-0 inset-x-0 p-7 text-white">
-              <span className="inline-block px-3 py-1 rounded-sm bg-brand-crimson text-xs font-bold uppercase tracking-wider mb-2.5">
-                {item.categoryLabel || 'PHYSICAL DRILL'}
-              </span>
-              <h3 className="font-heading font-bold text-xl sm:text-2xl leading-snug">{item.captionTitle || item.title}</h3>
-              <p className="text-base text-slate-300 mt-1">{item.locationOrBatch || 'Pokhara Campus'}</p>
+    </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 w-full">
+      {items.slice(0, 6).map((item, idx) => (
+        <button
+          key={item.id}
+          type="button"
+          data-reveal="zoom-in"
+          data-delay={(idx % 3) * 80}
+          onClick={() => onSelect({ src: item.fileUrl, caption: `${item.captionTitle || item.title} — ${item.locationOrBatch || ''}` })}
+          className="group relative w-full h-[240px] sm:h-[280px] lg:h-[340px] xl:h-[380px] overflow-hidden text-left bg-brand-dark focus:outline-none"
+        >
+          <img
+            src={item.fileUrl}
+            alt={item.title}
+            className="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500 block"
+          />
+          {/* Subtle bottom gradient + hover full dark overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent group-hover:bg-[#0D1B3E]/75 transition duration-300" />
+
+          {/* Centered Circular Expand Button on Hover */}
+          <div className="absolute inset-0 flex items-center justify-center opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 pointer-events-none">
+            <span className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#F7BC2A] text-white flex items-center justify-center shadow-xl">
+              <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+            </span>
+          </div>
+
+          {/* Bottom-Left Category & Title */}
+          <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 lg:p-8 text-white">
+            <div className="text-xs sm:text-sm font-medium text-white/90">
+              {item.categoryLabel || 'Training Ground'}
             </div>
-          </button>
-        ))}
-      </div>
-      <div className="text-center mt-12">
-        <Link to="/gallery" className="inline-flex items-center px-8 py-4 rounded-sm bg-brand-surface hover:bg-brand-crimson text-white text-sm font-bold uppercase tracking-wider transition">
-          View Full Gallery →
-        </Link>
-      </div>
+            <h3 className="font-heading font-bold text-lg sm:text-xl lg:text-2xl leading-snug mt-0.5">
+              {item.captionTitle || item.title}
+            </h3>
+          </div>
+        </button>
+      ))}
     </div>
   </section>
 );

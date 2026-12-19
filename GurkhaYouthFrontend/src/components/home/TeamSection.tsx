@@ -7,6 +7,7 @@ interface TeamMember {
   role: string;
   experience: string;
   specialty: string;
+  photoUrl?: string;
 }
 
 const TEAM_MEMBERS: TeamMember[] = [
@@ -15,21 +16,24 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: 'Ex-Sgt. Ram Bahadur Gurung',
     role: 'Chief Physical Instructor',
     experience: '14+ Years Experience',
-    specialty: '2.4km run pacing, 25kg doko carry endurance, heaves, and pre-selection conditioning.'
+    specialty: '2.4km run pacing, 25kg doko carry endurance, heaves, and pre-selection conditioning.',
+    photoUrl: '/team/team1.jpg'
   },
   {
     id: 2,
     name: 'Dipendra Thapa Magar',
     role: 'Academic & Reasoning Lead',
     experience: '9+ Years Experience',
-    specialty: 'British Army & SPF English comprehension, arithmetic, IQ/logical reasoning, and mock tests.'
+    specialty: 'British Army & SPF English comprehension, arithmetic, IQ/logical reasoning, and mock tests.',
+    photoUrl: '/team/team2.jpg'
   },
   {
     id: 3,
     name: 'Sub. Maj. (Retd.) Krishna Ale',
     role: 'Board & Interview Mentor',
     experience: '18+ Years Experience',
-    specialty: 'Selection Board confidence, command tasks, Nepal Army TO/GTO/IO prep, and document checks.'
+    specialty: 'Selection Board confidence, command tasks, Nepal Army TO/GTO/IO prep, and document checks.',
+    photoUrl: '/team/team3.jpg'
   },
   {
     id: 4,
@@ -137,14 +141,21 @@ export const TeamSection: React.FC = () => {
                 style={{ width: `${100 / perView}%` }}
               >
                 <article className="group relative h-[380px] sm:h-[420px] lg:h-[480px] bg-[#24262B] overflow-hidden shadow-md border border-slate-800/40 cursor-pointer">
-                  {/* Blank Photo Area with subtle watermark ring */}
-                  <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none">
-                    <div className="w-36 h-36 rounded-full border-2 border-dashed border-white/10 flex items-center justify-center">
-                      <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/25">
-                        Photo Coming Soon
-                      </span>
+                  {member.photoUrl ? (
+                    <img
+                      src={member.photoUrl}
+                      alt={member.name}
+                      className="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none">
+                      <div className="w-36 h-36 rounded-full border-2 border-dashed border-white/10 flex items-center justify-center">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/25">
+                          Photo Coming Soon
+                        </span>
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* Hover Pop-up Details Card */}
                   <div className="absolute inset-x-4 bottom-4 p-5 rounded-sm bg-white/95 backdrop-blur-sm shadow-2xl border-l-4 border-brand-crimson opacity-0 translate-y-5 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-300 ease-out">
