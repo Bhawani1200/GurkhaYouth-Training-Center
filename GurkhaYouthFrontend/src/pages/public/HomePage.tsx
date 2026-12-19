@@ -9,7 +9,6 @@ import {
   CtaStrip,
   GalleryGrid,
   NoticesSection,
-  PracticeCallout,
   ProgramsSection,
   StatsBand,
   TestimonialsSlider
@@ -47,7 +46,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenInquiry, onOpenVideo, 
       <CtaStrip settings={data.settings} onOpenInquiry={onOpenInquiry} />
       <ProgramsSection programs={data.programs || []} />
       <StatsBand settings={data.settings} />
-      <PracticeCallout latestPracticeSet={data.latestPracticeSet} />
       <GalleryGrid items={data.galleryHighlights || []} onSelect={onOpenLightbox} />
       <TestimonialsSlider testimonials={data.testimonials || []} />
       <NoticesSection notices={data.notices || []} />

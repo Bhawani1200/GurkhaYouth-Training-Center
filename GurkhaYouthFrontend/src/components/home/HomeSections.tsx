@@ -39,7 +39,7 @@ const STRUCTURED_TRACKS: Program[] = [
     duration: '6 Months',
     feeLabel: 'Full Track',
     thumbnailUrl: '/success/british1.jpg',
-    iconName: 'badge',
+    iconName: '/logo/british.jpg',
     featured: true,
     archived: false
   },
@@ -55,13 +55,13 @@ const STRUCTURED_TRACKS: Program[] = [
     duration: '6 Months',
     feeLabel: 'Full Track',
     thumbnailUrl: '/success/singapore.jpg',
-    iconName: 'shield',
+    iconName: '/logo/singapore.png',
     featured: true,
     archived: false
   },
   {
     id: 103,
-    title: 'Nepal Army (Officer Cadet & Sainik)',
+    title: 'Nepal Army',
     slug: 'nepal-army',
     track: 'NEPAL_ARMY',
     category: 'NEPAL ARMY',
@@ -71,7 +71,7 @@ const STRUCTURED_TRACKS: Program[] = [
     duration: '4 Months',
     feeLabel: 'Full Track',
     thumbnailUrl: '/success/nepal1.jpg',
-    iconName: 'dumbbell',
+    iconName: '/logo/nepal.png',
     featured: true,
     archived: false
   }
