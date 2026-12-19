@@ -86,11 +86,11 @@ export const StatsSection: React.FC<StatsSectionProps> = ({ settings, onOpenVide
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         <div data-reveal="fade-up" className="grid grid-cols-1 md:grid-cols-3 shadow-sm">
           {PILLARS.map((item) => (
-            <div key={item.title} className={`${item.bg} p-10 sm:p-12 min-h-[190px] flex items-start gap-6`}>
-              <div className="text-4xl sm:text-5xl shrink-0">{item.icon}</div>
+            <div key={item.title} className={`${item.bg} p-6 sm:p-8 lg:p-12 min-h-[150px] lg:min-h-[190px] flex items-start gap-4 sm:gap-6`}>
+              <div className="text-3xl sm:text-4xl lg:text-5xl shrink-0">{item.icon}</div>
               <div>
-                <h3 className="font-heading text-xl sm:text-2xl font-extrabold leading-snug">{item.title}</h3>
-                <p className={`text-sm sm:text-base mt-2.5 leading-relaxed ${item.descCls}`}>{item.desc}</p>
+                <h3 className="font-heading text-lg sm:text-xl lg:text-2xl font-extrabold leading-snug">{item.title}</h3>
+                <p className={`text-sm sm:text-base mt-2 leading-relaxed ${item.descCls}`}>{item.desc}</p>
               </div>
             </div>
           ))}
@@ -98,7 +98,7 @@ export const StatsSection: React.FC<StatsSectionProps> = ({ settings, onOpenVide
 
         {/* Middle Split: Left Photo + Center Play Button | Right Mission/Vision/Value Tabs */}
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          <div data-reveal="fade-left" className="lg:col-span-6 relative min-h-[420px] lg:min-h-[500px]">
+          <div data-reveal="fade-left" className="lg:col-span-6 relative h-[280px] sm:h-[380px] lg:h-auto lg:min-h-[500px]">
             <img
               src="/images/field.jpg"
               alt="GurkhaYouth Training"
@@ -108,15 +108,15 @@ export const StatsSection: React.FC<StatsSectionProps> = ({ settings, onOpenVide
               type="button"
               onClick={() => onOpenVideo(settings.aboutVideoUrl || 'https://www.youtube.com/embed/dQw4w9WgXcQ')}
               aria-label="Watch training overview"
-              className="hidden lg:flex absolute top-1/2 -right-9 -translate-y-1/2 w-[72px] h-[72px] rounded-full bg-[#FF0000] hover:bg-[#CC0000] text-white items-center justify-center shadow-xl z-20 transition-colors animate-yt-waves"
+              className="flex absolute -bottom-7 left-1/2 -translate-x-1/2 lg:left-auto lg:bottom-auto lg:top-1/2 lg:-right-9 lg:translate-x-0 lg:-translate-y-1/2 w-14 h-14 sm:w-16 sm:h-16 lg:w-[72px] lg:h-[72px] rounded-full bg-[#FF0000] hover:bg-[#CC0000] text-white items-center justify-center shadow-xl z-20 transition-colors animate-yt-waves"
             >
-              <svg className="w-7 h-7 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg className="w-6 h-6 lg:w-7 lg:h-7 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
               </svg>
             </button>
           </div>
 
-          <div data-reveal="fade-right" className="lg:col-span-6 py-12 lg:py-16 lg:pl-16 flex flex-col justify-center">
+          <div data-reveal="fade-right" className="lg:col-span-6 pt-12 pb-8 sm:py-12 lg:py-16 lg:pl-16 flex flex-col justify-center">
             <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#D99B00]">
               WELCOME TO GURKHAYOUTH
             </div>
@@ -156,31 +156,31 @@ export const StatsSection: React.FC<StatsSectionProps> = ({ settings, onOpenVide
 
       {/* Bottom 50/50 4-Counter Stats Band */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        <div className="lg:col-span-6 bg-brand-crimson text-white py-10 px-6 sm:px-12 flex flex-wrap items-center justify-center lg:justify-end gap-10 sm:gap-16">
-          <div ref={years.ref} className="flex items-center gap-4">
-            <span className="font-heading text-4xl sm:text-5xl font-black text-white">{years.value}+</span>
-            <span className="text-xs font-extrabold uppercase tracking-wider text-white/95 leading-tight">
+        <div className="lg:col-span-6 bg-brand-crimson text-white py-8 sm:py-10 px-4 sm:px-12 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center lg:justify-end gap-6 sm:gap-10 lg:gap-16">
+          <div ref={years.ref} className="flex items-center justify-center gap-3 sm:gap-4">
+            <span className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-white">{years.value}+</span>
+            <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-white/95 leading-tight">
               YEARS OF<br />EXPERIENCE
             </span>
           </div>
-          <div ref={trainees.ref} className="flex items-center gap-4">
-            <span className="font-heading text-4xl sm:text-5xl font-black text-white">{trainees.value.toLocaleString()}+</span>
-            <span className="text-xs font-extrabold uppercase tracking-wider text-white/95 leading-tight">
+          <div ref={trainees.ref} className="flex items-center justify-center gap-3 sm:gap-4">
+            <span className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-white">{trainees.value.toLocaleString()}+</span>
+            <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-white/95 leading-tight">
               TRAINEES<br />TRAINED
             </span>
           </div>
         </div>
 
-        <div className="lg:col-span-6 bg-[#165B38] text-white py-10 px-6 sm:px-12 flex flex-wrap items-center justify-center lg:justify-start gap-10 sm:gap-16">
-          <div ref={instructors.ref} className="flex items-center gap-4">
-            <span className="font-heading text-4xl sm:text-5xl font-black text-white">{instructors.value}+</span>
-            <span className="text-xs font-extrabold uppercase tracking-wider text-white/95 leading-tight">
+        <div className="lg:col-span-6 bg-[#165B38] text-white py-8 sm:py-10 px-4 sm:px-12 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center lg:justify-start gap-6 sm:gap-10 lg:gap-16">
+          <div ref={instructors.ref} className="flex items-center justify-center gap-3 sm:gap-4">
+            <span className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-white">{instructors.value}+</span>
+            <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-white/95 leading-tight">
               EXPERT<br />INSTRUCTORS
             </span>
           </div>
-          <div ref={selections.ref} className="flex items-center gap-4">
-            <span className="font-heading text-4xl sm:text-5xl font-black text-white">{selections.value.toLocaleString()}+</span>
-            <span className="text-xs font-extrabold uppercase tracking-wider text-white/95 leading-tight">
+          <div ref={selections.ref} className="flex items-center justify-center gap-3 sm:gap-4">
+            <span className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-white">{selections.value.toLocaleString()}+</span>
+            <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-white/95 leading-tight">
               SUCCESS<br />STORIES
             </span>
           </div>

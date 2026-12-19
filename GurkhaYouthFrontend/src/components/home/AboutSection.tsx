@@ -6,12 +6,12 @@ interface AboutSectionProps {
   onOpenVideo: (url: string) => void;
 }
 
-export const AboutSection: React.FC<AboutSectionProps> = ({ settings, onOpenVideo }) => (
-  <section className="bg-white py-20 lg:py-28 overflow-x-hidden">
-    <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 items-stretch">
+export const AboutSection: React.FC<AboutSectionProps> = ({ settings }) => (
+  <section className="bg-white py-12 sm:py-16 lg:py-28 overflow-x-hidden">
+    <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-stretch">
       {/* Left: Tall Card Aligned with Right Content + Top-Left Orange Triangle + Right-Edge Overlapping Icon Box */}
       <div data-reveal="fade-left" className="lg:col-span-5 relative flex">
-        <div className="relative w-full h-full min-h-[440px] overflow-hidden shadow-xl">
+        <div className="relative w-full h-[300px] sm:h-[380px] lg:h-full lg:min-h-[440px] overflow-hidden shadow-xl">
           {/* Top-left orange triangle accent */}
           <div
             className="absolute top-0 left-0 w-24 h-24 bg-brand-crimson z-10 pointer-events-none"
@@ -33,7 +33,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ settings, onOpenVide
       <div className="lg:col-span-7 space-y-6 lg:pl-8">
         <div data-reveal="drag-right" className="space-y-6">
           <div className="text-xs font-bold uppercase tracking-[0.22em] text-brand-crimson">WELCOME TO GURKHAYOUTH</div>
-          <h2 className="font-heading text-4xl sm:text-5xl font-extrabold text-ink leading-[1.15]">
+          <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-extrabold text-ink leading-[1.15]">
             {settings.aboutHeading || 'Disciplined Training for British Army & Singapore Police'}
           </h2>
 

@@ -35,7 +35,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ slides, settings }) => {
   }, [activeSlides.length]);
 
   return (
-    <section className="relative bg-brand-dark overflow-hidden min-h-[700px] lg:min-h-[780px] flex items-center">
+    <section className="relative bg-brand-dark overflow-hidden min-h-[540px] sm:min-h-[640px] lg:min-h-[780px] flex items-center">
       {activeSlides.map((slide, i) => (
         <div
           key={slide.id}
@@ -52,12 +52,12 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ slides, settings }) => {
         </div>
       ))}
 
-      <div className="relative z-10 max-w-[1320px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-28 pb-36 lg:pt-32 lg:pb-44">
-        <div className="max-w-3xl space-y-6">
-          <div className="hero-animate-1 inline-block text-sm font-bold uppercase tracking-[0.22em] text-brand-accent">
+      <div className="relative z-10 max-w-[1320px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-20 pb-20 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-44">
+        <div className="max-w-3xl space-y-5 sm:space-y-6">
+          <div className="hero-animate-1 inline-block text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-brand-accent">
             {settings.heroKicker || 'PRE-RECRUITMENT ACADEMY • NEPAL'}
           </div>
-          <h1 className="hero-animate-2 font-heading text-5xl sm:text-6xl lg:text-7xl xl:text-[5rem] font-black text-white uppercase tracking-tight leading-[1.03]">
+          <h1 className="hero-animate-2 font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5rem] font-black text-white uppercase tracking-tight leading-[1.06]">
             WE BUILD
             <br />
             <span className="text-brand-accent">FUTURE GURKHAS</span>

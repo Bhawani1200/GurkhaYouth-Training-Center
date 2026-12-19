@@ -78,7 +78,7 @@ export const TeamSection: React.FC = () => {
     <section
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="bg-white py-20 lg:py-24 border-b border-slate-200/80"
+      className="bg-white py-14 sm:py-20 lg:py-24 border-b border-slate-200/80"
     >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Row */}
@@ -136,7 +136,7 @@ export const TeamSection: React.FC = () => {
                 className="shrink-0 px-3.5"
                 style={{ width: `${100 / perView}%` }}
               >
-                <article className="group relative h-[480px] bg-[#24262B] overflow-hidden shadow-md border border-slate-800/40 cursor-pointer">
+                <article className="group relative h-[380px] sm:h-[420px] lg:h-[480px] bg-[#24262B] overflow-hidden shadow-md border border-slate-800/40 cursor-pointer">
                   {/* Blank Photo Area with subtle watermark ring */}
                   <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none">
                     <div className="w-36 h-36 rounded-full border-2 border-dashed border-white/10 flex items-center justify-center">

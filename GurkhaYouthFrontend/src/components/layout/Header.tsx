@@ -46,20 +46,20 @@ export const Header: React.FC<HeaderProps> = ({ settings, onOpenInquiry }) => {
 
       {/* TIER 2: Brand & Contact Info Bar */}
       <div className="bg-white">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-6 md:pt-6 md:pb-12 flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6">
           <Link to="/" className="flex items-center gap-3.5 shrink-0">
-            <div className="w-14 h-14 rounded-sm bg-brand-crimson flex items-center justify-center shadow-sm">
-              <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-sm bg-brand-crimson flex items-center justify-center shadow-sm">
+              <svg className="w-7 h-7 sm:w-8 sm:h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 19l6-11 4 7 3-5 5 9H3z" />
               </svg>
             </div>
             <div>
-              <div className="font-heading font-black text-ink text-2xl sm:text-3xl tracking-tight leading-none uppercase">GurkhaYouth</div>
-              <div className="text-xs sm:text-sm text-brand-crimson font-bold uppercase tracking-widest mt-1.5">British Army &amp; SPF Training</div>
+              <div className="font-heading font-black text-ink text-xl sm:text-2xl lg:text-3xl tracking-tight leading-none uppercase">GurkhaYouth</div>
+              <div className="text-[11px] sm:text-xs lg:text-sm text-brand-crimson font-bold uppercase tracking-widest mt-1">British Army &amp; SPF Training</div>
             </div>
           </Link>
 
-          <div className="hidden md:flex items-center gap-12">
+          <div className="hidden md:flex items-center gap-6 lg:gap-12">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 rounded-sm border border-slate-200 bg-subtle flex items-center justify-center text-brand-crimson text-2xl shrink-0">📞</div>
               <div>
@@ -82,7 +82,7 @@ export const Header: React.FC<HeaderProps> = ({ settings, onOpenInquiry }) => {
       </div>
 
       {/* TIER 3: Boxed Floating Dark Navbar (overlapping Hero top edge like Wilcon screenshot) */}
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 -mt-8 -mb-8 relative z-30">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 mt-0 md:-mt-8 md:-mb-8 relative z-30">
         <header className="bg-brand-surface text-white shadow-xl h-16 flex items-center justify-between pr-4">
           <nav className="hidden lg:flex items-center h-full text-sm font-bold uppercase tracking-wider">
             {NAV_LINKS.map((item) => {

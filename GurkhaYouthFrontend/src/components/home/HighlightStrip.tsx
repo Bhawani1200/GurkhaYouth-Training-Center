@@ -56,7 +56,7 @@ export const HighlightStrip: React.FC<{ highlights: HighlightPillar[] }> = ({ hi
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative z-20 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 -mt-20 lg:-mt-24">
+    <section ref={sectionRef} className="relative z-20 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 mt-6 sm:-mt-10 md:-mt-16 lg:-mt-24">
       <div className="grid grid-cols-1 md:grid-cols-3 shadow-2xl">
         {CARD_CONTENT.map((card, idx) => {
           const hl = highlights[idx];
@@ -66,7 +66,7 @@ export const HighlightStrip: React.FC<{ highlights: HighlightPillar[] }> = ({ hi
             <div
               key={card.title}
               style={{ transitionDelay: `${idx * 150}ms` }}
-              className={`${isAccent ? 'bg-brand-crimson text-white' : 'bg-brand-surface text-white'} min-h-[220px] h-full p-9 sm:p-11 flex items-start gap-5 border-b md:border-b-0 md:border-r border-white/10 last:border-r-0 transition-all duration-700 ease-out hover:-translate-y-1.5 ${
+              className={`${isAccent ? 'bg-brand-crimson text-white' : 'bg-brand-surface text-white'} min-h-[160px] md:min-h-[220px] h-full p-6 sm:p-8 lg:p-11 flex items-start gap-4 sm:gap-5 border-b md:border-b-0 md:border-r border-white/10 last:border-r-0 transition-all duration-700 ease-out hover:-translate-y-1.5 ${
                 visible
                   ? 'opacity-100 translate-y-0 scale-100'
                   : 'opacity-0 translate-y-12 scale-95'

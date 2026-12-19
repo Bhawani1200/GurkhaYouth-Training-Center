@@ -83,10 +83,10 @@ export const ProgramsSection: React.FC<{ programs: Program[] }> = ({ programs })
   });
 
   return (
-    <section className="bg-subtle py-20 lg:py-28">
+    <section className="bg-subtle py-14 sm:py-20 lg:py-28">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader eyebrow="OUR PROGRAMS" title="We Offer Structured Training" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {cards.map((p, idx) => (
             <ProgramCard key={p.id} program={p} delay={idx * 120} />
           ))}
@@ -162,10 +162,10 @@ export const PracticeCallout: React.FC<{ latestPracticeSet?: PracticeSetSummary 
 };
 
 export const GalleryGrid: React.FC<{ items: MediaAsset[]; onSelect: (item: { src: string; caption: string }) => void }> = ({ items, onSelect }) => (
-  <section className="bg-white py-20 lg:py-28">
+  <section className="bg-white py-14 sm:py-20 lg:py-28">
     <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
       <SectionHeader eyebrow="OUR TRAINING GROUND" title="Latest Gallery & Batches" />
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
         {items.slice(0, 6).map((item, idx) => (
           <button
             key={item.id}
@@ -173,7 +173,7 @@ export const GalleryGrid: React.FC<{ items: MediaAsset[]; onSelect: (item: { src
             data-reveal="zoom-in"
             data-delay={(idx % 3) * 100}
             onClick={() => onSelect({ src: item.fileUrl, caption: `${item.captionTitle || item.title} — ${item.locationOrBatch || ''}` })}
-            className="group relative h-[340px] sm:h-[360px] rounded overflow-hidden shadow-sm hover:shadow-xl transition text-left bg-brand-dark"
+            className="group relative h-[260px] sm:h-[320px] lg:h-[360px] rounded overflow-hidden shadow-sm hover:shadow-xl transition text-left bg-brand-dark"
           >
             <img src={item.fileUrl} alt={item.title} className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-85 group-hover:opacity-95 transition" />
