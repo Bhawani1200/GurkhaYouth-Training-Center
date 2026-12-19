@@ -26,18 +26,76 @@ export const CtaStrip: React.FC<{ settings: SiteSettings; onOpenInquiry: () => v
   </section>
 );
 
-export const ProgramsSection: React.FC<{ programs: Program[] }> = ({ programs }) => (
-  <section className="bg-subtle py-20 lg:py-28">
-    <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-      <SectionHeader eyebrow="OUR PROGRAMS" title="We Offer Structured Training" />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {programs.slice(0, 3).map((p, idx) => (
-          <ProgramCard key={p.id} program={p} delay={idx * 120} />
-        ))}
+const STRUCTURED_TRACKS: Program[] = [
+  {
+    id: 101,
+    title: 'British Army (Brigade of Gurkhas)',
+    slug: 'british-army',
+    track: 'BRITISH_ARMY',
+    category: 'BRITISH ARMY',
+    batchStatus: 'ONGOING',
+    shortDescription: 'Complete physical & academic prep covering 2.4km run, 25kg doko carry, heaves, English/Math tests, and Selection Board interviews.',
+    fullDescription: '',
+    duration: '6 Months',
+    feeLabel: 'Full Track',
+    thumbnailUrl: '/success/british1.jpg',
+    iconName: 'badge',
+    featured: true,
+    archived: false
+  },
+  {
+    id: 102,
+    title: 'Singapore Police Force (Gurkha Contingent)',
+    slug: 'singapore-police',
+    track: 'SINGAPORE_POLICE',
+    category: 'SINGAPORE POLICE FORCE',
+    batchStatus: 'ONGOING',
+    shortDescription: 'Structured conditioning for SPF agility & endurance tests alongside English comprehension, logical reasoning, and panel interview coaching.',
+    fullDescription: '',
+    duration: '6 Months',
+    feeLabel: 'Full Track',
+    thumbnailUrl: '/success/singapore.jpg',
+    iconName: 'shield',
+    featured: true,
+    archived: false
+  },
+  {
+    id: 103,
+    title: 'Nepal Army (Officer Cadet & Sainik)',
+    slug: 'nepal-army',
+    track: 'NEPAL_ARMY',
+    category: 'NEPAL ARMY',
+    batchStatus: 'ONGOING',
+    shortDescription: 'Dedicated training for Nepal Army physical standards (3.2km run, push-ups, sit-ups, chin-ups), Loksewa IQ/GK written exams, and TO/GTO/IO prep.',
+    fullDescription: '',
+    duration: '4 Months',
+    feeLabel: 'Full Track',
+    thumbnailUrl: '/success/nepal1.jpg',
+    iconName: 'dumbbell',
+    featured: true,
+    archived: false
+  }
+];
+
+export const ProgramsSection: React.FC<{ programs: Program[] }> = ({ programs }) => {
+  const cards = STRUCTURED_TRACKS.map((track) => {
+    const match = programs.find((p) => p.slug === track.slug || p.track === track.track);
+    return match ? { ...track, id: match.id } : track;
+  });
+
+  return (
+    <section className="bg-subtle py-20 lg:py-28">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeader eyebrow="OUR PROGRAMS" title="We Offer Structured Training" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {cards.map((p, idx) => (
+            <ProgramCard key={p.id} program={p} delay={idx * 120} />
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export const StatsBand: React.FC<{ settings: SiteSettings }> = ({ settings }) => {
   const trainees = useCountUp(settings.statTraineesCount || 1480);

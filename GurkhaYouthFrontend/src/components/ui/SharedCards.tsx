@@ -17,9 +17,9 @@ export const ProgramCard: React.FC<{ program: Program; delay?: number }> = ({ pr
     data-delay={delay}
     className="bg-white rounded shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 overflow-hidden flex flex-col border border-slate-200/80"
   >
-    <div className="relative h-[270px] bg-slate-200">
+    <div className="relative h-[290px] bg-slate-200">
       <div className="w-full h-full overflow-hidden">
-        <img src={program.thumbnailUrl} alt={program.title} className="w-full h-full object-cover transition duration-500 hover:scale-105" />
+        <img src={program.thumbnailUrl} alt={program.title} className="w-full h-full object-cover object-[50%_20%] transition duration-500 hover:scale-105" />
       </div>
       <div className="absolute -bottom-7 left-8 w-16 h-16 rounded-sm bg-brand-crimson text-white flex items-center justify-center text-3xl shadow-md z-10">
         {PROG_ICONS[program.iconName || 'shield'] || '🎖️'}
