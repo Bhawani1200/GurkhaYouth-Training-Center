@@ -108,9 +108,11 @@ export const StatsSection: React.FC<StatsSectionProps> = ({ settings, onOpenVide
               type="button"
               onClick={() => onOpenVideo(settings.aboutVideoUrl || 'https://www.youtube.com/embed/dQw4w9WgXcQ')}
               aria-label="Watch training overview"
-              className="hidden lg:flex absolute top-1/2 -right-9 -translate-y-1/2 w-18 h-18 w-[72px] h-[72px] rounded-full bg-[#F7BC2A] hover:bg-brand-crimson text-white items-center justify-center text-2xl shadow-xl z-20 transition-colors"
+              className="hidden lg:flex absolute top-1/2 -right-9 -translate-y-1/2 w-[72px] h-[72px] rounded-full bg-[#FF0000] hover:bg-[#CC0000] text-white items-center justify-center shadow-xl z-20 transition-colors animate-yt-waves"
             >
-              ▶
+              <svg className="w-7 h-7 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
             </button>
           </div>
 

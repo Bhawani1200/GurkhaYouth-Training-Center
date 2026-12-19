@@ -78,6 +78,26 @@
   animation: gy-pulse-ring 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
+/* YouTube-Style Dual Ripple Waves */
+@keyframes gy-yt-wave {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+.animate-yt-waves::before,
+.animate-yt-waves::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 0, 0, 0.65);
+  background: rgba(255, 0, 0, 0.14);
+  pointer-events: none;
+  animation: gy-yt-wave 2.4s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+}
+.animate-yt-waves::after {
+  animation-delay: 1.2s;
+}
+
 /* Smooth Modal Pop-In */
 @keyframes gy-modal-in {
   from { opacity: 0; transform: scale(0.96) translate3d(0, 14px, 0); }
