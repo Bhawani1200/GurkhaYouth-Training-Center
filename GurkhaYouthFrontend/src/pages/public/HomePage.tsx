@@ -7,6 +7,7 @@ import { HighlightStrip } from '../../components/home/HighlightStrip';
 import { AboutSection } from '../../components/home/AboutSection';
 import { TeamSection } from '../../components/home/TeamSection';
 import { StatsSection } from '../../components/home/StatsSection';
+import { DailyRoutineSection } from '../../components/home/DailyRoutineSection';
 import {
   CtaStrip,
   GalleryGrid,
@@ -49,6 +50,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenInquiry, onOpenVideo, 
       <StatsSection settings={data.settings} onOpenVideo={onOpenVideo} />
       <TeamSection />
       <GalleryGrid items={data.galleryHighlights || []} onSelect={onOpenLightbox} />
+      <DailyRoutineSection />
       <TestimonialsSlider testimonials={data.testimonials || []} />
       <NoticesSection notices={data.notices || []} />
     </>

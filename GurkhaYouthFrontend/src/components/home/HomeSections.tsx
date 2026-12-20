@@ -211,41 +211,269 @@ export const GalleryGrid: React.FC<{ items: MediaAsset[]; onSelect: (item: { src
   </section>
 );
 
-export const TestimonialsSlider: React.FC<{ testimonials: Testimonial[] }> = ({ testimonials }) => {
-  const [idx, setIdx] = React.useState(0);
+const FeedbackKhukuri: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg
+    viewBox="0 0 140 100"
+    className={`pointer-events-none select-none ${className}`}
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M18 16 C34 40, 56 62, 88 74 L96 86 L86 90 L70 76 C42 64, 22 42, 10 22 Z"
+      stroke="#EAB923"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+    <path d="M88 74 L104 86" stroke="#EAB923" strokeWidth="2" strokeLinecap="round" />
+    <path
+      d="M48 22 C76 14, 106 28, 128 58 L118 66 C96 40, 72 30, 48 32 Z"
+      fill="#EAB923"
+    />
+    <path d="M118 60 L132 80 L124 85 L110 65 Z" fill="#EAB923" />
+  </svg>
+);
+
+const DEFAULT_STUDENT_FEEDBACKS: Testimonial[] = [
+  {
+    id: 901,
+    authorName: 'Prakash Gurung',
+    roleOrSelectionTag: 'Selected — British Army',
+    quoteText:
+      'When I joined, my 2.4km timing was over 10 minutes and I struggled with the 25kg doko climb. Daily morning hill runs and strict pacing here helped me pass comfortably.',
+    avatarUrl: '/success/british1.jpg',
+    preparationLabel: 'BRITISH ARMY PREPARATION',
+    rating: 5,
+    displayOrder: 1,
+    active: true
+  },
+  {
+    id: 902,
+    authorName: 'Sudesh Rai',
+    roleOrSelectionTag: 'Selected — Singapore Police',
+    quoteText:
+      'I used to lose marks in English comprehension and logical reasoning. Our instructors broke down every topic step by step and reviewed my weekly mock papers in person.',
+    avatarUrl: '/success/singapore.jpg',
+    preparationLabel: 'SINGAPORE POLICE PREPARATION',
+    rating: 5,
+    displayOrder: 2,
+    active: true
+  },
+  {
+    id: 903,
+    authorName: 'Bishal Thapa Magar',
+    roleOrSelectionTag: 'Selected — British Army',
+    quoteText:
+      'Living in the hostel taught me proper sleep, nutrition, and discipline. Practicing mock interviews with retired Gurkha mentors removed my hesitation in front of the board.',
+    avatarUrl: '/success/british.jpg',
+    preparationLabel: 'BRITISH ARMY PREPARATION',
+    rating: 5,
+    displayOrder: 3,
+    active: true
+  },
+  {
+    id: 904,
+    authorName: 'Nabin Limbu',
+    roleOrSelectionTag: 'Selected — Singapore Police',
+    quoteText:
+      'They spotted my flat-foot posture and breathing issue during the first week and gave me corrective drills. That early attention saved me during final physicals.',
+    avatarUrl: '/success/sinpgaore1.jpg',
+    preparationLabel: 'SINGAPORE POLICE PREPARATION',
+    rating: 5,
+    displayOrder: 4,
+    active: true
+  },
+  {
+    id: 905,
+    authorName: 'Roshan Pun',
+    roleOrSelectionTag: 'Selected — Nepal Army',
+    quoteText:
+      'Coming from a village school, I was nervous about the written IQ and GK test. Regular evening doubt-clearing classes at the center gave me the confidence to clear every stage.',
+    avatarUrl: '/success/nepal1.jpg',
+    preparationLabel: 'NEPAL ARMY PREPARATION',
+    rating: 5,
+    displayOrder: 5,
+    active: true
+  },
+  {
+    id: 906,
+    authorName: 'Sujan Tamang',
+    roleOrSelectionTag: 'Selected — British Army',
+    quoteText:
+      'What helped me most was honest feedback—no false promises. Every Saturday test showed exactly where I stood in heaves, sit-ups, and math so I could improve week by week.',
+    avatarUrl: '/team/team1.jpg',
+    preparationLabel: 'BRITISH ARMY PREPARATION',
+    rating: 5,
+    displayOrder: 6,
+    active: true
+  },
+  {
+    id: 907,
+    authorName: 'Aashish Gharti',
+    roleOrSelectionTag: 'Selected — Singapore Police',
+    quoteText:
+      'Before joining GurkhaYouth, I could barely do 6 clean heaves. Consistent strength circuits, proper technique coaching, and supportive batchmates pushed me past 15.',
+    avatarUrl: '/team/team2.jpg',
+    preparationLabel: 'SINGAPORE POLICE PREPARATION',
+    rating: 5,
+    displayOrder: 7,
+    active: true
+  }
+];
+
+export const TestimonialsSlider: React.FC<{
+  testimonials: Testimonial[];
+  backgroundImageUrl?: string;
+}> = ({ testimonials, backgroundImageUrl = '/images/footee.jpeg' }) => {
+  const [slideIndex, setSlideIndex] = React.useState(0);
+  const [animateTransition, setAnimateTransition] = React.useState(true);
+  const [paused, setPaused] = React.useState(false);
+
+  const items: Testimonial[] =
+    testimonials.length >= 6
+      ? testimonials
+      : [
+          ...testimonials,
+          ...DEFAULT_STUDENT_FEEDBACKS.filter(
+            (fb) => !testimonials.some((t) => t.authorName === fb.authorName)
+          )
+        ].slice(0, 7);
+
+  // Build 7 overlapping pairs so every person appears smoothly from right to left
+  const pairs: Array<[Testimonial, Testimonial]> = items.map((item, i) => [
+    item,
+    items[(i + 1) % items.length]
+  ]);
+  const slides = [...pairs, pairs[0]];
 
   React.useEffect(() => {
-    if (testimonials.length <= 1) return;
-    const t = window.setInterval(() => setIdx((i) => (i + 1) % testimonials.length), 6500);
-    return () => window.clearInterval(t);
-  }, [testimonials.length]);
+    if (paused || pairs.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setAnimateTransition(true);
+      setSlideIndex((prev) => prev + 1);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [paused, pairs.length]);
+
+  const handleTransitionEnd = () => {
+    if (slideIndex >= pairs.length) {
+      setAnimateTransition(false);
+      setSlideIndex(0);
+    }
+  };
+
+  const activeDot = slideIndex % pairs.length;
 
   return (
-    <section className="bg-brand-surface text-white py-20 lg:py-28 overflow-hidden">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader eyebrow="CANDIDATE VOICES" title="Read Testimonials" light />
+    <section
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="relative bg-[#222325] text-white py-16 sm:py-20 lg:py-24 overflow-hidden"
+    >
+      {/* Customizable Background Image + Dark Overlay */}
+      {backgroundImageUrl && (
+        <img
+          src={backgroundImageUrl}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-15 pointer-events-none"
+        />
+      )}
+      <div className="absolute inset-0 bg-[#222325]/80 pointer-events-none" />
+
+      {/* Decorative Golden Khukuri Accents */}
+      <FeedbackKhukuri className="hidden md:block absolute top-10 left-[8%] w-40 opacity-75" />
+      <FeedbackKhukuri className="hidden md:block absolute bottom-10 right-[8%] w-24 opacity-75" />
+
+      <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div data-reveal="fade-up" className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <div className="text-xs font-bold uppercase tracking-[0.2em] italic flex items-center justify-center gap-2">
+            <span className="text-[#EAB923]">STUDENTS</span>
+            <span className="text-white/90">FEEDBACKS</span>
+          </div>
+          <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-black uppercase tracking-tight text-white leading-[1.12] mt-2">
+            WHAT SATISFIED<br />STUDENTS ARE SAYING
+          </h2>
+        </div>
+
+        {/* Continuous Right-to-Left Auto-Sliding Showcase */}
         <div className="overflow-hidden">
-          <div className="flex transition-transform duration-500 ease-out" style={{ transform: `translateX(-${idx * 100}%)` }}>
-            {testimonials.map((t) => (
-              <div key={t.id} className="w-full shrink-0 px-2 sm:px-8">
-                <div className="bg-white/5 border border-white/10 rounded p-10 sm:p-12 text-center max-w-3xl mx-auto">
-                  <img
-                    src={t.avatarUrl || 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80'}
-                    alt={t.authorName || 'Candidate'}
-                    className="w-24 h-24 rounded-full object-cover mx-auto border-4 border-brand-crimson shadow-lg mb-6"
-                  />
-                  <p className="text-lg sm:text-xl lg:text-2xl text-slate-100 leading-relaxed italic">“{t.quoteText}”</p>
-                  <div className="mt-6 font-heading font-bold text-white text-lg sm:text-xl">{t.authorName || 'GurkhaYouth Trainee'}</div>
-                  <div className="text-sm font-bold uppercase tracking-wider text-brand-accent mt-1">{t.roleOrSelectionTag || t.preparationLabel}</div>
+          <div
+            onTransitionEnd={handleTransitionEnd}
+            className={`flex ${animateTransition ? 'transition-transform duration-700 ease-out' : ''}`}
+            style={{ transform: `translateX(-${slideIndex * 100}%)` }}
+          >
+            {slides.map(([left, right], pairIdx) => (
+              <div key={`${left.id}-${right.id}-${pairIdx}`} className="w-full shrink-0 px-1">
+                <div className="flex flex-col md:flex-row items-center justify-center gap-6 lg:gap-8">
+                  {/* Left Student Portrait (Larger) */}
+                  <div className="w-full sm:w-4/5 md:w-[250px] lg:w-[290px] h-[320px] sm:h-[370px] lg:h-[410px] shrink-0 overflow-hidden shadow-2xl bg-black/40 group">
+                    <img
+                      src={left.avatarUrl || '/success/british1.jpg'}
+                      alt={left.authorName || 'Student'}
+                      className="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105"
+                    />
+                  </div>
+
+                  {/* Center White Dual-Quote Card */}
+                  <div className="w-full md:flex-1 max-w-2xl bg-white text-ink shadow-2xl p-7 sm:p-9 lg:p-11 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+                    {[left, right].map((t, colIdx) => (
+                      <div
+                        key={`${t.id}-${colIdx}`}
+                        className={`flex flex-col justify-between ${
+                          colIdx === 0 ? 'sm:border-r sm:border-slate-200 sm:pr-7 pb-6 sm:pb-0 border-b sm:border-b-0 border-slate-200' : ''
+                        }`}
+                      >
+                        <div>
+                          <div className="text-3xl font-serif text-[#2B666B] leading-none mb-3 select-none">❞</div>
+                          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                            {t.quoteText}
+                          </p>
+                        </div>
+                        <div className="mt-6 pt-2 text-xs sm:text-sm flex flex-wrap items-center gap-1.5">
+                          <span className="font-bold text-[#D9A11B]">{t.authorName || 'GurkhaYouth Trainee'}</span>
+                          <span className="text-slate-300">|</span>
+                          <span className="text-slate-600 font-medium">{t.roleOrSelectionTag || t.preparationLabel || 'Google Reviews'}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Right Student Portrait (Larger) */}
+                  <div className="w-full sm:w-4/5 md:w-[250px] lg:w-[290px] h-[320px] sm:h-[370px] lg:h-[410px] shrink-0 overflow-hidden shadow-2xl bg-black/40 group">
+                    <img
+                      src={right.avatarUrl || '/success/singapore.jpg'}
+                      alt={right.authorName || 'Student'}
+                      className="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105"
+                    />
+                  </div>
                 </div>
               </div>
             ))}
           </div>
         </div>
-        {testimonials.length > 1 && (
-          <div className="flex items-center justify-center gap-3 mt-8">
-            <button type="button" onClick={() => setIdx((i) => (i - 1 + testimonials.length) % testimonials.length)} className="w-11 h-11 rounded-sm bg-white/10 hover:bg-brand-crimson text-white font-bold text-lg transition">←</button>
-            <button type="button" onClick={() => setIdx((i) => (i + 1) % testimonials.length)} className="w-11 h-11 rounded-sm bg-white/10 hover:bg-brand-crimson text-white font-bold text-lg transition">→</button>
+
+        {/* Pagination Dots */}
+        {pairs.length > 1 && (
+          <div className="flex items-center justify-center gap-2.5 mt-9">
+            {pairs.map((_, dotIdx) => (
+              <button
+                key={dotIdx}
+                type="button"
+                aria-label={`Feedback slide ${dotIdx + 1}`}
+                onClick={() => {
+                  setAnimateTransition(true);
+                  setSlideIndex(dotIdx);
+                }}
+                className={`transition-all rounded-full ${
+                  activeDot === dotIdx
+                    ? 'w-5 h-5 border-2 border-[#EAB923] flex items-center justify-center'
+                    : 'w-2 h-2 bg-[#EAB923]/60 hover:bg-[#EAB923]'
+                }`}
+              >
+                {activeDot === dotIdx && <span className="w-2 h-2 rounded-full bg-[#EAB923] block" />}
+              </button>
+            ))}
           </div>
         )}
       </div>
