@@ -51,8 +51,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenInquiry, onOpenVideo, 
       <TeamSection />
       <GalleryGrid items={data.galleryHighlights || []} onSelect={onOpenLightbox} />
       <DailyRoutineSection />
-      <TestimonialsSlider testimonials={data.testimonials || []} />
       <RecruitmentHubSection notices={data.notices || []} />
+      <TestimonialsSlider testimonials={data.testimonials || []} />
     </>
   );
 };

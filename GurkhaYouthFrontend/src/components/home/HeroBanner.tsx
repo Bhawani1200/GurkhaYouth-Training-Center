@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+// import { Link } from 'react-router-dom';
 import type { HeroSlide, SiteSettings } from '../../types';
 
 interface HeroBannerProps {
@@ -18,13 +18,13 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ slides, settings }) => {
   const activeSlides = slides.length
     ? slides
     : DEFAULT_CAROUSEL_IMAGES.map((img, i) => ({
-        id: i + 1,
-        title: 'WE BUILD FUTURE GURKHAS',
-        subtitle: settings.heroSubheadline || '',
-        imageUrl: img,
-        displayOrder: i + 1,
-        active: true
-      }));
+      id: i + 1,
+      title: 'WE BUILD FUTURE GURKHAS',
+      subtitle: settings.heroSubheadline || '',
+      imageUrl: img,
+      displayOrder: i + 1,
+      active: true
+    }));
 
   const [idx, setIdx] = useState(0);
 
@@ -52,7 +52,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ slides, settings }) => {
         </div>
       ))}
 
-      <div className="relative z-10 max-w-[1320px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-20 pb-20 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-44">
+      {/* <div className="relative z-10 max-w-[1320px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-20 pb-20 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-44">
         <div className="max-w-3xl space-y-5 sm:space-y-6">
           <div className="hero-animate-1 inline-block text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-brand-accent">
             {settings.heroKicker || 'PRE-RECRUITMENT ACADEMY • NEPAL'}
@@ -114,7 +114,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ slides, settings }) => {
             </div>
           </div>
         )}
-      </div>
+      </div> */}
     </section>
   );
 };

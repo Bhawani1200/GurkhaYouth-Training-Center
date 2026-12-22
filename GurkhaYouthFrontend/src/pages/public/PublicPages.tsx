@@ -128,20 +128,79 @@ export const ProgramDetailPage: React.FC<{ onOpenInquiry: () => void }> = ({ onO
 
 type HubTab = 'forces' | 'resources' | 'bmi' | 'vision';
 
-const HUB_TABS: Array<{ id: HubTab; label: string; desc: string; icon: string; badge: string }> = [
-  { id: 'forces', label: 'Force Info & Notices', desc: 'British Army, SPF & Nepal Army stages', icon: '🎖️', badge: '01' },
-  { id: 'resources', label: 'Free Study PDFs', desc: 'View & download mock guides', icon: '📚', badge: '02' },
-  { id: 'bmi', label: 'BMI Calculator', desc: 'Height, weight & military scale', icon: '⚖️', badge: '03' },
-  { id: 'vision', label: 'Color Vision Check', desc: '6-plate Ishihara self-screen', icon: '👁️', badge: '04' }
+interface HubCardMeta {
+  id: HubTab;
+  label: string;
+  desc: string;
+  cta: string;
+  icon: string;
+  badge: string;
+  borderCls: string;
+}
+
+const HUB_TABS: HubCardMeta[] = [
+  {
+    id: 'forces',
+    label: 'Force Info & Notices',
+    desc: 'Eligibility, age limits, selection stages, and official notices for British Army, SPF & Nepal Army.',
+    cta: 'Open Force Guides →',
+    icon: '🎖️',
+    badge: '01 / RECRUITMENT',
+    borderCls: 'border-t-brand-crimson'
+  },
+  {
+    id: 'resources',
+    label: 'Free Study PDFs',
+    desc: 'View online or download free English, Math, IQ, physical conditioning, and interview PDFs.',
+    cta: 'Browse Free PDFs →',
+    icon: '📚',
+    badge: '02 / RESOURCES',
+    borderCls: 'border-t-[#165B38]'
+  },
+  {
+    id: 'bmi',
+    label: 'BMI Calculator',
+    desc: 'Calculate your Body Mass Index in cm or ft/in with live military & police weight guidance.',
+    cta: 'Check Your BMI →',
+    icon: '⚖️',
+    badge: '03 / PRE-MEDICAL',
+    borderCls: 'border-t-brand-accent'
+  },
+  {
+    id: 'vision',
+    label: 'Color Vision Check',
+    desc: 'Run a quick 6-plate Ishihara dot-matrix self-check for red-green color discrimination.',
+    cta: 'Start Vision Check →',
+    icon: '👁️',
+    badge: '04 / PRE-MEDICAL',
+    borderCls: 'border-t-brand-surface'
+  }
 ];
 
 export const RecruitmentHubSection: React.FC<{ notices: Notice[] }> = ({ notices }) => {
-  const [activeTab, setActiveTab] = useState<HubTab>('forces');
-  useScrollReveal([activeTab, notices]);
-  const currentTab = HUB_TABS.find((t) => t.id === activeTab) || HUB_TABS[0];
+  const [openModal, setOpenModal] = useState<HubTab | null>(null);
+  useScrollReveal([notices]);
+
+  useEffect(() => {
+    if (!openModal) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenModal(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [openModal]);
+
+  const activeMeta = HUB_TABS.find((t) => t.id === openModal) || null;
 
   return (
-    <section className="bg-[#F4F5F7] py-14 sm:py-20">
+    <section className="bg-subtle py-14 sm:py-20">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <div className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-brand-crimson">
@@ -150,68 +209,92 @@ export const RecruitmentHubSection: React.FC<{ notices: Notice[] }> = ({ notices
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink mt-2">
             Recruitment Hub &amp; Pre-Medical Checks
           </h2>
+          <p className="text-sm sm:text-base text-muted mt-3">
+            Select any module below to explore force-specific notices, free study PDFs, or pre-medical self-checks.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Sticky Vertical Navigation */}
-          <aside className="lg:col-span-3 lg:sticky lg:top-6 space-y-2.5">
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-muted px-1 mb-2">
-              Select Module
-            </div>
-            <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5">
-              {HUB_TABS.map((tab) => {
-                const isActive = tab.id === activeTab;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`w-full p-3.5 sm:p-4 rounded-md text-left border transition flex items-start gap-3 ${isActive
-                        ? 'bg-[#165B38] text-white border-[#165B38] shadow-md'
-                        : 'bg-white text-ink border-slate-200 hover:border-brand-crimson'
-                      }`}
-                  >
-                    <span className="text-xl shrink-0 mt-0.5">{tab.icon}</span>
-                    <div className="min-w-0">
-                      <div className="font-heading font-extrabold text-xs sm:text-sm leading-snug">
-                        {tab.label}
-                      </div>
-                      <div className={`text-[11px] mt-0.5 hidden sm:block ${isActive ? 'text-white/80' : 'text-muted'}`}>
-                        {tab.desc}
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </aside>
+        {/* 4 Clickable Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {HUB_TABS.map((card) => (
+            <button
+              key={card.id}
+              type="button"
+              onClick={() => setOpenModal(card.id)}
+              className={`group bg-white border border-slate-200 border-t-4 ${card.borderCls} rounded-md p-6 text-left shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between`}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-brand-crimson">
+                    {card.badge}
+                  </span>
+                  <span className="w-10 h-10 rounded-md bg-subtle border border-slate-200 flex items-center justify-center text-xl shrink-0">
+                    {card.icon}
+                  </span>
+                </div>
+                <h3 className="font-heading text-lg sm:text-xl font-extrabold text-ink leading-snug group-hover:text-brand-crimson transition-colors">
+                  {card.label}
+                </h3>
+                <p className="text-sm text-muted mt-2.5 leading-relaxed line-clamp-2">
+                  {card.desc}
+                </p>
+              </div>
 
-          {/* Right Active Workspace */}
-          <div className="lg:col-span-9 bg-white border border-slate-200/90 rounded-md shadow-sm p-5 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-200">
-              <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-md bg-subtle border border-slate-200 flex items-center justify-center text-xl">
-                  {currentTab.icon}
+              <div className="mt-6 pt-4 border-t border-slate-100 text-xs font-bold uppercase tracking-wider text-brand-surface group-hover:text-brand-crimson transition-colors">
+                {card.cta}
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Pop-In Modal */}
+      {activeMeta && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeMeta.label}
+          onClick={() => setOpenModal(null)}
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-subtle rounded-md w-full max-w-6xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-modal-in border border-slate-700/40"
+          >
+            {/* Sticky Dark Modal Header */}
+            <div className="sticky top-0 z-10 bg-brand-surface text-white px-5 sm:px-7 py-4 flex items-center justify-between gap-4 border-b border-white/10">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-10 h-10 rounded-md bg-white/10 border border-white/15 flex items-center justify-center text-xl shrink-0">
+                  {activeMeta.icon}
                 </span>
-                <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-brand-crimson">
-                    Module {currentTab.badge}
+                <div className="min-w-0">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-brand-accent">
+                    {activeMeta.badge}
                   </div>
-                  <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-ink">
-                    {currentTab.label}
+                  <h3 className="font-heading text-lg sm:text-xl font-extrabold truncate">
+                    {activeMeta.label}
                   </h3>
                 </div>
               </div>
-              <span className="text-xs font-medium text-muted">{currentTab.desc}</span>
+              <button
+                type="button"
+                onClick={() => setOpenModal(null)}
+                className="shrink-0 px-4 py-2 rounded-sm bg-white/10 hover:bg-brand-crimson text-white text-xs font-bold uppercase tracking-wider transition"
+              >
+                ✕ Close
+              </button>
             </div>
 
-            {activeTab === 'forces' && <RecruitmentTracksSection notices={notices} />}
-            {activeTab === 'resources' && <FreeResourcesSection />}
-            {activeTab === 'bmi' && <BmiCalculator />}
-            {activeTab === 'vision' && <IshiharaVisionTest />}
+            {/* Scrollable Modal Body */}
+            <div className="overflow-y-auto p-5 sm:p-8">
+              {openModal === 'forces' && <RecruitmentTracksSection notices={notices} />}
+              {openModal === 'resources' && <FreeResourcesSection />}
+              {openModal === 'bmi' && <BmiCalculator />}
+              {openModal === 'vision' && <IshiharaVisionTest />}
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 };

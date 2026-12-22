@@ -70,7 +70,7 @@ export const App: React.FC = () => {
   const [lightbox, setLightbox] = useState<{ src: string; caption: string } | null>(null);
 
   useEffect(() => {
-    publicApi.getSettings().then(setSettings).catch(() => {});
+    publicApi.getSettings().then(setSettings).catch(() => { });
   }, []);
 
   return (
@@ -86,8 +86,8 @@ export const App: React.FC = () => {
           <Route path="/practice" element={<PracticeListPage />} />
           <Route path="/practice/:slug" element={<PracticeRunnerPage />} />
           <Route path="/gallery" element={<Gallery />} />
-          <Route path="/notices" element={<NoticesPage />} />
           <Route path="/notices/:slug" element={<NoticeDetailPage />} />
+          <Route path="/notices" element={<NoticesPage />} />
           <Route path="/contact" element={<Contact />} />
         </Route>
 
