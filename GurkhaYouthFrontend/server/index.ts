@@ -80,7 +80,47 @@ app.get('/api/bff/auth/me', async (req, res) => {
   }
 });
 
-// Public Proxy
+const FALLBACK_SETTINGS = {
+  centerName: 'GurkhaYouth Training Center',
+  tagline: 'Disciplined Pre-Recruitment Training for British Army & Singapore Police Force',
+  phone: '+977-9856012345',
+  hotlinePhone: '+977-9856012345',
+  supportHoursLabel: 'Call Us Now 24/7 Candidate Support',
+  email: 'info@gurkhayouth.com.np',
+  address: 'Amarsingh Chowk, Pokhara-10, Kaski, Nepal',
+  statTraineesCount: 500,
+  statTraineesLabel: 'Trainees Trained',
+  statSelectionsCount: 7,
+  statSelectionsLabel: 'Success Stories',
+  heroKicker: 'PRE-RECRUITMENT ACADEMY • NEPAL',
+  heroSubheadline:
+    'Structured physical conditioning, academic coaching, and board interview preparation for young men aged 18–21.',
+  recruitmentDisclaimer:
+    'GurkhaYouth is an independent pre-recruitment training center. Official British Army & SPF recruitment is strictly free, fair, and transparent.'
+};
+
+const FALLBACK_HOME = {
+  settings: FALLBACK_SETTINGS,
+  heroSlides: [],
+  highlights: [
+    { id: 1, title: 'Veteran Mentorship', description: 'Real guidance from those who have stood on the selection ground and earned the cap.', iconName: 'badge', themeVariant: 'DARK', displayOrder: 1, active: true },
+    { id: 2, title: 'Disciplined Daily Routine', description: 'Safe, structured daily physical activities designed to build lasting strength and responsibility.', iconName: 'dumbbell', themeVariant: 'ACCENT', displayOrder: 2, active: true },
+    { id: 3, title: 'Sharpened Every Week', description: 'Free weekly mock papers and answer reviews to keep your mind as ready as your body.', iconName: 'book', themeVariant: 'DARK', displayOrder: 3, active: true }
+  ],
+  programs: [],
+  galleryHighlights: [
+    { id: 1, title: 'Morning 2.4km Run', categoryLabel: 'Physical Drill', captionTitle: '2.4 km Timed Track Session', locationOrBatch: 'Pokhara Track Field', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/ca1.webp', showOnHome: true, displayOrder: 1 },
+    { id: 2, title: 'Doko Carry Climb', categoryLabel: 'Endurance', captionTitle: '25 kg Doko Hill Training', locationOrBatch: 'Hill Trail Route', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/field.jpg', showOnHome: true, displayOrder: 2 },
+    { id: 3, title: 'Academic Classroom', categoryLabel: 'Written Prep', captionTitle: 'Math & English Mock Review', locationOrBatch: '1st Lecture Hall', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/image1.jpeg', showOnHome: true, displayOrder: 3 },
+    { id: 4, title: 'Obstacle & Heaves', categoryLabel: 'Strength', captionTitle: 'Heaves & Core Conditioning', locationOrBatch: 'Obstacle Yard', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/pro2.jpg', showOnHome: true, displayOrder: 4 },
+    { id: 5, title: 'Interview Coaching', categoryLabel: 'Board Prep', captionTitle: 'Selection Board Mentoring', locationOrBatch: 'Seminar Room', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/pro3.jpg', showOnHome: true, displayOrder: 5 },
+    { id: 6, title: 'Group Conditioning', categoryLabel: 'Batch Drill', captionTitle: 'Morning Squad Warm-Up', locationOrBatch: 'Main Training Ground', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/link.jpg', showOnHome: true, displayOrder: 6 }
+  ],
+  testimonials: [],
+  notices: []
+};
+
+// Public Proxy with automatic fallback when Spring Boot backend is offline
 app.use('/api/bff/public', async (req, res) => {
   try {
     const resp = await http({
@@ -90,6 +130,13 @@ app.use('/api/bff/public', async (req, res) => {
     });
     res.status(resp.status).json(resp.data);
   } catch (err: any) {
+    if (!err?.response && req.method === 'GET') {
+      const cleanPath = req.path.replace(/\/+$/, '') || '/';
+      if (cleanPath === '/home') return res.json({ success: true, data: FALLBACK_HOME });
+      if (cleanPath === '/settings') return res.json({ success: true, data: FALLBACK_SETTINGS });
+      if (cleanPath === '/gallery') return res.json({ success: true, data: FALLBACK_HOME.galleryHighlights });
+      return res.json({ success: true, data: [] });
+    }
     res.status(err?.response?.status || 500).json(err?.response?.data || { success: false, message: 'Backend error' });
   }
 });

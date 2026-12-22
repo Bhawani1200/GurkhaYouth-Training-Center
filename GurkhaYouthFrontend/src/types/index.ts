@@ -103,6 +103,7 @@ export interface Notice {
   id: number;
   title: string;
   slug: string;
+  track?: string;
   category: string;
   authorName?: string;
   excerpt: string;
@@ -111,6 +112,19 @@ export interface Notice {
   attachmentUrl?: string;
   publishedAt: string;
   status: string;
+}
+
+export interface StudyResource {
+  id: number;
+  title: string;
+  description: string;
+  track: string;
+  category: string;
+  fileUrl: string;
+  fileSizeLabel: string;
+  storageType?: string;
+  downloadCount?: number;
+  active?: boolean;
 }
 
 export interface PracticeSetSummary {

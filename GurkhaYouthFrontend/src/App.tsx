@@ -8,12 +8,11 @@ import { InquiryModal } from './components/ui/InquiryModal';
 import { VideoModal } from './components/ui/VideoModal';
 import { GalleryLightbox } from './components/ui/GalleryLightbox';
 import { HomePage } from './pages/public/HomePage';
-import { ProgramDetailPage, ProgramsPage, NoticeDetailPage } from './pages/public/PublicPages';
+import { ProgramDetailPage, ProgramsPage, NoticesPage, NoticeDetailPage } from './pages/public/PublicPages';
 import { Services } from './components/pages/Services';
 import { Classes } from './components/pages/Classes';
 import { About } from './components/pages/About';
 import { Gallery } from './components/pages/Gallery';
-import { Notices } from './components/pages/Notices';
 import { Contact } from './components/pages/Contact';
 import { PracticeListPage, PracticeRunnerPage } from './pages/public/PracticePages';
 import {
@@ -87,7 +86,7 @@ export const App: React.FC = () => {
           <Route path="/practice" element={<PracticeListPage />} />
           <Route path="/practice/:slug" element={<PracticeRunnerPage />} />
           <Route path="/gallery" element={<Gallery />} />
-          <Route path="/notices" element={<Notices />} />
+          <Route path="/notices" element={<NoticesPage />} />
           <Route path="/notices/:slug" element={<NoticeDetailPage />} />
           <Route path="/contact" element={<Contact />} />
         </Route>

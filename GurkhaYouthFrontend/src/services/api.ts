@@ -9,7 +9,8 @@ import type {
   PracticeSetSummary,
   Program,
   PublicHomeData,
-  SiteSettings
+  SiteSettings,
+  StudyResource
 } from '../types';
 
 export const api = axios.create({
@@ -36,6 +37,8 @@ export const publicApi = {
   getPracticeSets: (track?: string, category?: string) =>
     api.get<ApiEnvelope<PracticeSetSummary[]>>('/public/practice', { params: { track, category } }).then((r) => r.data.data),
   getPracticeSet: (slug: string) => api.get<ApiEnvelope<PracticeSetDetail>>(`/public/practice/${slug}`).then((r) => r.data.data),
+  getResources: (track?: string, category?: string) =>
+    api.get<ApiEnvelope<StudyResource[]>>('/public/resources', { params: { track, category } }).then((r) => r.data.data),
   submitInquiry: (payload: Record<string, unknown>) =>
     api.post<ApiEnvelope<Inquiry>>('/public/inquiries', payload).then((r) => r.data)
 };
