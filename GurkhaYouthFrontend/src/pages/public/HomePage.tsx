@@ -11,10 +11,10 @@ import { DailyRoutineSection } from '../../components/home/DailyRoutineSection';
 import {
   CtaStrip,
   GalleryGrid,
-  NoticesSection,
   ProgramsSection,
   TestimonialsSlider
 } from '../../components/home/HomeSections';
+import { RecruitmentHubSection } from './PublicPages';
 
 interface HomePageProps {
   onOpenInquiry: () => void;
@@ -52,7 +52,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenInquiry, onOpenVideo, 
       <GalleryGrid items={data.galleryHighlights || []} onSelect={onOpenLightbox} />
       <DailyRoutineSection />
       <TestimonialsSlider testimonials={data.testimonials || []} />
-      <NoticesSection notices={data.notices || []} />
+      <RecruitmentHubSection notices={data.notices || []} />
     </>
   );
 };

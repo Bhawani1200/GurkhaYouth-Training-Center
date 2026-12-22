@@ -15,7 +15,7 @@ export const ProgramsPage: React.FC = () => {
   const [query, setQuery] = useState('');
 
   useEffect(() => {
-    publicApi.getPrograms().then(setPrograms).catch(() => {});
+    publicApi.getPrograms().then(setPrograms).catch(() => { });
   }, []);
   useScrollReveal([programs]);
 
@@ -46,9 +46,8 @@ export const ProgramsPage: React.FC = () => {
                 key={st}
                 type="button"
                 onClick={() => setStatus(st)}
-                className={`px-5 py-2.5 rounded-sm text-xs font-bold uppercase tracking-wider ${
-                  status === st ? 'bg-brand-surface text-white' : 'bg-slate-100 text-slate-700'
-                }`}
+                className={`px-5 py-2.5 rounded-sm text-xs font-bold uppercase tracking-wider ${status === st ? 'bg-brand-surface text-white' : 'bg-slate-100 text-slate-700'
+                  }`}
               >
                 {st === 'ALL' ? 'All Programs' : st}
               </button>
@@ -78,7 +77,7 @@ export const ProgramDetailPage: React.FC<{ onOpenInquiry: () => void }> = ({ onO
   const [program, setProgram] = useState<Program | null>(null);
 
   useEffect(() => {
-    if (slug) publicApi.getProgram(slug).then(setProgram).catch(() => {});
+    if (slug) publicApi.getProgram(slug).then(setProgram).catch(() => { });
   }, [slug]);
 
   if (!program) {
@@ -129,77 +128,117 @@ export const ProgramDetailPage: React.FC<{ onOpenInquiry: () => void }> = ({ onO
 
 type HubTab = 'forces' | 'resources' | 'bmi' | 'vision';
 
-const HUB_TABS: Array<{ id: HubTab; label: string; badge: string }> = [
-  { id: 'forces', label: 'Force Info & Notices', badge: '01' },
-  { id: 'resources', label: 'Free Downloadable Resources', badge: '02' },
-  { id: 'bmi', label: 'BMI Calculator & Scale', badge: '03' },
-  { id: 'vision', label: 'Color Vision Check (Ishihara)', badge: '04' }
+const HUB_TABS: Array<{ id: HubTab; label: string; desc: string; icon: string; badge: string }> = [
+  { id: 'forces', label: 'Force Info & Notices', desc: 'British Army, SPF & Nepal Army stages', icon: '🎖️', badge: '01' },
+  { id: 'resources', label: 'Free Study PDFs', desc: 'View & download mock guides', icon: '📚', badge: '02' },
+  { id: 'bmi', label: 'BMI Calculator', desc: 'Height, weight & military scale', icon: '⚖️', badge: '03' },
+  { id: 'vision', label: 'Color Vision Check', desc: '6-plate Ishihara self-screen', icon: '👁️', badge: '04' }
 ];
 
-export const NoticesPage: React.FC = () => {
+export const RecruitmentHubSection: React.FC<{ notices: Notice[] }> = ({ notices }) => {
   const [activeTab, setActiveTab] = useState<HubTab>('forces');
-  const [notices, setNotices] = useState<Notice[]>([]);
-
-  useEffect(() => {
-    publicApi.getNotices().then(setNotices).catch(() => {});
-  }, []);
-
   useScrollReveal([activeTab, notices]);
+  const currentTab = HUB_TABS.find((t) => t.id === activeTab) || HUB_TABS[0];
 
   return (
-    <>
-      {/* Hero Banner */}
-      <section className="bg-brand-surface text-white py-16 sm:py-20 pt-24">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-brand-accent">
-            GurkhaYouth Recruitment Hub
+    <section className="bg-[#F4F5F7] py-14 sm:py-20">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <div className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-brand-crimson">
+            OUR NOTICES &amp; CANDIDATE SUITE
           </div>
-          <h1 className="font-heading text-3xl sm:text-5xl font-extrabold mt-2 leading-tight">
-            Recruitment Info, Free Resources &amp; Pre-Medical Checks
-          </h1>
-          <p className="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base">
-            Explore official selection stages for British Army, Singapore Police Force &amp; Nepal Army, download free study PDFs, check your BMI, and run a preliminary Ishihara color vision test.
-          </p>
+          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink mt-2">
+            Recruitment Hub &amp; Pre-Medical Checks
+          </h2>
         </div>
-      </section>
 
-      {/* 4 Top-Level Hub Tabs */}
-      <div className="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex overflow-x-auto no-scrollbar gap-2 py-3">
-            {HUB_TABS.map((tab) => {
-              const isActive = tab.id === activeTab;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-sm text-xs sm:text-sm font-bold transition border ${
-                    isActive
-                      ? 'bg-brand-crimson text-white border-brand-crimson shadow-sm'
-                      : 'bg-subtle text-ink border-slate-200 hover:border-brand-crimson'
-                  }`}
-                >
-                  <span className={`text-[10px] font-black px-1.5 py-0.5 rounded-sm ${isActive ? 'bg-black/20 text-white' : 'bg-white text-brand-crimson'}`}>
-                    {tab.badge}
-                  </span>
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Sticky Vertical Navigation */}
+          <aside className="lg:col-span-3 lg:sticky lg:top-6 space-y-2.5">
+            <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-muted px-1 mb-2">
+              Select Module
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5">
+              {HUB_TABS.map((tab) => {
+                const isActive = tab.id === activeTab;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`w-full p-3.5 sm:p-4 rounded-md text-left border transition flex items-start gap-3 ${isActive
+                        ? 'bg-[#165B38] text-white border-[#165B38] shadow-md'
+                        : 'bg-white text-ink border-slate-200 hover:border-brand-crimson'
+                      }`}
+                  >
+                    <span className="text-xl shrink-0 mt-0.5">{tab.icon}</span>
+                    <div className="min-w-0">
+                      <div className="font-heading font-extrabold text-xs sm:text-sm leading-snug">
+                        {tab.label}
+                      </div>
+                      <div className={`text-[11px] mt-0.5 hidden sm:block ${isActive ? 'text-white/80' : 'text-muted'}`}>
+                        {tab.desc}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
+
+          {/* Right Active Workspace */}
+          <div className="lg:col-span-9 bg-white border border-slate-200/90 rounded-md shadow-sm p-5 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-200">
+              <div className="flex items-center gap-3">
+                <span className="w-10 h-10 rounded-md bg-subtle border border-slate-200 flex items-center justify-center text-xl">
+                  {currentTab.icon}
+                </span>
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-brand-crimson">
+                    Module {currentTab.badge}
+                  </div>
+                  <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-ink">
+                    {currentTab.label}
+                  </h3>
+                </div>
+              </div>
+              <span className="text-xs font-medium text-muted">{currentTab.desc}</span>
+            </div>
+
+            {activeTab === 'forces' && <RecruitmentTracksSection notices={notices} />}
+            {activeTab === 'resources' && <FreeResourcesSection />}
+            {activeTab === 'bmi' && <BmiCalculator />}
+            {activeTab === 'vision' && <IshiharaVisionTest />}
           </div>
         </div>
       </div>
+    </section>
+  );
+};
 
-      {/* Tab Content */}
-      <section className="bg-subtle min-h-[60vh] py-12 sm:py-16">
+export const NoticesPage: React.FC = () => {
+  const [notices, setNotices] = useState<Notice[]>([]);
+
+  useEffect(() => {
+    publicApi.getNotices().then(setNotices).catch(() => { });
+  }, []);
+
+  return (
+    <>
+      <section className="bg-gradient-to-br from-brand-dark via-[#165B38] to-brand-dark text-white py-14 sm:py-16 pt-20 sm:pt-24 border-b-4 border-brand-crimson">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-          {activeTab === 'forces' && <RecruitmentTracksSection notices={notices} />}
-          {activeTab === 'resources' && <FreeResourcesSection />}
-          {activeTab === 'bmi' && <BmiCalculator />}
-          {activeTab === 'vision' && <IshiharaVisionTest />}
+          <span className="inline-block px-3 py-1 rounded-sm bg-white/10 border border-white/15 text-xs font-bold uppercase tracking-[0.2em] text-brand-accent">
+            GurkhaYouth Candidate Suite
+          </span>
+          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mt-3">
+            Recruitment Hub &amp; Pre-Medical Self-Check
+          </h1>
+          <p className="text-slate-200 max-w-2xl text-sm sm:text-base leading-relaxed mt-3">
+            Everything candidates aged 18–21 need in one workspace: official selection breakdowns, free downloadable PDFs, BMI screening, and color vision checks.
+          </p>
         </div>
       </section>
+      <RecruitmentHubSection notices={notices} />
     </>
   );
 };
@@ -209,7 +248,7 @@ export const NoticeDetailPage: React.FC = () => {
   const [notice, setNotice] = useState<Notice | null>(null);
 
   useEffect(() => {
-    if (slug) publicApi.getNotice(slug).then(setNotice).catch(() => {});
+    if (slug) publicApi.getNotice(slug).then(setNotice).catch(() => { });
   }, [slug]);
 
   if (!notice) {
