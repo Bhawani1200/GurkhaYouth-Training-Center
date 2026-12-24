@@ -1,8 +1,10 @@
 package com.gurkhayouth.api.controller;
 
 import com.gurkhayouth.api.common.ApiResponse;
+import com.gurkhayouth.api.common.ResourceNotFoundException;
 import com.gurkhayouth.api.dto.InquiryDtos;
 import com.gurkhayouth.api.entity.Inquiry;
+import com.gurkhayouth.api.repository.InquiryRepository;
 import com.gurkhayouth.api.service.InquiryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/admin/inquiries")
@@ -21,6 +24,7 @@ import java.util.List;
 public class AdminInquiryController {
 
     private final InquiryService inquiryService;
+    private final InquiryRepository inquiryRepository;
 
     @GetMapping
     public ApiResponse<List<Inquiry>> listInquiries(
@@ -39,6 +43,33 @@ public class AdminInquiryController {
             @Valid @RequestBody InquiryDtos.AdminInquiryUpdateRequest req
     ) {
         return ApiResponse.ok("Inquiry updated", inquiryService.updateAdmin(id, req));
+    }
+
+    @PatchMapping("/{id}/status")
+    public ApiResponse<Inquiry> updateStatus(
+            @PathVariable Long id,
+            @RequestBody Map<String, String> body
+    ) {
+        Inquiry inq = inquiryRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Inquiry not found"));
+        if (body.containsKey("status") && body.get("status") != null) {
+            inq.setStatus(body.get("status"));
+        }
+        if (body.containsKey("adminNote")) {
+            inq.setAdminNotes(body.get("adminNote"));
+        }
+        if (body.containsKey("adminNotes")) {
+            inq.setAdminNotes(body.get("adminNotes"));
+        }
+        return ApiResponse.ok("Inquiry status updated", inquiryRepository.save(inq));
+    }
+
+    @PatchMapping("/{id}/read")
+    public ApiResponse<Inquiry> markRead(@PathVariable Long id) {
+        Inquiry inq = inquiryRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Inquiry not found"));
+        inq.setRead(true);
+        return ApiResponse.ok("Inquiry marked as read", inquiryRepository.save(inq));
     }
 
     @DeleteMapping("/{id}")

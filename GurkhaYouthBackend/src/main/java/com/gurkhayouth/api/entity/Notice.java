@@ -22,6 +22,10 @@ public class Notice extends BaseEntity {
     @Column(nullable = false, length = 80)
     private String category;
 
+    @Column(nullable = false, length = 40)
+    @Builder.Default
+    private String track = "GENERAL";
+
     @Column(nullable = false, columnDefinition = "TEXT")
     private String excerpt;
 

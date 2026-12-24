@@ -5,6 +5,7 @@ import type { DashboardStats, Inquiry, MediaAsset, SiteSettings } from '../../ty
 
 export const AdminLoginPage: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [email, setEmail] = useState('admin@gurkhayouth.com.np');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -16,7 +17,8 @@ export const AdminLoginPage: React.FC = () => {
     setError(null);
     try {
       await adminApi.login(email, password);
-      navigate('/admin');
+      const redirectTo = (location.state as { from?: string } | null)?.from || '/';
+      navigate(redirectTo, { replace: true });
     } catch (err: any) {
       setError(err?.response?.data?.message || 'Invalid credentials');
     } finally {
@@ -67,7 +69,7 @@ export const AdminLayout: React.FC = () => {
   }, []);
 
   if (authState === 'loading') return <div className="min-h-screen flex items-center justify-center text-sm text-muted">Loading workspace...</div>;
-  if (authState === 'unauth') return <Navigate to="/admin/login" replace />;
+  if (authState === 'unauth') return <Navigate to="/admin/login" state={{ from: pathname }} replace />;
 
   const nav = [
     { to: '/admin', label: 'Overview' },

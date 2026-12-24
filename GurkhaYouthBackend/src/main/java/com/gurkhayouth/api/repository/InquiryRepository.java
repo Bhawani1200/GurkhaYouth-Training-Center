@@ -11,6 +11,8 @@ import java.util.List;
 
 public interface InquiryRepository extends JpaRepository<Inquiry, Long> {
     long countByStatus(String status);
+    long countByReadFalse();
+    List<Inquiry> findTop5ByOrderByCreatedAtDesc();
     List<Inquiry> findTop8ByOrderByCreatedAtDesc();
 
     @Query("""

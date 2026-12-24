@@ -64,5 +64,44 @@ export const adminApi = {
     api.post('/admin/media/upload', formData, { headers: { 'Content-Type': 'multipart/form-data' } }).then((r) => r.data.data),
   addDriveMedia: (data: Record<string, unknown>) =>
     api.post('/admin/media/drive-link', data).then((r) => r.data.data),
-  deleteMedia: (id: number) => api.delete(`/admin/media/${id}`).then((r) => r.data)
+  deleteMedia: (id: number) => api.delete(`/admin/media/${id}`).then((r) => r.data),
+  // Sedap Admin Dashboard & Tracker Endpoints
+  summary: () => api.get<ApiEnvelope<any>>('/admin/dashboard/summary').then((r) => r.data.data),
+  listMembers: (params?: { targetForce?: string; status?: string; batchName?: string; q?: string }) =>
+    api.get<ApiEnvelope<any[]>>('/admin/members', { params }).then((r) => r.data.data),
+  createMember: (data: any) => api.post<ApiEnvelope<any>>('/admin/members', data).then((r) => r.data.data),
+  updateMember: (id: number, data: any) => api.put<ApiEnvelope<any>>(`/admin/members/${id}`, data).then((r) => r.data.data),
+  deleteMember: (id: number) => api.delete(`/admin/members/${id}`).then((r) => r.data),
+  logProgress: (data: any) => api.post<ApiEnvelope<any>>('/admin/progress', data).then((r) => r.data.data),
+  getMonthlyProgress: (month: string) =>
+    api.get<ApiEnvelope<any[]>>('/admin/progress/monthly', { params: { month } }).then((r) => r.data.data),
+  sendAllProgress: (month: string) =>
+    api.post<ApiEnvelope<any>>('/admin/progress/send-all', null, { params: { month } }).then((r) => r.data.data),
+  deleteProgressLog: (id: number) => api.delete(`/admin/progress/${id}`).then((r) => r.data),
+  markInquiryRead: (id: number) => api.patch<ApiEnvelope<any>>(`/admin/inquiries/${id}/read`).then((r) => r.data.data),
+  updateInquiryStatus: (id: number, status: string, adminNote: string) =>
+    api.patch<ApiEnvelope<any>>(`/admin/inquiries/${id}/status`, { status, adminNote }).then((r) => r.data.data),
+  listWeeklyTests: () => api.get<ApiEnvelope<any[]>>('/admin/weekly-tests').then((r) => r.data.data),
+  createWeeklyTest: (data: any) => api.post<ApiEnvelope<any>>('/admin/weekly-tests', data).then((r) => r.data.data),
+  updateWeeklyTest: (id: number, data: any) => api.put<ApiEnvelope<any>>(`/admin/weekly-tests/${id}`, data).then((r) => r.data.data),
+  deleteWeeklyTest: (id: number) => api.delete(`/admin/weekly-tests/${id}`).then((r) => r.data),
+  listWeeklyQuestions: (setId: number) => api.get<ApiEnvelope<any[]>>(`/admin/weekly-tests/${setId}/questions`).then((r) => r.data.data),
+  addWeeklyQuestion: (setId: number, data: any) => api.post<ApiEnvelope<any>>(`/admin/weekly-tests/${setId}/questions`, data).then((r) => r.data.data),
+  importWeeklyCsv: (setId: number, file: File) => {
+    const form = new FormData();
+    form.append('file', file);
+    return api.post<ApiEnvelope<any[]>>(`/admin/weekly-tests/${setId}/import-csv`, form, { headers: { 'Content-Type': 'multipart/form-data' } }).then((r) => r.data.data);
+  },
+  listBlogs: () => api.get<ApiEnvelope<any[]>>('/admin/blogs').then((r) => r.data.data),
+  createBlog: (data: any) => api.post<ApiEnvelope<any>>('/admin/blogs', data).then((r) => r.data.data),
+  updateBlog: (id: number, data: any) => api.put<ApiEnvelope<any>>(`/admin/blogs/${id}`, data).then((r) => r.data.data),
+  toggleBlogPublish: (id: number) => api.patch<ApiEnvelope<any>>(`/admin/blogs/${id}/publish`).then((r) => r.data.data),
+  deleteBlog: (id: number) => api.delete(`/admin/blogs/${id}`).then((r) => r.data),
+  listResources: () => api.get<ApiEnvelope<any[]>>('/admin/resources').then((r) => r.data.data),
+  createResource: (data: any) => api.post<ApiEnvelope<any>>('/admin/resources', data).then((r) => r.data.data),
+  updateResource: (id: number, data: any) => api.put<ApiEnvelope<any>>(`/admin/resources/${id}`, data).then((r) => r.data.data),
+  deleteResource: (id: number) => api.delete(`/admin/resources/${id}`).then((r) => r.data),
+  listContentBlocks: () => api.get<ApiEnvelope<any[]>>('/admin/content').then((r) => r.data.data),
+  saveContentBlock: (sectionKey: string, data: { title: string; payloadJson: string; active: boolean }) =>
+    api.put<ApiEnvelope<any>>(`/admin/content/${sectionKey}`, data).then((r) => r.data.data)
 };

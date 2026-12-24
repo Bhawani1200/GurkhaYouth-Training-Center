@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { adminApi } from '../../services/api';
 import type { SiteSettings } from '../../types';
 import { SocialLinks } from '../ui/SocialLinks';
 
@@ -20,7 +21,24 @@ const NAV_LINKS = [
 
 export const Header: React.FC<HeaderProps> = ({ settings, onOpenInquiry }) => {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [adminUser, setAdminUser] = useState<{ fullName?: string; email?: string } | null>(null);
+
+  useEffect(() => {
+    adminApi
+      .me()
+      .then((u) => setAdminUser(u))
+      .catch(() => setAdminUser(null));
+  }, [pathname]);
+
+  const handleLogout = async () => {
+    await adminApi.logout().catch(() => {});
+    setAdminUser(null);
+    setProfileMenuOpen(false);
+    navigate('/');
+  };
 
   return (
     <div className="relative z-40">
@@ -108,19 +126,60 @@ export const Header: React.FC<HeaderProps> = ({ settings, onOpenInquiry }) => {
             <span className="text-xl">☰</span> <span>Menu</span>
           </button>
 
-          <div className="flex items-center gap-3 pr-2">
-            <Link
-              to="/admin/login"
-              aria-label="Profile"
-              title="Profile"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-brand-crimson border border-white/20 text-white text-xs font-bold uppercase tracking-wider transition"
-            >
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                <circle cx="12" cy="7" r="4" />
-              </svg>
-              <span className="hidden sm:inline">Profile</span>
-            </Link>
+          <div className="relative flex items-center gap-3 pr-2">
+            {adminUser ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setProfileMenuOpen((v) => !v)}
+                  aria-label="Profile"
+                  title="Admin Profile"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-crimson hover:bg-brand-accent border border-white/20 text-white text-xs font-bold uppercase tracking-wider transition"
+                >
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                  <span className="hidden sm:inline">{adminUser.fullName || 'Admin'}</span>
+                  <span className="text-[10px]">▾</span>
+                </button>
+                {profileMenuOpen && (
+                  <div className="absolute right-2 top-12 w-56 bg-white text-ink rounded-md shadow-2xl border border-slate-200 py-2 z-50">
+                    <div className="px-4 py-2 border-b border-slate-100">
+                      <div className="text-xs font-extrabold text-ink truncate">{adminUser.fullName || 'Admin'}</div>
+                      <div className="text-[11px] text-muted truncate">{adminUser.email}</div>
+                    </div>
+                    <Link
+                      to="/admin"
+                      onClick={() => setProfileMenuOpen(false)}
+                      className="block px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#165B38] hover:bg-slate-50"
+                    >
+                      ↗ Open Dashboard (/admin)
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="w-full text-left px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-brand-crimson hover:bg-red-50"
+                    >
+                      Sign Out
+                    </button>
+                  </div>
+                )}
+              </>
+            ) : (
+              <Link
+                to="/admin/login"
+                aria-label="Profile"
+                title="Sign in as Admin"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-brand-crimson border border-white/20 text-white text-xs font-bold uppercase tracking-wider transition"
+              >
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span className="hidden sm:inline">Profile</span>
+              </Link>
+            )}
           </div>
         </header>
 

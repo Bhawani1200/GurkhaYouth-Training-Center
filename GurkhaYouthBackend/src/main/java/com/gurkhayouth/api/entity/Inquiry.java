@@ -40,6 +40,10 @@ public class Inquiry extends BaseEntity {
     @Column(nullable = false, length = 30)
     private String status;
 
+    @Column(name = "is_read", nullable = false)
+    @Builder.Default
+    private boolean read = false;
+
     @Column(name = "admin_notes", columnDefinition = "TEXT")
     private String adminNotes;
 }
