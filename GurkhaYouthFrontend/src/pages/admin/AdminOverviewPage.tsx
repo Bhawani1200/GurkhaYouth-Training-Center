@@ -7,6 +7,7 @@ interface SummaryData {
   unreadMessages: number;
   avgMonthlyReadinessPct: number;
   totalPdfDownloads: number;
+  publishedWeeklyPapers?: number;
   trends: Array<{ month: string; inquiries: number; enrollments: number }>;
   forceBreakdown: Array<{ force: string; count: number }>;
   latestMessages: Array<{
@@ -108,11 +109,11 @@ export const AdminOverviewPage: React.FC = () => {
       icon: '🎯'
     },
     {
-      label: 'Free PDF Downloads',
-      value: data.totalPdfDownloads.toLocaleString(),
-      trend: '↑ 12% (30 days)',
+      label: 'Published Weekly Papers',
+      value: data.publishedWeeklyPapers ?? data.totalPdfDownloads,
+      trend: '↑ Live on Public Hub',
       up: true,
-      icon: '📚'
+      icon: '📄'
     }
   ];
 

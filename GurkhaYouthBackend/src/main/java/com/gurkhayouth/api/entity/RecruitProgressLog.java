@@ -6,7 +6,10 @@ import lombok.*;
 import java.time.Instant;
 
 @Entity
-@Table(name = "recruit_progress_logs")
+@Table(
+    name = "recruit_progress_logs",
+    uniqueConstraints = @UniqueConstraint(name = "uq_recruit_progress_member_month_week", columnNames = {"member_id", "log_month", "week_number"})
+)
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class RecruitProgressLog extends BaseEntity {
     @Id
@@ -28,6 +31,15 @@ public class RecruitProgressLog extends BaseEntity {
 
     @Column(name = "running_seconds", nullable = false)
     private Integer runningSeconds;
+
+    @Column(name = "run_800m_seconds", nullable = false)
+    private Integer run800mSeconds;
+
+    @Column(name = "english_score", nullable = false, columnDefinition = "NUMERIC(5,2)")
+    private Double englishScore;
+
+    @Column(name = "math_score", nullable = false, columnDefinition = "NUMERIC(5,2)")
+    private Double mathScore;
 
     @Column(name = "other_activity_name", length = 120)
     private String otherActivityName;

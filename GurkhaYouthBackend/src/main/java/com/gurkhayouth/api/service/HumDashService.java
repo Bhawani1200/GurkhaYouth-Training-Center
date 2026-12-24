@@ -23,6 +23,7 @@ public class HumDashService {
     private final StudyResourceRepository studyResourceRepository;
     private final SiteContentBlockRepository contentBlockRepository;
     private final NoticeRepository noticeRepository;
+    private final WeeklyPaperRepository weeklyPaperRepository;
     private final RecruitProgressService progressService;
     private final HtmlSanitizerService sanitizer;
 
@@ -85,6 +86,7 @@ public class HumDashService {
                 .unreadMessages(unreadMessages)
                 .avgMonthlyReadinessPct(avgReadiness)
                 .totalPdfDownloads(totalDownloads)
+                .publishedWeeklyPapers(weeklyPaperRepository.countByPublishedTrue())
                 .trends(trends)
                 .forceBreakdown(breakdown)
                 .latestMessages(latestMsgs)
@@ -94,8 +96,47 @@ public class HumDashService {
 
     // ---- Members CRUD ----
     @Transactional(readOnly = true)
-    public List<Member> listMembers(String targetForce, String status, String batchName, String q) {
-        return memberRepository.search(targetForce, status, batchName, q);
+    public List<Member> listMembers(String targetForce, String status, String batchName, String bloodType, String gender, String q) {
+        return memberRepository.searchAdvanced(targetForce, status, batchName, bloodType, gender, q);
+    }
+
+    @Transactional(readOnly = true)
+    public HumDashDtos.MemberDetailDto getMemberDetail(Long id) {
+        Member m = memberRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Member not found"));
+        Double bmi = null;
+        if (m.getHeightCm() != null && m.getHeightCm() > 0 && m.getWeightKg() != null && m.getWeightKg() > 0) {
+            double h = m.getHeightCm() / 100.0;
+            bmi = Math.round((m.getWeightKg() / (h * h)) * 10.0) / 10.0;
+        }
+        String month = YearMonth.now().toString();
+        HumDashDtos.MonthlyMemberProgressDto latest = progressService.getMonthlySummary(month).stream()
+                .filter(p -> p.getMemberId().equals(id))
+                .findFirst()
+                .orElse(null);
+        HumDashDtos.MemberSummaryDto summary = HumDashDtos.MemberSummaryDto.builder()
+                .id(m.getId())
+                .fullName(m.getFullName())
+                .address(m.getAddress())
+                .district(m.getDistrict())
+                .age(m.getAge())
+                .gender(m.getGender())
+                .bloodType(m.getBloodType())
+                .targetForce(m.getTargetForce())
+                .phone(m.getPhone())
+                .email(m.getEmail())
+                .emergencyContact(m.getEmergencyContact())
+                .batchName(m.getBatchName())
+                .heightCm(m.getHeightCm())
+                .weightKg(m.getWeightKg())
+                .status(m.getStatus())
+                .joinedAt(m.getJoinedAt())
+                .build();
+        return HumDashDtos.MemberDetailDto.builder()
+                .member(summary)
+                .bmi(bmi)
+                .latestProgress(latest)
+                .build();
     }
 
     @Transactional
@@ -106,6 +147,10 @@ public class HumDashService {
                 .phone(req.getPhone().trim())
                 .email(req.getEmail())
                 .district(req.getDistrict())
+                .address(req.getAddress())
+                .gender(req.getGender() == null || req.getGender().isBlank() ? "MALE" : req.getGender().trim())
+                .bloodType(req.getBloodType())
+                .emergencyContact(req.getEmergencyContact())
                 .targetForce(req.getTargetForce().trim())
                 .batchName(req.getBatchName().trim())
                 .heightCm(req.getHeightCm())
@@ -125,6 +170,10 @@ public class HumDashService {
         m.setPhone(req.getPhone().trim());
         m.setEmail(req.getEmail());
         m.setDistrict(req.getDistrict());
+        m.setAddress(req.getAddress());
+        if (req.getGender() != null && !req.getGender().isBlank()) m.setGender(req.getGender().trim());
+        m.setBloodType(req.getBloodType());
+        m.setEmergencyContact(req.getEmergencyContact());
         m.setTargetForce(req.getTargetForce().trim());
         m.setBatchName(req.getBatchName().trim());
         m.setHeightCm(req.getHeightCm());
@@ -275,5 +324,70 @@ public class HumDashService {
     @Transactional
     public void deleteBlog(Long id) {
         noticeRepository.deleteById(id);
+    }
+
+    // ---- Weekly Papers CRUD + Server-Gated Public List ----
+    @Transactional(readOnly = true)
+    public List<WeeklyPaper> listWeeklyPapersAdmin() {
+        return weeklyPaperRepository.findAllByOrderByCreatedAtDesc();
+    }
+
+    @Transactional(readOnly = true)
+    public List<HumDashDtos.PublicWeeklyPaperDto> listWeeklyPapersPublic(String force) {
+        Instant now = Instant.now();
+        return weeklyPaperRepository.findByPublishedTrueOrderByCreatedAtDesc().stream()
+                .filter(p -> force == null || force.isBlank() || "ALL".equalsIgnoreCase(force)
+                        || force.equalsIgnoreCase(p.getTargetForce()) || "ALL".equalsIgnoreCase(p.getTargetForce()))
+                .map(p -> {
+                    boolean unlocked = p.getAnswerReleaseAt() == null || !now.isBefore(p.getAnswerReleaseAt());
+                    return HumDashDtos.PublicWeeklyPaperDto.builder()
+                            .id(p.getId())
+                            .title(p.getTitle())
+                            .weekLabel(p.getWeekLabel())
+                            .targetForce(p.getTargetForce())
+                            .durationMinutes(p.getDurationMinutes())
+                            .paperPdfUrl(p.getPaperPdfUrl())
+                            .answerPdfUrl(unlocked ? p.getAnswerPdfUrl() : null)
+                            .answerReleaseAt(p.getAnswerReleaseAt())
+                            .answersUnlocked(unlocked)
+                            .createdAt(p.getCreatedAt())
+                            .build();
+                })
+                .toList();
+    }
+
+    @Transactional
+    public WeeklyPaper createWeeklyPaper(HumDashDtos.WeeklyPaperRequest req) {
+        WeeklyPaper wp = WeeklyPaper.builder()
+                .title(req.getTitle().trim())
+                .weekLabel(req.getWeekLabel().trim())
+                .targetForce(req.getTargetForce().trim())
+                .durationMinutes(req.getDurationMinutes())
+                .paperPdfUrl(req.getPaperPdfUrl().trim())
+                .answerPdfUrl(req.getAnswerPdfUrl())
+                .answerReleaseAt(req.getAnswerReleaseAt())
+                .published(req.isPublished())
+                .build();
+        return weeklyPaperRepository.save(wp);
+    }
+
+    @Transactional
+    public WeeklyPaper updateWeeklyPaper(Long id, HumDashDtos.WeeklyPaperRequest req) {
+        WeeklyPaper wp = weeklyPaperRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Weekly paper not found"));
+        wp.setTitle(req.getTitle().trim());
+        wp.setWeekLabel(req.getWeekLabel().trim());
+        wp.setTargetForce(req.getTargetForce().trim());
+        wp.setDurationMinutes(req.getDurationMinutes());
+        wp.setPaperPdfUrl(req.getPaperPdfUrl().trim());
+        wp.setAnswerPdfUrl(req.getAnswerPdfUrl());
+        wp.setAnswerReleaseAt(req.getAnswerReleaseAt());
+        wp.setPublished(req.isPublished());
+        return weeklyPaperRepository.save(wp);
+    }
+
+    @Transactional
+    public void deleteWeeklyPaper(Long id) {
+        weeklyPaperRepository.deleteById(id);
     }
 }

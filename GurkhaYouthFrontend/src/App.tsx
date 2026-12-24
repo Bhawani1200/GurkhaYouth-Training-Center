@@ -27,6 +27,7 @@ import { AdminMembersPage } from './pages/admin/AdminMembersPage';
 import { AdminProgressPage } from './pages/admin/AdminProgressPage';
 import { AdminInquiriesPage } from './pages/admin/AdminInquiriesPage';
 import { AdminWeeklyTestsPage } from './pages/admin/AdminWeeklyTestsPage';
+import { AdminWeeklyPapersPage } from './pages/admin/AdminWeeklyPapersPage';
 import { AdminBlogsPage } from './pages/admin/AdminBlogsPage';
 import { AdminResourcesPage } from './pages/admin/AdminResourcesPage';
 import { AdminDynamicContentPage } from './pages/admin/AdminDynamicContentPage';
@@ -103,6 +104,7 @@ export const App: React.FC = () => {
           <Route path="inquiries" element={<AdminInquiriesPage />} />
           <Route path="members" element={<AdminMembersPage />} />
           <Route path="progress" element={<AdminProgressPage />} />
+          <Route path="weekly-papers" element={<AdminWeeklyPapersPage />} />
           <Route path="weekly-tests" element={<AdminWeeklyTestsPage />} />
           <Route path="blogs" element={<AdminBlogsPage />} />
           <Route path="resources" element={<AdminResourcesPage />} />

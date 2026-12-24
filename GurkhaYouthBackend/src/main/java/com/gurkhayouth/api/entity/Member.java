@@ -28,6 +28,19 @@ public class Member extends BaseEntity {
     @Column(length = 100)
     private String district;
 
+    @Column(length = 255)
+    private String address;
+
+    @Column(nullable = false, length = 20)
+    @Builder.Default
+    private String gender = "MALE";
+
+    @Column(name = "blood_type", length = 10)
+    private String bloodType;
+
+    @Column(name = "emergency_contact", length = 40)
+    private String emergencyContact;
+
     @Column(name = "target_force", nullable = false, length = 40)
     private String targetForce;
 

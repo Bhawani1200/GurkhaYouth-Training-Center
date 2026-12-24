@@ -1,6 +1,7 @@
 package com.gurkhayouth.api.controller;
 
 import com.gurkhayouth.api.common.ApiResponse;
+import com.gurkhayouth.api.dto.HumDashDtos;
 import com.gurkhayouth.api.entity.SiteContentBlock;
 import com.gurkhayouth.api.entity.StudyResource;
 import com.gurkhayouth.api.service.HumDashService;
@@ -40,5 +41,12 @@ public class PublicResourceController {
     @GetMapping("/content")
     public ApiResponse<Map<String, SiteContentBlock>> getPublicContent() {
         return ApiResponse.ok(humDashService.getPublicContentMap());
+    }
+
+    @GetMapping("/weekly-papers")
+    public ApiResponse<List<HumDashDtos.PublicWeeklyPaperDto>> getPublicWeeklyPapers(
+            @RequestParam(required = false) String force
+    ) {
+        return ApiResponse.ok(humDashService.listWeeklyPapersPublic(force));
     }
 }

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { publicApi } from '../../services/api';
 import type { PracticeSetDetail, PracticeSetSummary } from '../../types';
+import { WeeklyPapersSection } from '../../components/notices/WeeklyPapersSection';
 
 export const PracticeListPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -59,6 +60,10 @@ export const PracticeListPage: React.FC = () => {
               </Link>
             </article>
           ))}
+        </div>
+
+        <div className="pt-8 border-t border-slate-200">
+          <WeeklyPapersSection />
         </div>
       </section>
     </>

@@ -37,6 +37,8 @@ export const publicApi = {
   getPracticeSets: (track?: string, category?: string) =>
     api.get<ApiEnvelope<PracticeSetSummary[]>>('/public/practice', { params: { track, category } }).then((r) => r.data.data),
   getPracticeSet: (slug: string) => api.get<ApiEnvelope<PracticeSetDetail>>(`/public/practice/${slug}`).then((r) => r.data.data),
+  getWeeklyPapers: (force?: string) =>
+    api.get<ApiEnvelope<any[]>>('/public/weekly-papers', { params: { force } }).then((r) => r.data.data),
   getResources: (track?: string, category?: string) =>
     api.get<ApiEnvelope<StudyResource[]>>('/public/resources', { params: { track, category } }).then((r) => r.data.data),
   submitInquiry: (payload: Record<string, unknown>) =>
@@ -67,20 +69,25 @@ export const adminApi = {
   deleteMedia: (id: number) => api.delete(`/admin/media/${id}`).then((r) => r.data),
   // Sedap Admin Dashboard & Tracker Endpoints
   summary: () => api.get<ApiEnvelope<any>>('/admin/dashboard/summary').then((r) => r.data.data),
-  listMembers: (params?: { targetForce?: string; status?: string; batchName?: string; q?: string }) =>
+  listMembers: (params?: { targetForce?: string; status?: string; batchName?: string; bloodType?: string; gender?: string; q?: string }) =>
     api.get<ApiEnvelope<any[]>>('/admin/members', { params }).then((r) => r.data.data),
+  getMemberDetail: (id: number) => api.get<ApiEnvelope<any>>(`/admin/members/${id}`).then((r) => r.data.data),
   createMember: (data: any) => api.post<ApiEnvelope<any>>('/admin/members', data).then((r) => r.data.data),
   updateMember: (id: number, data: any) => api.put<ApiEnvelope<any>>(`/admin/members/${id}`, data).then((r) => r.data.data),
   deleteMember: (id: number) => api.delete(`/admin/members/${id}`).then((r) => r.data),
   logProgress: (data: any) => api.post<ApiEnvelope<any>>('/admin/progress', data).then((r) => r.data.data),
-  getMonthlyProgress: (month: string) =>
-    api.get<ApiEnvelope<any[]>>('/admin/progress/monthly', { params: { month } }).then((r) => r.data.data),
+  getMonthlyProgress: (month: string, batch = '', force = '') =>
+    api.get<ApiEnvelope<any[]>>('/admin/progress/monthly', { params: { month, batch, force } }).then((r) => r.data.data),
   sendAllProgress: (month: string) =>
     api.post<ApiEnvelope<any>>('/admin/progress/send-all', null, { params: { month } }).then((r) => r.data.data),
   deleteProgressLog: (id: number) => api.delete(`/admin/progress/${id}`).then((r) => r.data),
   markInquiryRead: (id: number) => api.patch<ApiEnvelope<any>>(`/admin/inquiries/${id}/read`).then((r) => r.data.data),
   updateInquiryStatus: (id: number, status: string, adminNote: string) =>
     api.patch<ApiEnvelope<any>>(`/admin/inquiries/${id}/status`, { status, adminNote }).then((r) => r.data.data),
+  listWeeklyPapers: () => api.get<ApiEnvelope<any[]>>('/admin/weekly-papers').then((r) => r.data.data),
+  createWeeklyPaper: (data: any) => api.post<ApiEnvelope<any>>('/admin/weekly-papers', data).then((r) => r.data.data),
+  updateWeeklyPaper: (id: number, data: any) => api.put<ApiEnvelope<any>>(`/admin/weekly-papers/${id}`, data).then((r) => r.data.data),
+  deleteWeeklyPaper: (id: number) => api.delete(`/admin/weekly-papers/${id}`).then((r) => r.data),
   listWeeklyTests: () => api.get<ApiEnvelope<any[]>>('/admin/weekly-tests').then((r) => r.data.data),
   createWeeklyTest: (data: any) => api.post<ApiEnvelope<any>>('/admin/weekly-tests', data).then((r) => r.data.data),
   updateWeeklyTest: (id: number, data: any) => api.put<ApiEnvelope<any>>(`/admin/weekly-tests/${id}`, data).then((r) => r.data.data),

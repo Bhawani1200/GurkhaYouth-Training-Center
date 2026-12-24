@@ -22,9 +22,16 @@ public class AdminMemberController {
             @RequestParam(required = false) String targetForce,
             @RequestParam(required = false) String status,
             @RequestParam(required = false) String batchName,
+            @RequestParam(required = false) String bloodType,
+            @RequestParam(required = false) String gender,
             @RequestParam(required = false) String q
     ) {
-        return ApiResponse.ok(humDashService.listMembers(targetForce, status, batchName, q));
+        return ApiResponse.ok(humDashService.listMembers(targetForce, status, batchName, bloodType, gender, q));
+    }
+
+    @GetMapping("/{id}")
+    public ApiResponse<HumDashDtos.MemberDetailDto> getMemberDetail(@PathVariable Long id) {
+        return ApiResponse.ok(humDashService.getMemberDetail(id));
     }
 
     @PostMapping

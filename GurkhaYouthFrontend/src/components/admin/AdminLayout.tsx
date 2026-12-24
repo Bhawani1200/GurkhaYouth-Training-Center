@@ -21,6 +21,7 @@ const NAV_ITEMS = [
   { to: '/admin/inquiries', label: 'Contact Messages', icon: '💬', badgeKey: 'unreadMessages' as const },
   { to: '/admin/members', label: 'Members', icon: '👥' },
   { to: '/admin/progress', label: '1-Month Progress', icon: '📈' },
+  { to: '/admin/weekly-papers', label: 'Weekly Papers', icon: '📄' },
   { to: '/admin/weekly-tests', label: 'Weekly Questions', icon: '📝' },
   { to: '/admin/blogs', label: 'Blogs & Notices', icon: '📰' },
   { to: '/admin/resources', label: 'Free Study PDFs', icon: '📚' },

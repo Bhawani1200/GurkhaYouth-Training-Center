@@ -22,6 +22,14 @@ public class HumDashDtos {
         private String email;
         @Size(max = 100)
         private String district;
+        @Size(max = 255)
+        private String address;
+        @Size(max = 20)
+        private String gender = "MALE";
+        @Size(max = 10)
+        private String bloodType;
+        @Size(max = 40)
+        private String emergencyContact;
         @NotBlank @Size(max = 40)
         private String targetForce;
         @NotBlank @Size(max = 100)
@@ -39,16 +47,16 @@ public class HumDashDtos {
         private Long memberId;
         @NotBlank @Pattern(regexp = "^\\d{4}-\\d{2}$", message = "Month must be YYYY-MM")
         private String logMonth;
-        @NotNull @Min(1) @Max(5)
+        @NotNull @Min(1) @Max(4)
         private Integer weekNumber;
         @NotNull @Min(0) @Max(100)
         private Integer heavesCount;
         @NotBlank
-        private String runningTime;
-        @Size(max = 120)
-        private String otherActivityName;
-        @NotNull @Min(0) @Max(100)
-        private Integer otherActivityScore;
+        private String run800mTime;
+        @NotNull @DecimalMin("0") @DecimalMax("100")
+        private Double englishScore;
+        @NotNull @DecimalMin("0") @DecimalMax("100")
+        private Double mathScore;
         private String remarks;
     }
 
@@ -57,10 +65,10 @@ public class HumDashDtos {
         private Long id;
         private Integer weekNumber;
         private Integer heavesCount;
-        private Integer runningSeconds;
-        private String runningTimeFormatted;
-        private String otherActivityName;
-        private Integer otherActivityScore;
+        private Integer run800mSeconds;
+        private String run800mTimeFormatted;
+        private Double englishScore;
+        private Double mathScore;
         private String remarks;
         private Instant loggedAt;
     }
@@ -75,10 +83,14 @@ public class HumDashDtos {
         private String batchName;
         private String logMonth;
         private int weeksLogged;
+        private int totalHeaves;
         private double avgHeaves;
-        private int avgRunningSeconds;
-        private String avgRunningFormatted;
-        private int avgOtherScore;
+        private int avgRun800mSeconds;
+        private String avgRun800mFormatted;
+        private double totalEnglish;
+        private double avgEnglish;
+        private double totalMath;
+        private double avgMath;
         private int overallReadinessPct;
         private String rating;
         private List<ProgressLogItemDto> logs;
@@ -154,11 +166,72 @@ public class HumDashDtos {
     }
 
     @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    public static class MemberDetailDto {
+        private MemberSummaryDto member;
+        private Double bmi;
+        private MonthlyMemberProgressDto latestProgress;
+    }
+
+    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    public static class MemberSummaryDto {
+        private Long id;
+        private String fullName;
+        private String address;
+        private String district;
+        private Integer age;
+        private String gender;
+        private String bloodType;
+        private String targetForce;
+        private String phone;
+        private String email;
+        private String emergencyContact;
+        private String batchName;
+        private Double heightCm;
+        private Double weightKg;
+        private String status;
+        private LocalDate joinedAt;
+    }
+
+    @Data
+    public static class WeeklyPaperRequest {
+        @NotBlank @Size(max = 200)
+        private String title;
+        @NotBlank @Size(max = 80)
+        private String weekLabel;
+        @NotBlank @Size(max = 40)
+        private String targetForce = "ALL";
+        @NotNull @Min(5)
+        private Integer durationMinutes = 30;
+        @NotBlank @Size(max = 600)
+        private String paperPdfUrl;
+        @Size(max = 600)
+        private String answerPdfUrl;
+        @NotNull
+        private Instant answerReleaseAt;
+        private boolean published = true;
+    }
+
+    @Data @Builder @NoArgsConstructor @AllArgsConstructor
+    public static class PublicWeeklyPaperDto {
+        private Long id;
+        private String title;
+        private String weekLabel;
+        private String targetForce;
+        private Integer durationMinutes;
+        private String paperPdfUrl;
+        private String answerPdfUrl;
+        private Instant answerReleaseAt;
+        private boolean answersUnlocked;
+        private Instant createdAt;
+    }
+
+    @Data @Builder @NoArgsConstructor @AllArgsConstructor
     public static class DashboardSummaryDto {
         private long activeMembers;
         private long unreadMessages;
         private int avgMonthlyReadinessPct;
         private long totalPdfDownloads;
+        private long publishedWeeklyPapers;
         private List<TrendPointDto> trends;
         private List<ForceBreakdownDto> forceBreakdown;
         private List<Map<String, Object>> latestMessages;

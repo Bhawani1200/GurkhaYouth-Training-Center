@@ -20,6 +20,7 @@ C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\sr
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\controller\AdminProgressController.java
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\controller\AdminResourceController.java
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\controller\AdminSettingsController.java
+C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\controller\AdminWeeklyPaperController.java
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\controller\AdminWeeklyTestController.java
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\controller\AuthController.java
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\controller\PublicController.java
@@ -55,6 +56,7 @@ C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\sr
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\entity\SuccessStory.java
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\entity\Testimonial.java
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\entity\TrainingPackage.java
+C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\entity\WeeklyPaper.java
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\entity\WhyChooseUs.java
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\GurkhaYouthBackendApplication.java
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\repository\AdminRepository.java
@@ -79,6 +81,7 @@ C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\sr
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\repository\SuccessStoryRepository.java
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\repository\TestimonialRepository.java
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\repository\TrainingPackageRepository.java
+C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\repository\WeeklyPaperRepository.java
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\repository\WhyChooseUsRepository.java
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\security\AdminUserDetailsService.java
 C:\Users\DELL\OneDrive\Desktop\GurkhaYouth Training Center\GurkhaYouthBackend\src\main\java\com\gurkhayouth\api\security\JwtAuthenticationFilter.java

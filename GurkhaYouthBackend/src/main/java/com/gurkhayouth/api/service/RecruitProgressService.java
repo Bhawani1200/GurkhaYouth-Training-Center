@@ -36,13 +36,13 @@ public class RecruitProgressService {
 
     public int parseRunningSeconds(String raw) {
         if (raw == null || raw.isBlank()) {
-            throw new BadRequestException("Running time is required (e.g., 2:10)");
+            throw new BadRequestException("800m running time is required (e.g., 2:10)");
         }
         String trimmed = raw.trim();
         if (trimmed.contains(":") || trimmed.contains(".")) {
             String[] parts = trimmed.split("[:.]");
             if (parts.length != 2) {
-                throw new BadRequestException("Invalid running time format. Use mm:ss (e.g., 2:10)");
+                throw new BadRequestException("Invalid running time format. Use m:ss (e.g., 2:10)");
             }
             try {
                 int mins = Integer.parseInt(parts[0]);
@@ -83,18 +83,24 @@ public class RecruitProgressService {
         Member member = memberRepository.findById(req.getMemberId())
                 .orElseThrow(() -> new ResourceNotFoundException("Member not found"));
 
-        int runningSeconds = parseRunningSeconds(req.getRunningTime());
-        RecruitProgressLog entity = RecruitProgressLog.builder()
-                .member(member)
-                .logMonth(req.getLogMonth())
-                .weekNumber(req.getWeekNumber())
-                .heavesCount(req.getHeavesCount())
-                .runningSeconds(runningSeconds)
-                .otherActivityName(req.getOtherActivityName() == null ? "Other Drill" : req.getOtherActivityName().trim())
-                .otherActivityScore(req.getOtherActivityScore())
-                .remarks(req.getRemarks())
-                .loggedAt(Instant.now())
-                .build();
+        int runSeconds = parseRunningSeconds(req.getRun800mTime());
+        RecruitProgressLog entity = progressRepository
+                .findByMemberIdAndLogMonthAndWeekNumber(member.getId(), req.getLogMonth(), req.getWeekNumber())
+                .orElseGet(() -> RecruitProgressLog.builder()
+                        .member(member)
+                        .logMonth(req.getLogMonth())
+                        .weekNumber(req.getWeekNumber())
+                        .build());
+
+        entity.setHeavesCount(req.getHeavesCount());
+        entity.setRunningSeconds(runSeconds);
+        entity.setRun800mSeconds(runSeconds);
+        entity.setEnglishScore(req.getEnglishScore());
+        entity.setMathScore(req.getMathScore());
+        entity.setOtherActivityName("English & Math");
+        entity.setOtherActivityScore((int) Math.round((req.getEnglishScore() + req.getMathScore()) / 2.0));
+        entity.setRemarks(req.getRemarks());
+        entity.setLoggedAt(Instant.now());
 
         RecruitProgressLog saved = progressRepository.save(entity);
         return toItemDto(saved);
@@ -110,8 +116,13 @@ public class RecruitProgressService {
 
     @Transactional(readOnly = true)
     public List<HumDashDtos.MonthlyMemberProgressDto> getMonthlySummary(String month) {
+        return getMonthlySummary(month, null, null);
+    }
+
+    @Transactional(readOnly = true)
+    public List<HumDashDtos.MonthlyMemberProgressDto> getMonthlySummary(String month, String batch, String force) {
         String targetMonth = (month == null || month.isBlank()) ? YearMonth.now().toString() : month.trim();
-        List<Member> members = memberRepository.findByStatusOrderByFullNameAsc("ACTIVE");
+        List<Member> members = memberRepository.search(force, null, batch, null);
         List<RecruitProgressLog> allLogs = progressRepository.findByLogMonthOrderByMemberIdAscWeekNumberAsc(targetMonth);
         Map<Long, List<RecruitProgressLog>> byMember = allLogs.stream()
                 .collect(Collectors.groupingBy(l -> l.getMember().getId()));
@@ -129,10 +140,14 @@ public class RecruitProgressService {
                         .batchName(m.getBatchName())
                         .logMonth(targetMonth)
                         .weeksLogged(0)
+                        .totalHeaves(0)
                         .avgHeaves(0)
-                        .avgRunningSeconds(0)
-                        .avgRunningFormatted("0:00")
-                        .avgOtherScore(0)
+                        .avgRun800mSeconds(0)
+                        .avgRun800mFormatted("0:00")
+                        .totalEnglish(0)
+                        .avgEnglish(0)
+                        .totalMath(0)
+                        .avgMath(0)
                         .overallReadinessPct(0)
                         .rating("NEEDS_FOCUS")
                         .logs(List.of())
@@ -140,14 +155,18 @@ public class RecruitProgressService {
                 continue;
             }
 
-            double avgHeaves = logs.stream().mapToInt(RecruitProgressLog::getHeavesCount).average().orElse(0);
-            int avgRunSec = (int) Math.round(logs.stream().mapToInt(RecruitProgressLog::getRunningSeconds).average().orElse(0));
-            int avgOther = (int) Math.round(logs.stream().mapToInt(RecruitProgressLog::getOtherActivityScore).average().orElse(0));
+            int totalHeaves = logs.stream().mapToInt(RecruitProgressLog::getHeavesCount).sum();
+            double avgHeaves = totalHeaves / (double) logs.size();
+            int avgRunSec = (int) Math.round(logs.stream().mapToInt(RecruitProgressLog::getRun800mSeconds).average().orElse(0));
+            double totalEnglish = logs.stream().mapToDouble(RecruitProgressLog::getEnglishScore).sum();
+            double avgEnglish = totalEnglish / logs.size();
+            double totalMath = logs.stream().mapToDouble(RecruitProgressLog::getMathScore).sum();
+            double avgMath = totalMath / logs.size();
 
-            // Normalize against selection benchmarks: 18+ heaves = 100%, <= 130s (2:10) run = 100%
+            // Normalize: 18+ heaves = 100%, <= 130s (2:10) 800m run = 100%, English/Math = 0..100%
             double heavesPct = Math.min(100.0, (avgHeaves / 18.0) * 100.0);
             double runPct = avgRunSec <= 0 ? 0.0 : Math.min(100.0, (130.0 / avgRunSec) * 100.0);
-            int readiness = (int) Math.round((heavesPct + runPct + avgOther) / 3.0);
+            int readiness = (int) Math.round((heavesPct + runPct + avgEnglish + avgMath) / 4.0);
 
             result.add(HumDashDtos.MonthlyMemberProgressDto.builder()
                     .memberId(m.getId())
@@ -158,10 +177,14 @@ public class RecruitProgressService {
                     .batchName(m.getBatchName())
                     .logMonth(targetMonth)
                     .weeksLogged(logs.size())
+                    .totalHeaves(totalHeaves)
                     .avgHeaves(Math.round(avgHeaves * 10.0) / 10.0)
-                    .avgRunningSeconds(avgRunSec)
-                    .avgRunningFormatted(formatSeconds(avgRunSec))
-                    .avgOtherScore(avgOther)
+                    .avgRun800mSeconds(avgRunSec)
+                    .avgRun800mFormatted(formatSeconds(avgRunSec))
+                    .totalEnglish(Math.round(totalEnglish * 10.0) / 10.0)
+                    .avgEnglish(Math.round(avgEnglish * 10.0) / 10.0)
+                    .totalMath(Math.round(totalMath * 10.0) / 10.0)
+                    .avgMath(Math.round(avgMath * 10.0) / 10.0)
                     .overallReadinessPct(readiness)
                     .rating(computeRating(readiness))
                     .logs(logs.stream().map(this::toItemDto).toList())
@@ -201,7 +224,7 @@ public class RecruitProgressService {
 
         String note = smtpReady
                 ? "Dispatched personalized monthly progress emails."
-                : "SMTP credentials not configured in environment; generated summaries for WhatsApp/manual sharing.";
+                : "SMTP credentials not configured in environment; use WhatsApp buttons to share directly.";
 
         return HumDashDtos.SendReportResultDto.builder()
                 .month(targetMonth)
@@ -215,21 +238,22 @@ public class RecruitProgressService {
     private String buildEmailHtml(HumDashDtos.MonthlyMemberProgressDto s) {
         return """
             <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;border:1px solid #e2e8f0;padding:24px;">
-              <h2 style="color:#165B38;margin-top:0;">GurkhaYouth Monthly Progress Report (%s)</h2>
+              <h2 style="color:#165B38;margin-top:0;">GurkhaYouth 1-Month Progress Report (%s)</h2>
               <p>Hello <strong>%s</strong> (%s · %s),</p>
               <table style="width:100%%;border-collapse:collapse;margin:16px 0;">
-                <tr><td style="padding:8px;border:1px solid #e2e8f0;">Weeks Logged</td><td style="padding:8px;border:1px solid #e2e8f0;"><strong>%d</strong></td></tr>
-                <tr><td style="padding:8px;border:1px solid #e2e8f0;">Avg Heaves</td><td style="padding:8px;border:1px solid #e2e8f0;"><strong>%.1f</strong></td></tr>
-                <tr><td style="padding:8px;border:1px solid #e2e8f0;">Avg Running Time</td><td style="padding:8px;border:1px solid #e2e8f0;"><strong>%s</strong></td></tr>
-                <tr><td style="padding:8px;border:1px solid #e2e8f0;">Avg Other Activity</td><td style="padding:8px;border:1px solid #e2e8f0;"><strong>%d%%</strong></td></tr>
+                <tr><td style="padding:8px;border:1px solid #e2e8f0;">Weeks Tracked</td><td style="padding:8px;border:1px solid #e2e8f0;"><strong>%d / 4</strong></td></tr>
+                <tr><td style="padding:8px;border:1px solid #e2e8f0;">Avg Heaving</td><td style="padding:8px;border:1px solid #e2e8f0;"><strong>%.1f reps</strong></td></tr>
+                <tr><td style="padding:8px;border:1px solid #e2e8f0;">Avg 800m Run</td><td style="padding:8px;border:1px solid #e2e8f0;"><strong>%s</strong></td></tr>
+                <tr><td style="padding:8px;border:1px solid #e2e8f0;">Avg English Score</td><td style="padding:8px;border:1px solid #e2e8f0;"><strong>%.1f%%</strong></td></tr>
+                <tr><td style="padding:8px;border:1px solid #e2e8f0;">Avg Math Score</td><td style="padding:8px;border:1px solid #e2e8f0;"><strong>%.1f%%</strong></td></tr>
                 <tr><td style="padding:8px;border:1px solid #e2e8f0;">Overall Readiness</td><td style="padding:8px;border:1px solid #e2e8f0;"><strong>%d%% (%s)</strong></td></tr>
               </table>
-              <p style="color:#64748b;font-size:12px;">Keep training with discipline — GurkhaYouth Training Center</p>
+              <p style="color:#64748b;font-size:12px;">Keep training hard! — GurkhaYouth Training Center</p>
             </div>
         """.formatted(
                 s.getLogMonth(), s.getFullName(), s.getTargetForce(), s.getBatchName(),
-                s.getWeeksLogged(), s.getAvgHeaves(), s.getAvgRunningFormatted(),
-                s.getAvgOtherScore(), s.getOverallReadinessPct(), s.getRating()
+                s.getWeeksLogged(), s.getAvgHeaves(), s.getAvgRun800mFormatted(),
+                s.getAvgEnglish(), s.getAvgMath(), s.getOverallReadinessPct(), s.getRating()
         );
     }
 
@@ -238,10 +262,10 @@ public class RecruitProgressService {
                 .id(log.getId())
                 .weekNumber(log.getWeekNumber())
                 .heavesCount(log.getHeavesCount())
-                .runningSeconds(log.getRunningSeconds())
-                .runningTimeFormatted(formatSeconds(log.getRunningSeconds()))
-                .otherActivityName(log.getOtherActivityName())
-                .otherActivityScore(log.getOtherActivityScore())
+                .run800mSeconds(log.getRun800mSeconds())
+                .run800mTimeFormatted(formatSeconds(log.getRun800mSeconds()))
+                .englishScore(log.getEnglishScore())
+                .mathScore(log.getMathScore())
                 .remarks(log.getRemarks())
                 .loggedAt(log.getLoggedAt())
                 .build();

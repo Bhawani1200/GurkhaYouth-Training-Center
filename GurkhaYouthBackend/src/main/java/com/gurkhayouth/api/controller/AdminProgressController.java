@@ -25,9 +25,11 @@ public class AdminProgressController {
 
     @GetMapping("/monthly")
     public ApiResponse<List<HumDashDtos.MonthlyMemberProgressDto>> getMonthly(
-            @RequestParam(required = false) String month
+            @RequestParam(required = false) String month,
+            @RequestParam(required = false) String batch,
+            @RequestParam(required = false) String force
     ) {
-        return ApiResponse.ok(progressService.getMonthlySummary(month));
+        return ApiResponse.ok(progressService.getMonthlySummary(month, batch, force));
     }
 
     @PostMapping("/send-all")
