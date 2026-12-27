@@ -32,6 +32,7 @@ import { AdminWeeklyPapersPage } from './pages/admin/AdminWeeklyPapersPage';
 import { AdminBlogsPage } from './pages/admin/AdminBlogsPage';
 import { AdminResourcesPage } from './pages/admin/AdminResourcesPage';
 import { AdminDynamicContentPage } from './pages/admin/AdminDynamicContentPage';
+import { AdminTestimonialsPage } from './pages/admin/AdminTestimonialsPage';
 
 const DEFAULT_SETTINGS: SiteSettings = {
   centerName: 'GurkhaYouth Training Center',
@@ -114,7 +115,7 @@ export const App: React.FC = () => {
             <Route path="hero-slides" element={<AdminCrudPage resource="hero-slides" title="Hero Carousel Slides" />} />
             <Route path="highlight-pillars" element={<AdminCrudPage resource="highlight-pillars" title="Highlight Pillars" />} />
             <Route path="programs" element={<AdminCrudPage resource="programs" title="Training Programs" />} />
-            <Route path="testimonials" element={<AdminCrudPage resource="testimonials" title="Candidate Testimonials" />} />
+            <Route path="testimonials" element={<AdminTestimonialsPage />} />
             <Route path="notices" element={<AdminCrudPage resource="notices" title="Notices & Guides" />} />
             <Route path="media" element={<AdminMediaPage />} />
             <Route path="settings" element={<AdminSettingsPage />} />

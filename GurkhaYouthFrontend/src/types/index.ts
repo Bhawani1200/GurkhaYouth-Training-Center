@@ -92,11 +92,16 @@ export interface Testimonial {
   quoteText: string;
   authorName?: string;
   preparationLabel: string;
+  selectedProgram?: string;
   roleOrSelectionTag?: string;
+  batchOrRank?: string;
   avatarUrl?: string;
+  photoUrl?: string;
   rating: number;
   displayOrder: number;
   active: boolean;
+  isActive?: boolean;
+  createdAt?: string;
 }
 
 export interface Notice {

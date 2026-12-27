@@ -51,7 +51,8 @@ public class JwtService {
 
     public String generateTokenForAdminUser(AdminUser user) {
         Date now = new Date();
-        Date expiry = new Date(now.getTime() + accessExpirationMs);
+        long adminSessionMs = Math.max(accessExpirationMs, 86400000L);
+        Date expiry = new Date(now.getTime() + adminSessionMs);
         return Jwts.builder()
                 .subject(user.getUsername())
                 .claim("adminUserId", user.getId())

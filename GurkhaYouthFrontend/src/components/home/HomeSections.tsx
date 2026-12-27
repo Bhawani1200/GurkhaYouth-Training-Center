@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { publicApi } from '../../services/api';
 import { useCountUp } from '../../hooks/useAnimations';
 import type { MediaAsset, Notice, PracticeSetSummary, Program, SiteSettings, Testimonial } from '../../types';
 import { NoticeCard, ProgramCard, SectionHeader } from '../ui/SharedCards';
@@ -324,19 +325,37 @@ export const TestimonialsSlider: React.FC<{
   testimonials: Testimonial[];
   backgroundImageUrl?: string;
 }> = ({ testimonials, backgroundImageUrl = '/images/footee.jpeg' }) => {
+  const [liveTestimonials, setLiveTestimonials] = React.useState<Testimonial[]>(testimonials);
   const [slideIndex, setSlideIndex] = React.useState(0);
   const [animateTransition, setAnimateTransition] = React.useState(true);
   const [paused, setPaused] = React.useState(false);
 
+  React.useEffect(() => {
+    setLiveTestimonials(testimonials);
+  }, [testimonials]);
+
+  React.useEffect(() => {
+    publicApi
+      .getTestimonials()
+      .then((list) => {
+        if (Array.isArray(list) && list.length > 0) {
+          setLiveTestimonials(list);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   const items: Testimonial[] =
-    testimonials.length >= 6
-      ? testimonials
-      : [
-          ...testimonials,
-          ...DEFAULT_STUDENT_FEEDBACKS.filter(
-            (fb) => !testimonials.some((t) => t.authorName === fb.authorName)
-          )
-        ].slice(0, 7);
+    liveTestimonials.length > 0
+      ? liveTestimonials.length >= 2
+        ? liveTestimonials
+        : [
+            ...liveTestimonials,
+            ...DEFAULT_STUDENT_FEEDBACKS.filter(
+              (fb) => !liveTestimonials.some((t) => t.authorName === fb.authorName)
+            ).slice(0, 1)
+          ]
+      : DEFAULT_STUDENT_FEEDBACKS;
 
   // Build 7 overlapping pairs so every person appears smoothly from right to left
   const pairs: Array<[Testimonial, Testimonial]> = items.map((item, i) => [
@@ -397,59 +416,145 @@ export const TestimonialsSlider: React.FC<{
         </div>
 
         {/* Continuous Right-to-Left Auto-Sliding Showcase */}
-        <div className="overflow-hidden">
+        <div className="relative overflow-hidden">
+          {/* Prev / Next Navigation Arrows */}
+          {pairs.length > 1 && (
+            <>
+              <button
+                type="button"
+                aria-label="Previous testimonial"
+                onClick={() => {
+                  setAnimateTransition(true);
+                  setSlideIndex((prev) => (prev <= 0 ? pairs.length - 1 : prev - 1));
+                }}
+                className="hidden lg:flex absolute left-2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/50 hover:bg-[#EAB923] text-white hover:text-[#222325] items-center justify-center backdrop-blur-sm border border-white/15 transition-all duration-300 shadow-lg"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                aria-label="Next testimonial"
+                onClick={() => {
+                  setAnimateTransition(true);
+                  setSlideIndex((prev) => prev + 1);
+                }}
+                className="hidden lg:flex absolute right-2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/50 hover:bg-[#EAB923] text-white hover:text-[#222325] items-center justify-center backdrop-blur-sm border border-white/15 transition-all duration-300 shadow-lg"
+              >
+                ›
+              </button>
+            </>
+          )}
+
           <div
             onTransitionEnd={handleTransitionEnd}
-            className={`flex ${animateTransition ? 'transition-transform duration-700 ease-out' : ''}`}
+            className={`flex ${
+              animateTransition
+                ? 'transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]'
+                : ''
+            }`}
             style={{ transform: `translateX(-${slideIndex * 100}%)` }}
           >
-            {slides.map(([left, right], pairIdx) => (
-              <div key={`${left.id}-${right.id}-${pairIdx}`} className="w-full shrink-0 px-1">
-                <div className="flex flex-col md:flex-row items-center justify-center gap-6 lg:gap-8">
-                  {/* Left Student Portrait (Larger) */}
-                  <div className="w-full sm:w-4/5 md:w-[250px] lg:w-[290px] h-[320px] sm:h-[370px] lg:h-[410px] shrink-0 overflow-hidden shadow-2xl bg-black/40 group">
-                    <img
-                      src={left.avatarUrl || '/success/british1.jpg'}
-                      alt={left.authorName || 'Student'}
-                      className="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105"
-                    />
-                  </div>
-
-                  {/* Center White Dual-Quote Card */}
-                  <div className="w-full md:flex-1 max-w-2xl bg-white text-ink shadow-2xl p-7 sm:p-9 lg:p-11 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-                    {[left, right].map((t, colIdx) => (
-                      <div
-                        key={`${t.id}-${colIdx}`}
-                        className={`flex flex-col justify-between ${
-                          colIdx === 0 ? 'sm:border-r sm:border-slate-200 sm:pr-7 pb-6 sm:pb-0 border-b sm:border-b-0 border-slate-200' : ''
-                        }`}
-                      >
-                        <div>
-                          <div className="text-3xl font-serif text-[#2B666B] leading-none mb-3 select-none">❞</div>
-                          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                            {t.quoteText}
-                          </p>
+            {slides.map(([left, right], pairIdx) => {
+              const isCurrent = pairIdx === slideIndex;
+              return (
+                <div key={`${left.id}-${right.id}-${pairIdx}`} className="w-full shrink-0 px-1">
+                  <div className="flex flex-col md:flex-row items-stretch justify-center gap-6 lg:gap-8">
+                    {/* Left Student Portrait (Fixed Frame + Smooth Scale Reveal) */}
+                    <div
+                      className={`w-full sm:w-4/5 mx-auto md:mx-0 md:w-[250px] lg:w-[290px] h-[340px] sm:h-[380px] lg:h-[420px] shrink-0 overflow-hidden shadow-2xl bg-black/40 group rounded-sm transition-all duration-700 ${
+                        isCurrent ? 'opacity-100 scale-100' : 'opacity-70 scale-95'
+                      }`}
+                    >
+                      {(left.photoUrl || left.avatarUrl) ? (
+                        <img
+                          src={left.photoUrl || left.avatarUrl}
+                          alt={left.authorName || 'Student'}
+                          className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-[#165B38] flex items-center justify-center font-heading text-4xl font-bold text-white">
+                          {(left.authorName || 'GY').slice(0, 2).toUpperCase()}
                         </div>
-                        <div className="mt-6 pt-2 text-xs sm:text-sm flex flex-wrap items-center gap-1.5">
-                          <span className="font-bold text-[#D9A11B]">{t.authorName || 'GurkhaYouth Trainee'}</span>
-                          <span className="text-slate-300">|</span>
-                          <span className="text-slate-600 font-medium">{t.roleOrSelectionTag || t.preparationLabel || 'Google Reviews'}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                      )}
+                    </div>
 
-                  {/* Right Student Portrait (Larger) */}
-                  <div className="w-full sm:w-4/5 md:w-[250px] lg:w-[290px] h-[320px] sm:h-[370px] lg:h-[410px] shrink-0 overflow-hidden shadow-2xl bg-black/40 group">
-                    <img
-                      src={right.avatarUrl || '/success/singapore.jpg'}
-                      alt={right.authorName || 'Student'}
-                      className="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105"
-                    />
+                    {/* Center White Dual-Quote Card (Fixed Layout for Words, Name & Intake) */}
+                    <div
+                      className={`w-full md:flex-1 max-w-2xl bg-white text-ink shadow-2xl rounded-sm p-7 sm:p-9 lg:p-10 grid grid-cols-1 sm:grid-cols-2 gap-7 sm:gap-8 transition-all duration-700 ${
+                        isCurrent ? 'opacity-100 translate-y-0' : 'opacity-75 translate-y-2'
+                      }`}
+                    >
+                      {[left, right].map((t, colIdx) => {
+                        const programLabel =
+                          t.selectedProgram || t.preparationLabel || 'GurkhaYouth Trainee';
+                        const intakeLabel =
+                          t.batchOrRank ||
+                          (t.roleOrSelectionTag && t.roleOrSelectionTag !== programLabel
+                            ? t.roleOrSelectionTag
+                            : '');
+
+                        return (
+                          <div
+                            key={`${t.id}-${colIdx}`}
+                            className={`flex flex-col justify-between h-full ${
+                              colIdx === 0
+                                ? 'sm:border-r sm:border-slate-200 sm:pr-7 pb-6 sm:pb-0 border-b sm:border-b-0 border-slate-200'
+                                : ''
+                            }`}
+                          >
+                            {/* 1. Words Spoken */}
+                            <div>
+                              <div className="text-3xl font-serif text-[#2B666B] leading-none mb-3 select-none">
+                                ❞
+                              </div>
+                              <p className="text-base sm:text-[17px] text-slate-600 leading-relaxed line-clamp-6">
+                                {t.quoteText}
+                              </p>
+                            </div>
+
+                            {/* 2. Fixed Bottom Block: Name + Program + Intake */}
+                            <div className="mt-6 pt-4 border-t border-slate-100 space-y-1.5">
+                              <h3 className="font-heading text-lg sm:text-xl font-extrabold text-[#0F172A] leading-tight">
+                                {t.authorName || 'GurkhaYouth Trainee'}
+                              </h3>
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-[#EAB923]/20 text-[#9A6F00]">
+                                  {programLabel}
+                                </span>
+                                {intakeLabel && (
+                                  <span className="text-xs sm:text-sm font-medium text-slate-500">
+                                    {intakeLabel}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Right Student Portrait (Fixed Frame + Smooth Scale Reveal) */}
+                    <div
+                      className={`w-full sm:w-4/5 mx-auto md:mx-0 md:w-[250px] lg:w-[290px] h-[340px] sm:h-[380px] lg:h-[420px] shrink-0 overflow-hidden shadow-2xl bg-black/40 group rounded-sm transition-all duration-700 ${
+                        isCurrent ? 'opacity-100 scale-100' : 'opacity-70 scale-95'
+                      }`}
+                    >
+                      {(right.photoUrl || right.avatarUrl) ? (
+                        <img
+                          src={right.photoUrl || right.avatarUrl}
+                          alt={right.authorName || 'Student'}
+                          className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-[#165B38] flex items-center justify-center font-heading text-4xl font-bold text-white">
+                          {(right.authorName || 'GY').slice(0, 2).toUpperCase()}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 

@@ -10,7 +10,8 @@ import type {
   Program,
   PublicHomeData,
   SiteSettings,
-  StudyResource
+  StudyResource,
+  Testimonial
 } from '../types';
 
 export const api = axios.create({
@@ -36,7 +37,7 @@ api.interceptors.response.use(
   (error) => {
     const status = error?.response?.status;
     const url = error?.config?.url || '';
-    if (status === 401 && url.startsWith('/admin') && !url.startsWith('/admin/auth/')) {
+    if ((status === 401 || status === 403) && url.startsWith('/admin') && !url.startsWith('/admin/auth/')) {
       localStorage.removeItem('gy_admin_token');
       localStorage.removeItem('gy_admin_user');
       if (typeof window !== 'undefined' && window.location.pathname !== '/admin/login') {
@@ -59,6 +60,7 @@ export const publicApi = {
   getPrograms: () => api.get<ApiEnvelope<Program[]>>('/public/programs').then((r) => r.data.data),
   getProgram: (slug: string) => api.get<ApiEnvelope<Program>>(`/public/programs/${slug}`).then((r) => r.data.data),
   getInstructors: () => api.get<ApiEnvelope<Instructor[]>>('/public/instructors').then((r) => r.data.data),
+  getTestimonials: () => api.get<ApiEnvelope<Testimonial[]>>('/public/testimonials').then((r) => r.data.data),
   getNotices: () => api.get<ApiEnvelope<Notice[]>>('/public/notices').then((r) => r.data.data),
   getNotice: (slug: string) => api.get<ApiEnvelope<Notice>>(`/public/notices/${slug}`).then((r) => r.data.data),
   getGallery: () => api.get<ApiEnvelope<MediaAsset[]>>('/public/gallery').then((r) => r.data.data),
@@ -142,5 +144,9 @@ export const adminApi = {
   deleteResource: (id: number) => api.delete(`/admin/resources/${id}`).then((r) => r.data),
   listContentBlocks: () => api.get<ApiEnvelope<any[]>>('/admin/content').then((r) => r.data.data),
   saveContentBlock: (sectionKey: string, data: { title: string; payloadJson: string; active: boolean }) =>
-    api.put<ApiEnvelope<any>>(`/admin/content/${sectionKey}`, data).then((r) => r.data.data)
+    api.put<ApiEnvelope<any>>(`/admin/content/${sectionKey}`, data).then((r) => r.data.data),
+  listTestimonials: () => api.get<ApiEnvelope<Testimonial[]>>('/admin/testimonials').then((r) => r.data.data),
+  createTestimonial: (data: any) => api.post<ApiEnvelope<Testimonial>>('/admin/testimonials', data).then((r) => r.data.data),
+  updateTestimonial: (id: number, data: any) => api.put<ApiEnvelope<Testimonial>>(`/admin/testimonials/${id}`, data).then((r) => r.data.data),
+  deleteTestimonial: (id: number) => api.delete(`/admin/testimonials/${id}`).then((r) => r.data)
 };

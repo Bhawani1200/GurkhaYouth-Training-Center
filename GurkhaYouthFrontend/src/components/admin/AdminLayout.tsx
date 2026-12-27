@@ -24,6 +24,7 @@ const NAV_ITEMS = [
   { to: '/admin/weekly-papers', label: 'Weekly Papers', icon: '📄' },
   { to: '/admin/weekly-tests', label: 'Weekly Questions', icon: '📝' },
   { to: '/admin/blogs', label: 'Blogs & Notices', icon: '📰' },
+  { to: '/admin/testimonials', label: 'Testimonials', icon: '🏆' },
   { to: '/admin/resources', label: 'Free Study PDFs', icon: '📚' },
   { to: '/admin/dynamic-content', label: 'Dynamic Site Info', icon: '✨' },
   { to: '/admin/settings', label: 'Settings & Auth', icon: '⚙️' }

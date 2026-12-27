@@ -157,7 +157,8 @@ app.post('/api/bff/admin/media/upload', upload.single('file'), async (req, res) 
     const resp = await adminForward(req, res, { method: 'POST', url: '/admin/media/upload', data: form, headers: form.getHeaders() });
     res.json(resp.data);
   } catch (err: any) {
-    res.status(err?.response?.status || 500).json(err?.response?.data || { success: false, message: 'Upload failed' });
+    const status = err?.response?.status || err?.status || 500;
+    res.status(status).json(err?.response?.data || { success: false, message: status === 401 ? 'Session expired. Please sign in again.' : 'Upload failed' });
   }
 });
 
@@ -197,7 +198,8 @@ app.use('/api/bff/admin', async (req, res) => {
     });
     res.status(resp.status).json(resp.data);
   } catch (err: any) {
-    res.status(err?.response?.status || err?.status || 500).json(err?.response?.data || { success: false, message: 'Admin API error' });
+    const status = err?.response?.status || err?.status || 500;
+    res.status(status).json(err?.response?.data || { success: false, message: status === 401 ? 'Session expired. Please sign in again.' : 'Admin API error' });
   }
 });
 

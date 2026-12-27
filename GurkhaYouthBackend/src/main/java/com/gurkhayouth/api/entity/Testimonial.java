@@ -20,11 +20,20 @@ public class Testimonial extends BaseEntity {
     @Column(name = "preparation_label", nullable = false, length = 120)
     private String preparationLabel;
 
+    @Column(name = "selected_program", length = 120)
+    private String selectedProgram;
+
     @Column(name = "role_or_selection_tag", length = 140)
     private String roleOrSelectionTag;
 
+    @Column(name = "batch_or_rank", length = 160)
+    private String batchOrRank;
+
     @Column(name = "avatar_url", length = 500)
     private String avatarUrl;
+
+    @Column(name = "photo_url", columnDefinition = "TEXT")
+    private String photoUrl;
 
     @Column(nullable = false)
     private Integer rating;
@@ -37,4 +46,19 @@ public class Testimonial extends BaseEntity {
 
     @Column(name = "is_active", nullable = false)
     private boolean active;
+
+    public String getSelectedProgram() {
+        if (selectedProgram != null && !selectedProgram.isBlank()) return selectedProgram;
+        return roleOrSelectionTag != null && !roleOrSelectionTag.isBlank()
+                ? roleOrSelectionTag
+                : preparationLabel;
+    }
+
+    public String getPhotoUrl() {
+        return photoUrl != null && !photoUrl.isBlank() ? photoUrl : avatarUrl;
+    }
+
+    public boolean getIsActive() {
+        return active;
+    }
 }

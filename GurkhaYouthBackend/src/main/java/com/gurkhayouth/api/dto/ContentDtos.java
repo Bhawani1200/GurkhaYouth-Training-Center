@@ -47,13 +47,23 @@ public class ContentDtos {
     public static class TestimonialRequest {
         @NotBlank private String quoteText;
         private String authorName;
-        @NotBlank private String preparationLabel;
+        private String preparationLabel;
+        private String selectedProgram;
         private String roleOrSelectionTag;
+        private String batchOrRank;
         private String avatarUrl;
+        private String photoUrl;
         @Min(1) @Max(5) private Integer rating = 5;
         private Integer displayOrder = 0;
         private boolean featured = true;
-        private boolean active = true;
+        private Boolean active;
+        private Boolean isActive;
+
+        public boolean resolveActive() {
+            if (isActive != null) return isActive;
+            if (active != null) return active;
+            return true;
+        }
     }
 
     @Data

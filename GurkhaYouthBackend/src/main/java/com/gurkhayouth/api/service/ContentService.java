@@ -108,24 +108,37 @@ public class ContentService {
     public void deleteHighlightPillar(Long id) { highlightPillarRepository.deleteById(id); }
 
     // ==================== TESTIMONIALS (05 / TESTIMONIALS) ====================
-    public List<Testimonial> listActiveTestimonials() { return testimonialRepository.findByActiveTrueOrderByDisplayOrderAscCreatedAtDesc(); }
-    public List<Testimonial> listAllTestimonials() { return testimonialRepository.findAllByOrderByDisplayOrderAscCreatedAtDesc(); }
+    public List<Testimonial> listActiveTestimonials() { return testimonialRepository.findByActiveTrueOrderByCreatedAtDesc(); }
+    public List<Testimonial> listAllTestimonials() { return testimonialRepository.findAllByOrderByCreatedAtDesc(); }
 
     @Transactional
     public Testimonial saveTestimonial(Long id, ContentDtos.TestimonialRequest req) {
         Testimonial t = id != null
                 ? testimonialRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Testimonial not found"))
                 : new Testimonial();
-        t.setQuoteText(req.getQuoteText());
-        t.setAuthorName(req.getAuthorName());
-        t.setPreparationLabel(req.getPreparationLabel().toUpperCase());
+        String program = req.getSelectedProgram() != null && !req.getSelectedProgram().isBlank()
+                ? req.getSelectedProgram().trim()
+                : (req.getPreparationLabel() != null && !req.getPreparationLabel().isBlank()
+                    ? req.getPreparationLabel().trim()
+                    : "British Army (Brigade of Gurkhas)");
+        String photo = req.getPhotoUrl() != null && !req.getPhotoUrl().isBlank()
+                ? req.getPhotoUrl().trim()
+                : req.getAvatarUrl();
+
+        t.setQuoteText(req.getQuoteText().trim());
+        t.setAuthorName(req.getAuthorName() != null ? req.getAuthorName().trim() : null);
+        t.setPreparationLabel(program.toUpperCase());
+        t.setSelectedProgram(program);
         t.setRoleOrSelectionTag(req.getRoleOrSelectionTag() != null && !req.getRoleOrSelectionTag().isBlank()
-                ? req.getRoleOrSelectionTag() : req.getPreparationLabel());
-        t.setAvatarUrl(req.getAvatarUrl());
+                ? req.getRoleOrSelectionTag().trim() : program);
+        t.setBatchOrRank(req.getBatchOrRank() != null && !req.getBatchOrRank().isBlank()
+                ? req.getBatchOrRank().trim() : null);
+        t.setAvatarUrl(photo);
+        t.setPhotoUrl(photo);
         t.setRating(req.getRating() != null ? req.getRating() : 5);
         t.setDisplayOrder(req.getDisplayOrder() != null ? req.getDisplayOrder() : 0);
         t.setFeatured(req.isFeatured());
-        t.setActive(req.isActive());
+        t.setActive(req.resolveActive());
         return testimonialRepository.save(t);
     }
 
