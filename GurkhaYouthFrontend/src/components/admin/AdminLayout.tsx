@@ -45,6 +45,14 @@ export const AdminLayout: React.FC = () => {
   });
 
   useEffect(() => {
+    const token = localStorage.getItem('gy_admin_token');
+    if (token) {
+      setAdminName(localStorage.getItem('gy_admin_user') || 'Admin');
+      setAuthState('ok');
+      adminApi.summary().then(setSummary).catch(() => {});
+      return;
+    }
+
     adminApi
       .me()
       .then((a) => {
@@ -67,8 +75,10 @@ export const AdminLayout: React.FC = () => {
   }
 
   const handleLogout = async () => {
+    localStorage.removeItem('gy_admin_token');
+    localStorage.removeItem('gy_admin_user');
     await adminApi.logout().catch(() => {});
-    navigate('/admin/login');
+    navigate('/admin/login', { replace: true });
   };
 
   return (

@@ -19,6 +19,34 @@ export const api = axios.create({
   timeout: 12000
 });
 
+api.interceptors.request.use((config) => {
+  const url = config.url || '';
+  if (url.startsWith('/admin') && !url.startsWith('/admin/auth/')) {
+    const token = localStorage.getItem('gy_admin_token');
+    if (token) {
+      config.headers = config.headers || {};
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+  }
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error?.response?.status;
+    const url = error?.config?.url || '';
+    if (status === 401 && url.startsWith('/admin') && !url.startsWith('/admin/auth/')) {
+      localStorage.removeItem('gy_admin_token');
+      localStorage.removeItem('gy_admin_user');
+      if (typeof window !== 'undefined' && window.location.pathname !== '/admin/login') {
+        window.location.href = '/admin/login';
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
 export interface ApiEnvelope<T> {
   success: boolean;
   message: string;
@@ -46,6 +74,10 @@ export const publicApi = {
 };
 
 export const adminApi = {
+  registerAuth: (username: string, password: string) =>
+    api.post('/admin/auth/register', { username, password }).then((r) => r.data),
+  loginAuth: (username: string, password: string) =>
+    api.post('/admin/auth/login', { username, password }).then((r) => r.data),
   login: (email: string, password: string) => api.post('/auth/login', { email, password }).then((r) => r.data),
   logout: () => api.post('/auth/logout').then((r) => r.data),
   me: () => api.get('/auth/me').then((r) => r.data.data),

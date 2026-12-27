@@ -17,10 +17,11 @@ import { Contact } from './components/pages/Contact';
 import { PracticeListPage, PracticeRunnerPage } from './pages/public/PracticePages';
 import {
   AdminCrudPage,
-  AdminLoginPage,
   AdminMediaPage,
   AdminSettingsPage
 } from './pages/admin/AdminPages';
+import { AdminLoginPage } from './pages/admin/AdminLoginPage';
+import { ProtectedAdminRoute } from './components/admin/ProtectedAdminRoute';
 import { AdminLayout } from './components/admin/AdminLayout';
 import { AdminOverviewPage } from './pages/admin/AdminOverviewPage';
 import { AdminMembersPage } from './pages/admin/AdminMembersPage';
@@ -99,23 +100,25 @@ export const App: React.FC = () => {
         </Route>
 
         <Route path="/admin/login" element={<AdminLoginPage />} />
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminOverviewPage />} />
-          <Route path="inquiries" element={<AdminInquiriesPage />} />
-          <Route path="members" element={<AdminMembersPage />} />
-          <Route path="progress" element={<AdminProgressPage />} />
-          <Route path="weekly-papers" element={<AdminWeeklyPapersPage />} />
-          <Route path="weekly-tests" element={<AdminWeeklyTestsPage />} />
-          <Route path="blogs" element={<AdminBlogsPage />} />
-          <Route path="resources" element={<AdminResourcesPage />} />
-          <Route path="dynamic-content" element={<AdminDynamicContentPage />} />
-          <Route path="hero-slides" element={<AdminCrudPage resource="hero-slides" title="Hero Carousel Slides" />} />
-          <Route path="highlight-pillars" element={<AdminCrudPage resource="highlight-pillars" title="Highlight Pillars" />} />
-          <Route path="programs" element={<AdminCrudPage resource="programs" title="Training Programs" />} />
-          <Route path="testimonials" element={<AdminCrudPage resource="testimonials" title="Candidate Testimonials" />} />
-          <Route path="notices" element={<AdminCrudPage resource="notices" title="Notices & Guides" />} />
-          <Route path="media" element={<AdminMediaPage />} />
-          <Route path="settings" element={<AdminSettingsPage />} />
+        <Route element={<ProtectedAdminRoute />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminOverviewPage />} />
+            <Route path="inquiries" element={<AdminInquiriesPage />} />
+            <Route path="members" element={<AdminMembersPage />} />
+            <Route path="progress" element={<AdminProgressPage />} />
+            <Route path="weekly-papers" element={<AdminWeeklyPapersPage />} />
+            <Route path="weekly-tests" element={<AdminWeeklyTestsPage />} />
+            <Route path="blogs" element={<AdminBlogsPage />} />
+            <Route path="resources" element={<AdminResourcesPage />} />
+            <Route path="dynamic-content" element={<AdminDynamicContentPage />} />
+            <Route path="hero-slides" element={<AdminCrudPage resource="hero-slides" title="Hero Carousel Slides" />} />
+            <Route path="highlight-pillars" element={<AdminCrudPage resource="highlight-pillars" title="Highlight Pillars" />} />
+            <Route path="programs" element={<AdminCrudPage resource="programs" title="Training Programs" />} />
+            <Route path="testimonials" element={<AdminCrudPage resource="testimonials" title="Candidate Testimonials" />} />
+            <Route path="notices" element={<AdminCrudPage resource="notices" title="Notices & Guides" />} />
+            <Route path="media" element={<AdminMediaPage />} />
+            <Route path="settings" element={<AdminSettingsPage />} />
+          </Route>
         </Route>
       </Routes>
 

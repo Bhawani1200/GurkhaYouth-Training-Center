@@ -1,6 +1,7 @@
 package com.gurkhayouth.api.security;
 
 import com.gurkhayouth.api.entity.Admin;
+import com.gurkhayouth.api.entity.AdminUser;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -42,6 +43,20 @@ public class JwtService {
                 .claim("adminId", admin.getId())
                 .claim("role", admin.getRole())
                 .claim("name", admin.getFullName())
+                .issuedAt(now)
+                .expiration(expiry)
+                .signWith(signingKey)
+                .compact();
+    }
+
+    public String generateTokenForAdminUser(AdminUser user) {
+        Date now = new Date();
+        Date expiry = new Date(now.getTime() + accessExpirationMs);
+        return Jwts.builder()
+                .subject(user.getUsername())
+                .claim("adminUserId", user.getId())
+                .claim("role", user.getRole())
+                .claim("name", user.getUsername())
                 .issuedAt(now)
                 .expiration(expiry)
                 .signWith(signingKey)

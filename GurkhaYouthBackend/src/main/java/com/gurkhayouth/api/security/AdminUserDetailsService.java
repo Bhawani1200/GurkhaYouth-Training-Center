@@ -1,7 +1,9 @@
 package com.gurkhayouth.api.security;
 
 import com.gurkhayouth.api.entity.Admin;
+import com.gurkhayouth.api.entity.AdminUser;
 import com.gurkhayouth.api.repository.AdminRepository;
+import com.gurkhayouth.api.repository.AdminUserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
@@ -17,16 +19,26 @@ import java.util.List;
 public class AdminUserDetailsService implements UserDetailsService {
 
     private final AdminRepository adminRepository;
+    private final AdminUserRepository adminUserRepository;
 
     @Override
-    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        Admin admin = adminRepository.findByEmailIgnoreCase(email)
-                .orElseThrow(() -> new UsernameNotFoundException("Admin not found: " + email));
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        Admin admin = adminRepository.findByEmailIgnoreCase(username).orElse(null);
+        if (admin != null) {
+            return new User(
+                    admin.getEmail(),
+                    admin.getPasswordHash(),
+                    List.of(new SimpleGrantedAuthority("ROLE_" + admin.getRole()))
+            );
+        }
+
+        AdminUser adminUser = adminUserRepository.findByUsernameIgnoreCase(username)
+                .orElseThrow(() -> new UsernameNotFoundException("Admin not found: " + username));
 
         return new User(
-                admin.getEmail(),
-                admin.getPasswordHash(),
-                List.of(new SimpleGrantedAuthority("ROLE_" + admin.getRole()))
+                adminUser.getUsername(),
+                adminUser.getPasswordHash(),
+                List.of(new SimpleGrantedAuthority("ROLE_" + adminUser.getRole()))
         );
     }
 }

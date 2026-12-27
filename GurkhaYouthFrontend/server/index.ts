@@ -30,6 +30,11 @@ function setAuthCookies(res: Response, authData: { accessToken: string; refreshT
 }
 
 async function adminForward(req: Request, res: Response, config: AxiosRequestConfig) {
+  const authHeader = req.headers.authorization;
+  if (authHeader && authHeader.toLowerCase().startsWith('bearer ')) {
+    return http({ ...config, headers: { ...(config.headers || {}), Authorization: authHeader } });
+  }
+
   const accessToken = req.cookies?.gy_access_token;
   const refreshToken = req.cookies?.gy_refresh_token;
 
@@ -168,6 +173,20 @@ app.get('/api/bff/admin/inquiries/export', async (req, res) => {
   }
 });
 
+// Public Admin Auth Proxy (register & login)
+app.use('/api/bff/admin/auth', async (req, res) => {
+  try {
+    const resp = await http({
+      method: req.method as any,
+      url: `/admin/auth${req.url}`,
+      data: req.method !== 'GET' ? req.body : undefined
+    });
+    res.status(resp.status).json(resp.data);
+  } catch (err: any) {
+    res.status(err?.response?.status || 500).json(err?.response?.data || { success: false, message: 'Auth error' });
+  }
+});
+
 // Generic Admin Proxy
 app.use('/api/bff/admin', async (req, res) => {
   try {
@@ -178,7 +197,7 @@ app.use('/api/bff/admin', async (req, res) => {
     });
     res.status(resp.status).json(resp.data);
   } catch (err: any) {
-    res.status(err?.response?.status || 500).json(err?.response?.data || { success: false, message: 'Admin API error' });
+    res.status(err?.response?.status || err?.status || 500).json(err?.response?.data || { success: false, message: 'Admin API error' });
   }
 });
 
