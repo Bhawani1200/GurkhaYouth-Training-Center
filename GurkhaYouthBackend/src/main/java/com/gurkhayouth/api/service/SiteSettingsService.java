@@ -26,6 +26,7 @@ public class SiteSettingsService {
                         .statTraineesLabel("Trainees Trained")
                         .statSelectionsCount(320)
                         .statSelectionsLabel("Final Selections")
+                        .testimonialsBgUrl("/images/field.jpg")
                         .build()));
     }
 
@@ -68,6 +69,7 @@ public class SiteSettingsService {
         current.setCtaBannerTitle(updated.getCtaBannerTitle());
         current.setCtaBannerSubtitle(updated.getCtaBannerSubtitle());
         current.setRecruitmentDisclaimer(updated.getRecruitmentDisclaimer());
+        current.setTestimonialsBgUrl(updated.getTestimonialsBgUrl());
         return siteSettingsRepository.save(current);
     }
 }

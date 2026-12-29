@@ -388,16 +388,16 @@ export const TestimonialsSlider: React.FC<{
       onMouseLeave={() => setPaused(false)}
       className="relative bg-[#222325] text-white py-16 sm:py-20 lg:py-24 overflow-hidden"
     >
-      {/* Customizable Background Image + Dark Overlay */}
-      {backgroundImageUrl && (
-        <img
-          src={backgroundImageUrl}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-15 pointer-events-none"
-        />
-      )}
-      <div className="absolute inset-0 bg-[#222325]/80 pointer-events-none" />
+      {/* Fixed-Background Parallax Layer (Zero Extra Height) */}
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+        {backgroundImageUrl && (
+          <div
+            className="w-full h-full bg-cover bg-center md:bg-fixed"
+            style={{ backgroundImage: `url("${backgroundImageUrl}")` }}
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#222325]/80 via-[#222325]/75 to-[#222325]/85" />
+      </div>
 
       {/* Decorative Golden Khukuri Accents */}
       <FeedbackKhukuri className="hidden md:block absolute top-10 left-[8%] w-40 opacity-75" />

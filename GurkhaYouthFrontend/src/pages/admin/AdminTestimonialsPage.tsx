@@ -70,6 +70,10 @@ const FramedPhoto: React.FC<{ src?: string; name?: string; className?: string }>
 export const AdminTestimonialsPage: React.FC = () => {
   const [items, setItems] = useState<Testimonial[]>([]);
   const [loading, setLoading] = useState(true);
+  const [bgUrl, setBgUrl] = useState('/images/field.jpg');
+  const [bgSaving, setBgSaving] = useState(false);
+  const [bgUploading, setBgUploading] = useState(false);
+  const [bgToast, setBgToast] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -96,6 +100,14 @@ export const AdminTestimonialsPage: React.FC = () => {
 
   useEffect(() => {
     load();
+    adminApi
+      .getSettings()
+      .then((s) => {
+        if (s?.testimonialsBgUrl !== undefined && s?.testimonialsBgUrl !== null) {
+          setBgUrl(s.testimonialsBgUrl);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const uploadPhoto = async (file: File, titleHint: string): Promise<string | null> => {
@@ -105,6 +117,40 @@ export const AdminTestimonialsPage: React.FC = () => {
     fd.append('category', 'Testimonials');
     const uploaded = await adminApi.uploadMedia(fd);
     return uploaded?.fileUrl || null;
+  };
+
+  const handleBgUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setBgUploading(true);
+    try {
+      const url = await uploadPhoto(file, 'Testimonials Section Background');
+      if (url) {
+        setBgUrl(url);
+        setBgToast('Background image uploaded. Click "Save Background" to apply.');
+      }
+    } catch {
+      setFeedback({ type: 'err', text: 'Background upload failed. You can paste a direct image URL instead.' });
+    } finally {
+      setBgUploading(false);
+      e.target.value = '';
+    }
+  };
+
+  const handleSaveBackground = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBgSaving(true);
+    setBgToast(null);
+    try {
+      const current = await adminApi.getSettings();
+      await adminApi.saveSettings({ ...current, testimonialsBgUrl: bgUrl.trim() || '' });
+      setBgToast('Testimonials background image saved!');
+      window.setTimeout(() => setBgToast(null), 4000);
+    } catch {
+      setFeedback({ type: 'err', text: 'Failed to save background image.' });
+    } finally {
+      setBgSaving(false);
+    }
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -250,6 +296,90 @@ export const AdminTestimonialsPage: React.FC = () => {
           {feedback.text}
         </div>
       )}
+
+      {/* Section Background Image Card */}
+      <form
+        onSubmit={handleSaveBackground}
+        className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 className="font-heading text-xl font-bold text-ink">Section Background Image</h2>
+            <p className="text-sm text-muted">
+              This image stays fixed behind the Testimonials section while cards scroll over it.
+            </p>
+          </div>
+          {bgToast && (
+            <span className="px-3 py-1.5 rounded-lg bg-[#E7F8F0] text-[#165B38] text-xs font-bold">
+              {bgToast}
+            </span>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div className="lg:col-span-7 space-y-3">
+            <label className="block text-sm font-semibold text-ink">Background Image URL</label>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <input
+                type="text"
+                value={bgUrl}
+                onChange={(e) => setBgUrl(e.target.value)}
+                placeholder="/images/field.jpg or https://..."
+                className="flex-1 min-w-0 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#165B38]/30"
+              />
+              <label className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-ink text-xs font-bold cursor-pointer shrink-0 flex items-center justify-center">
+                {bgUploading ? 'Uploading...' : 'Upload Image'}
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleBgUpload}
+                  disabled={bgUploading}
+                  className="hidden"
+                />
+              </label>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <button
+                type="submit"
+                disabled={bgSaving}
+                className="px-5 py-2.5 rounded-xl bg-[#165B38] hover:bg-[#11472c] disabled:opacity-60 text-white text-sm font-bold shadow-sm transition-colors"
+              >
+                {bgSaving ? 'Saving...' : 'Save Background'}
+              </button>
+              {bgUrl && (
+                <button
+                  type="button"
+                  onClick={() => setBgUrl('')}
+                  className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-muted hover:bg-slate-50"
+                >
+                  Remove Image
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="h-32 w-full rounded-lg overflow-hidden relative bg-slate-900 border border-slate-200">
+              {bgUrl ? (
+                <img
+                  src={bgUrl}
+                  alt="Testimonials background preview"
+                  className="absolute inset-0 w-full h-full object-cover object-center"
+                />
+              ) : null}
+              <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-900/75 to-slate-950/85" />
+              <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#EAB923]">
+                  SUCCESS STORIES
+                </span>
+                <p className="font-heading text-base font-extrabold text-white mt-0.5">
+                  Selected Recruits Who Trained With Us
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
 
       {/* Top Add New Testimonial Form Card */}
       <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-sm">

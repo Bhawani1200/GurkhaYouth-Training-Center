@@ -118,4 +118,7 @@ public class SiteSettings extends BaseEntity {
 
     @Column(name = "recruitment_disclaimer", columnDefinition = "TEXT")
     private String recruitmentDisclaimer;
+
+    @Column(name = "testimonials_bg_url", columnDefinition = "TEXT")
+    private String testimonialsBgUrl;
 }

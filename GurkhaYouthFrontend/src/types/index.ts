@@ -27,6 +27,7 @@ export interface SiteSettings {
   statSelectionsCount: number;
   statSelectionsLabel: string;
   mapEmbedUrl?: string;
+  testimonialsBgUrl?: string;
 }
 
 export interface HeroSlide {

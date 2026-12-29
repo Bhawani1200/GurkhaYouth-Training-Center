@@ -52,7 +52,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenInquiry, onOpenVideo, 
       <GalleryGrid items={data.galleryHighlights || []} onSelect={onOpenLightbox} />
       <DailyRoutineSection />
       <RecruitmentHubSection notices={data.notices || []} />
-      <TestimonialsSlider testimonials={data.testimonials || []} />
+      <TestimonialsSlider
+        testimonials={data.testimonials || []}
+        backgroundImageUrl={data.settings.testimonialsBgUrl || '/images/footee.jpeg'}
+      />
     </>
   );
 };
