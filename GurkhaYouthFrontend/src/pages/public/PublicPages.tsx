@@ -7,7 +7,7 @@ import { ProgramCard } from '../../components/ui/SharedCards';
 import { RecruitmentTracksSection } from '../../components/notices/RecruitmentTracksSection';
 import { FreeResourcesSection } from '../../components/notices/FreeResourcesSection';
 import { BmiCalculator } from '../../components/tools/BmiCalculator';
-import { IshiharaVisionTest } from '../../components/tools/IshiharaVisionTest';
+import { IshiharaBook } from '../../components/tools/IshiharaBook';
 
 export const ProgramsPage: React.FC = () => {
   const [programs, setPrograms] = useState<Program[]>([]);
@@ -128,66 +128,71 @@ export const ProgramDetailPage: React.FC<{ onOpenInquiry: () => void }> = ({ onO
 
 type HubTab = 'forces' | 'resources' | 'bmi' | 'vision';
 
-interface HubCardMeta {
-  id: HubTab;
-  label: string;
-  desc: string;
-  cta: string;
-  icon: string;
-  badge: string;
-  borderCls: string;
-}
+type ToolModalKey = 'forces' | 'resources' | 'bmi' | 'vision';
 
-const HUB_TABS: HubCardMeta[] = [
+const TOOL_CARDS: Array<{
+  id: ToolModalKey;
+  title: string;
+  subtitle: string;
+  icon: string;
+}> = [
   {
     id: 'forces',
-    label: 'Force Info & Notices',
-    desc: 'Eligibility, age limits, selection stages, and official notices for British Army, SPF & Nepal Army.',
-    cta: 'Open Force Guides →',
-    icon: '🎖️',
-    badge: '01 / RECRUITMENT',
-    borderCls: 'border-t-brand-crimson'
+    title: 'Selection Guides',
+    subtitle: 'British Army, SPF & Nepal Army criteria',
+    icon: '🎖️'
   },
   {
     id: 'resources',
-    label: 'Free Study PDFs',
-    desc: 'View online or download free English, Math, IQ, physical conditioning, and interview PDFs.',
-    cta: 'Browse Free PDFs →',
-    icon: '📚',
-    badge: '02 / RESOURCES',
-    borderCls: 'border-t-[#165B38]'
+    title: 'Study Papers (PDF)',
+    subtitle: 'Free English, Math & IQ practice sets',
+    icon: '📄'
   },
   {
     id: 'bmi',
-    label: 'BMI Calculator',
-    desc: 'Calculate your Body Mass Index in cm or ft/in with live military & police weight guidance.',
-    cta: 'Check Your BMI →',
-    icon: '⚖️',
-    badge: '03 / PRE-MEDICAL',
-    borderCls: 'border-t-brand-accent'
+    title: 'BMI Calculator',
+    subtitle: 'Check height & weight against standards',
+    icon: '⚖️'
   },
   {
     id: 'vision',
-    label: 'Color Vision Check',
-    desc: 'Run a quick 6-plate Ishihara dot-matrix self-check for red-green color discrimination.',
-    cta: 'Start Vision Check →',
-    icon: '👁️',
-    badge: '04 / PRE-MEDICAL',
-    borderCls: 'border-t-brand-surface'
+    title: 'Color Vision Test',
+    subtitle: 'Interactive 8-plate Ishihara book',
+    icon: '👁️'
   }
 ];
 
+const NOTICE_FILTERS = [
+  { key: 'ALL', label: 'All' },
+  { key: 'BRITISH_ARMY', label: 'British Army' },
+  { key: 'SINGAPORE_POLICE', label: 'SPF' },
+  { key: 'NEPAL_ARMY', label: 'Nepal Army' }
+];
+
+function formatForceLabel(category?: string): string {
+  if (!category) return 'General';
+  const upper = category.toUpperCase();
+  if (upper.includes('BRITISH')) return 'British Army';
+  if (upper.includes('SINGAPORE') || upper.includes('SPF')) return 'SPF';
+  if (upper.includes('NEPAL')) return 'Nepal Army';
+  return category;
+}
+
 export const RecruitmentHubSection: React.FC<{ notices: Notice[] }> = ({ notices }) => {
-  const [openModal, setOpenModal] = useState<HubTab | null>(null);
-  useScrollReveal([notices]);
+  const [filter, setFilter] = useState('ALL');
+  const [openModal, setOpenModal] = useState<ToolModalKey | null>(null);
+  const [drawerNotice, setDrawerNotice] = useState<Notice | null>(null);
 
   useEffect(() => {
-    if (!openModal) return;
+    if (!openModal && !drawerNotice) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpenModal(null);
+      if (e.key === 'Escape') {
+        setOpenModal(null);
+        setDrawerNotice(null);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
 
@@ -195,102 +200,203 @@ export const RecruitmentHubSection: React.FC<{ notices: Notice[] }> = ({ notices
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [openModal]);
+  }, [openModal, drawerNotice]);
 
-  const activeMeta = HUB_TABS.find((t) => t.id === openModal) || null;
+  const filteredNotices = notices.filter((n) => {
+    if (filter === 'ALL') return true;
+    const cat = (n.track || n.category || '').toUpperCase();
+    if (filter === 'SINGAPORE_POLICE') return cat.includes('SINGAPORE') || cat.includes('SPF');
+    return cat.includes(filter);
+  });
+
+  const activeTool = TOOL_CARDS.find((t) => t.id === openModal) || null;
 
   return (
-    <section className="bg-subtle py-14 sm:py-20">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <div className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-brand-crimson">
-            OUR NOTICES &amp; CANDIDATE SUITE
+    <section className="bg-[#F5F7FA] py-8 sm:py-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        {/* Left Column: Clean Notice Board */}
+        <div className="lg:col-span-8">
+          <div className="bg-white rounded-xl border border-slate-200/80 overflow-hidden">
+            <div className="px-5 py-4 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <h2 className="text-base font-bold text-[#0F172A]">Recent Notices</h2>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {NOTICE_FILTERS.map((tab) => (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setFilter(tab.key)}
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+                      filter === tab.key
+                        ? 'bg-[#E7F8F0] text-[#165B38]'
+                        : 'text-slate-500 hover:text-[#0F172A] hover:bg-slate-100'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {filteredNotices.length === 0 ? (
+              <div className="p-8 text-center text-sm text-slate-500">
+                No notices found for this filter.
+              </div>
+            ) : (
+              <div className="divide-y divide-slate-100">
+                {filteredNotices.map((n) => (
+                  <button
+                    key={n.id}
+                    type="button"
+                    onClick={() => setDrawerNotice(n)}
+                    className="w-full text-left px-5 py-4 hover:bg-slate-50/70 transition-colors flex items-center justify-between gap-4"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 mb-1">
+                        <span className="bg-slate-100 text-slate-700 text-xs font-medium px-2 py-0.5 rounded">
+                          {formatForceLabel(n.track || n.category)}
+                        </span>
+                        {n.publishedAt && (
+                          <span className="text-xs text-slate-400">
+                            {new Date(n.publishedAt).toLocaleDateString()}
+                          </span>
+                        )}
+                      </div>
+                      <div className="font-semibold text-[#0F172A] text-sm sm:text-base truncate">
+                        {n.title}
+                      </div>
+                      <p className="text-xs sm:text-sm text-[#64748B] mt-0.5 line-clamp-1">
+                        {n.excerpt}
+                      </p>
+                    </div>
+                    <span className="text-xs font-semibold text-[#165B38] shrink-0">
+                      Read →
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink mt-2">
-            Recruitment Hub &amp; Pre-Medical Checks
-          </h2>
-          <p className="text-sm sm:text-base text-muted mt-3">
-            Select any module below to explore force-specific notices, free study PDFs, or pre-medical self-checks.
-          </p>
         </div>
 
-        {/* 4 Clickable Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {HUB_TABS.map((card) => (
-            <button
-              key={card.id}
-              type="button"
-              onClick={() => setOpenModal(card.id)}
-              className={`group bg-white border border-slate-200 border-t-4 ${card.borderCls} rounded-md p-6 text-left shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between`}
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-brand-crimson">
-                    {card.badge}
-                  </span>
-                  <span className="w-10 h-10 rounded-md bg-subtle border border-slate-200 flex items-center justify-center text-xl shrink-0">
-                    {card.icon}
-                  </span>
+        {/* Right Column: Candidate Tools Stack */}
+        <div className="lg:col-span-4">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+            Candidate Tools
+          </h2>
+          <div className="space-y-3">
+            {TOOL_CARDS.map((tool) => (
+              <button
+                key={tool.id}
+                type="button"
+                onClick={() => setOpenModal(tool.id)}
+                className="w-full text-left bg-white rounded-xl border border-slate-200/80 hover:border-slate-300 hover:bg-slate-50/70 p-4 transition-colors flex items-center justify-between gap-3.5"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-10 h-10 rounded-lg bg-[#E7F8F0] text-[#165B38] flex items-center justify-center text-lg shrink-0">
+                    {tool.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-semibold text-sm text-[#0F172A]">{tool.title}</div>
+                    <div className="text-xs text-[#64748B] truncate mt-0.5">{tool.subtitle}</div>
+                  </div>
                 </div>
-                <h3 className="font-heading text-lg sm:text-xl font-extrabold text-ink leading-snug group-hover:text-brand-crimson transition-colors">
-                  {card.label}
-                </h3>
-                <p className="text-sm text-muted mt-2.5 leading-relaxed line-clamp-2">
-                  {card.desc}
-                </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-slate-100 text-xs font-bold uppercase tracking-wider text-brand-surface group-hover:text-brand-crimson transition-colors">
-                {card.cta}
-              </div>
-            </button>
-          ))}
+                <span className="text-slate-400 text-lg leading-none shrink-0">›</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Pop-In Modal */}
-      {activeMeta && (
+      {/* Right-Side Slide-Over Notice Drawer */}
+      {drawerNotice && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={activeMeta.label}
-          onClick={() => setOpenModal(null)}
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-6"
+          aria-label={drawerNotice.title}
+          onClick={() => setDrawerNotice(null)}
+          className="fixed inset-0 z-50 bg-black/40 flex justify-end"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-subtle rounded-md w-full max-w-6xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-modal-in border border-slate-700/40"
+            className="max-w-xl w-full h-full bg-white border-l border-slate-200 shadow-xl flex flex-col"
           >
-            {/* Sticky Dark Modal Header */}
-            <div className="sticky top-0 z-10 bg-brand-surface text-white px-5 sm:px-7 py-4 flex items-center justify-between gap-4 border-b border-white/10">
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="w-10 h-10 rounded-md bg-white/10 border border-white/15 flex items-center justify-center text-xl shrink-0">
-                  {activeMeta.icon}
+            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="bg-slate-100 text-slate-700 text-xs font-medium px-2 py-0.5 rounded">
+                  {formatForceLabel(drawerNotice.track || drawerNotice.category)}
                 </span>
-                <div className="min-w-0">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-brand-accent">
-                    {activeMeta.badge}
-                  </div>
-                  <h3 className="font-heading text-lg sm:text-xl font-extrabold truncate">
-                    {activeMeta.label}
-                  </h3>
-                </div>
+                {drawerNotice.publishedAt && (
+                  <span className="text-xs text-slate-400">
+                    {new Date(drawerNotice.publishedAt).toLocaleDateString()}
+                  </span>
+                )}
               </div>
               <button
                 type="button"
-                onClick={() => setOpenModal(null)}
-                className="shrink-0 px-4 py-2 rounded-sm bg-white/10 hover:bg-brand-crimson text-white text-xs font-bold uppercase tracking-wider transition"
+                onClick={() => setDrawerNotice(null)}
+                aria-label="Close notice"
+                className="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center text-sm font-semibold"
               >
-                ✕ Close
+                ✕
               </button>
             </div>
 
-            {/* Scrollable Modal Body */}
-            <div className="overflow-y-auto p-5 sm:p-8">
-              {openModal === 'forces' && <RecruitmentTracksSection notices={notices} />}
-              {openModal === 'resources' && <FreeResourcesSection />}
-              {openModal === 'bmi' && <BmiCalculator />}
-              {openModal === 'vision' && <IshiharaVisionTest />}
+            <div className="flex-1 overflow-y-auto p-6 space-y-5">
+              <h3 className="text-xl font-bold text-[#0F172A] leading-snug">
+                {drawerNotice.title}
+              </h3>
+              <div
+                className="prose prose-sm max-w-none text-[#0F172A] leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: drawerNotice.contentHtml }}
+              />
+              {drawerNotice.attachmentUrl && (
+                <div className="pt-4 border-t border-slate-200">
+                  <a
+                    href={drawerNotice.attachmentUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    download
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#165B38] hover:bg-[#11472c] text-white text-xs font-semibold transition-colors"
+                  >
+                    Download PDF
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Clean Centered Tool Modal */}
+      {activeTool && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeTool.title}
+          onClick={() => setOpenModal(null)}
+          className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-3 sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-xl border border-slate-200 shadow-lg max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden"
+          >
+            <div className="sticky top-0 z-10 bg-white px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+              <h3 className="text-lg font-bold text-[#0F172A] truncate">{activeTool.title}</h3>
+              <button
+                type="button"
+                onClick={() => setOpenModal(null)}
+                aria-label="Close modal"
+                className="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center text-sm font-semibold shrink-0"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="overflow-y-auto p-5 sm:p-6">
+              {activeTool.id === 'forces' && <RecruitmentTracksSection notices={notices} />}
+              {activeTool.id === 'resources' && <FreeResourcesSection />}
+              {activeTool.id === 'bmi' && <BmiCalculator />}
+              {activeTool.id === 'vision' && <IshiharaBook />}
             </div>
           </div>
         </div>
@@ -303,21 +409,18 @@ export const NoticesPage: React.FC = () => {
   const [notices, setNotices] = useState<Notice[]>([]);
 
   useEffect(() => {
-    publicApi.getNotices().then(setNotices).catch(() => { });
+    publicApi.getNotices().then(setNotices).catch(() => {});
   }, []);
 
   return (
     <>
-      <section className="bg-gradient-to-br from-brand-dark via-[#165B38] to-brand-dark text-white py-14 sm:py-16 pt-20 sm:pt-24 border-b-4 border-brand-crimson">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-          <span className="inline-block px-3 py-1 rounded-sm bg-white/10 border border-white/15 text-xs font-bold uppercase tracking-[0.2em] text-brand-accent">
-            GurkhaYouth Candidate Suite
-          </span>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mt-3">
-            Recruitment Hub &amp; Pre-Medical Self-Check
+      <section className="bg-white border-b border-slate-200 py-8 pt-20 sm:pt-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
+            Notices &amp; Resources
           </h1>
-          <p className="text-slate-200 max-w-2xl text-sm sm:text-base leading-relaxed mt-3">
-            Everything candidates aged 18–21 need in one workspace: official selection breakdowns, free downloadable PDFs, BMI screening, and color vision checks.
+          <p className="text-sm text-slate-500 mt-1">
+            Latest intake announcements, selection guides, study papers, and pre-medical checks.
           </p>
         </div>
       </section>
