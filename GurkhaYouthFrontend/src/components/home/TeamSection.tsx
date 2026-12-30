@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface TeamMember {
   id: number;
@@ -55,6 +54,7 @@ export const TeamSection: React.FC = () => {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [perView, setPerView] = useState(3);
+  const dragStartX = useRef<number | null>(null);
 
   useEffect(() => {
     const updatePerView = () => {
@@ -78,6 +78,23 @@ export const TeamSection: React.FC = () => {
     return () => clearInterval(timer);
   }, [paused, maxIndex]);
 
+  const handlePrev = () => setIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
+  const handleNext = () => setIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    dragStartX.current = e.clientX;
+  };
+
+  const onPointerUp = (e: React.PointerEvent) => {
+    if (dragStartX.current === null) return;
+    const diff = e.clientX - dragStartX.current;
+    dragStartX.current = null;
+    if (Math.abs(diff) > 45) {
+      if (diff < 0) handleNext();
+      else handlePrev();
+    }
+  };
+
   return (
     <section
       onMouseEnter={() => setPaused(true)}
@@ -97,19 +114,8 @@ export const TeamSection: React.FC = () => {
             </h2>
           </div>
 
-          <div className="flex items-center gap-8">
-            <Link
-              to="/about"
-              className="inline-flex items-center gap-2.5 text-sm font-bold text-brand-surface hover:text-brand-crimson transition"
-            >
-              <span className="w-6 h-6 rounded-sm border border-brand-surface/40 flex items-center justify-center text-xs">
-                →
-              </span>
-              <span>About us</span>
-            </Link>
-
-            <div className="flex items-center gap-2.5">
-              {Array.from({ length: maxIndex + 1 }).map((_, idx) => (
+          <div className="flex items-center gap-2.5">
+            {Array.from({ length: maxIndex + 1 }).map((_, idx) => (
                 <button
                   key={idx}
                   type="button"
@@ -124,14 +130,37 @@ export const TeamSection: React.FC = () => {
                   {safeIndex === idx && <span className="w-2 h-2 rounded-full bg-brand-crimson block" />}
                 </button>
               ))}
-            </div>
           </div>
         </div>
 
-        {/* 3-Card Auto-Sliding Carousel with Larger Blank Photo Cards & Hover Pop-up Details */}
-        <div className="overflow-hidden">
+        {/* Slidable 3-Card Carousel with Drag/Swipe + Prev/Next Controls */}
+        <div
+          className="relative overflow-hidden select-none touch-pan-y"
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+        >
+          {maxIndex > 0 && (
+            <>
+              <button
+                type="button"
+                aria-label="Previous team member"
+                onClick={handlePrev}
+                className="hidden sm:flex absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-brand-crimson text-white items-center justify-center text-xl shadow-lg transition-colors"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                aria-label="Next team member"
+                onClick={handleNext}
+                className="hidden sm:flex absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-brand-crimson text-white items-center justify-center text-xl shadow-lg transition-colors"
+              >
+                ›
+              </button>
+            </>
+          )}
           <div
-            className="flex transition-transform duration-700 ease-out"
+            className="flex transition-transform duration-700 ease-out cursor-grab active:cursor-grabbing"
             style={{ transform: `translateX(-${safeIndex * (100 / perView)}%)` }}
           >
             {TEAM_MEMBERS.map((member) => (

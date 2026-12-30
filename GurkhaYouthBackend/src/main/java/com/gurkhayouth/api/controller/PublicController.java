@@ -5,6 +5,7 @@ import com.gurkhayouth.api.dto.InquiryDtos;
 import com.gurkhayouth.api.dto.PracticeDtos;
 import com.gurkhayouth.api.dto.PublicHomeDto;
 import com.gurkhayouth.api.entity.*;
+import com.gurkhayouth.api.repository.GalleryItemRepository;
 import com.gurkhayouth.api.service.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -23,11 +24,15 @@ public class PublicController {
     private final PracticeService practiceService;
     private final InquiryService inquiryService;
     private final MediaService mediaService;
+    private final GalleryItemRepository galleryItemRepository;
 
     @GetMapping("/home")
     public ApiResponse<PublicHomeDto> getHomeData() {
         List<Notice> notices = contentService.listPublishedNotices();
-        List<MediaAsset> gallery = mediaService.listGalleryPublic();
+        List<GalleryItem> gallery = galleryItemRepository.findByActiveTrueOrderBySortOrderAscCreatedAtDesc();
+        List<GalleryItem> highlights = galleryItemRepository.findByActiveTrueAndShowOnHomeTrueOrderBySortOrderAscCreatedAtDesc();
+        if (highlights.isEmpty()) highlights = gallery;
+        if (highlights.size() > 6) highlights = highlights.subList(0, 6);
         List<ServiceItem> services = contentService.listActiveServices();
         List<SuccessStory> stories = contentService.listActiveSuccessStories();
         List<Testimonial> testimonials = contentService.listActiveTestimonials();
@@ -38,7 +43,7 @@ public class PublicController {
                 .highlights(contentService.listActiveHighlightPillars())
                 .services(services.size() > 3 ? services.subList(0, 3) : services)
                 .practiceTracks(practiceService.buildHomepagePracticeTracks())
-                .galleryHighlights(mediaService.listGalleryHighlights())
+                .galleryHighlights(highlights)
                 .successStories(stories.size() > 3 ? stories.subList(0, 3) : stories)
                 .testimonials(testimonials)
                 .marqueeItems(contentService.listActiveMarqueeItems())
@@ -108,11 +113,11 @@ public class PublicController {
     }
 
     @GetMapping("/gallery")
-    public ApiResponse<List<MediaAsset>> listGallery(@RequestParam(required = false) String category) {
+    public ApiResponse<List<GalleryItem>> listGallery(@RequestParam(required = false) String category) {
         if (category != null && !category.isBlank() && !"ALL".equalsIgnoreCase(category)) {
-            return ApiResponse.ok(mediaService.search(category, null));
+            return ApiResponse.ok(galleryItemRepository.findByActiveTrueAndCategoryIgnoreCaseOrderBySortOrderAscCreatedAtDesc(category.trim()));
         }
-        return ApiResponse.ok(mediaService.listGalleryPublic());
+        return ApiResponse.ok(galleryItemRepository.findByActiveTrueOrderBySortOrderAscCreatedAtDesc());
     }
 
     @GetMapping("/faqs")

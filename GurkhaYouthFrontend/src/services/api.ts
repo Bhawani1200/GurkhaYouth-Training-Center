@@ -1,6 +1,7 @@
 import axios from 'axios';
 import type {
   DashboardStats,
+  GalleryItem,
   Inquiry,
   Instructor,
   MediaAsset,
@@ -63,7 +64,8 @@ export const publicApi = {
   getTestimonials: () => api.get<ApiEnvelope<Testimonial[]>>('/public/testimonials').then((r) => r.data.data),
   getNotices: () => api.get<ApiEnvelope<Notice[]>>('/public/notices').then((r) => r.data.data),
   getNotice: (slug: string) => api.get<ApiEnvelope<Notice>>(`/public/notices/${slug}`).then((r) => r.data.data),
-  getGallery: () => api.get<ApiEnvelope<MediaAsset[]>>('/public/gallery').then((r) => r.data.data),
+  getGallery: (category?: string) =>
+    api.get<ApiEnvelope<GalleryItem[]>>('/public/gallery', { params: category ? { category } : undefined }).then((r) => r.data.data),
   getPracticeSets: (track?: string, category?: string) =>
     api.get<ApiEnvelope<PracticeSetSummary[]>>('/public/practice', { params: { track, category } }).then((r) => r.data.data),
   getPracticeSet: (slug: string) => api.get<ApiEnvelope<PracticeSetDetail>>(`/public/practice/${slug}`).then((r) => r.data.data),
@@ -148,5 +150,9 @@ export const adminApi = {
   listTestimonials: () => api.get<ApiEnvelope<Testimonial[]>>('/admin/testimonials').then((r) => r.data.data),
   createTestimonial: (data: any) => api.post<ApiEnvelope<Testimonial>>('/admin/testimonials', data).then((r) => r.data.data),
   updateTestimonial: (id: number, data: any) => api.put<ApiEnvelope<Testimonial>>(`/admin/testimonials/${id}`, data).then((r) => r.data.data),
-  deleteTestimonial: (id: number) => api.delete(`/admin/testimonials/${id}`).then((r) => r.data)
+  deleteTestimonial: (id: number) => api.delete(`/admin/testimonials/${id}`).then((r) => r.data),
+  listGallery: () => api.get<ApiEnvelope<GalleryItem[]>>('/admin/gallery').then((r) => r.data.data),
+  createGalleryItem: (data: any) => api.post<ApiEnvelope<GalleryItem>>('/admin/gallery', data).then((r) => r.data.data),
+  updateGalleryItem: (id: number, data: any) => api.put<ApiEnvelope<GalleryItem>>(`/admin/gallery/${id}`, data).then((r) => r.data.data),
+  deleteGalleryItem: (id: number) => api.delete(`/admin/gallery/${id}`).then((r) => r.data)
 };

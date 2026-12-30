@@ -18,7 +18,7 @@ public class PublicHomeDto {
     private List<HighlightPillar> highlights;
     private List<ServiceItem> services;
     private List<PracticeTrackCardDto> practiceTracks;
-    private List<MediaAsset> galleryHighlights;
+    private List<GalleryItem> galleryHighlights;
     private List<SuccessStory> successStories;
     private List<Testimonial> testimonials;
     // Also retain supporting lists for inner pages/compat
@@ -27,7 +27,7 @@ public class PublicHomeDto {
     private List<WhyChooseUs> whyChooseUs;
     private PracticeDtos.PublicPracticeSetSummaryDto latestPracticeSet;
     private List<Notice> notices;
-    private List<MediaAsset> galleryPreview;
+    private List<GalleryItem> galleryPreview;
     private List<Faq> faqs;
 
     @Data @Builder @NoArgsConstructor @AllArgsConstructor

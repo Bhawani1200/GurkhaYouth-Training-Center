@@ -114,12 +114,12 @@ const FALLBACK_HOME = {
   ],
   programs: [],
   galleryHighlights: [
-    { id: 1, title: 'Morning 2.4km Run', categoryLabel: 'Physical Drill', captionTitle: '2.4 km Timed Track Session', locationOrBatch: 'Pokhara Track Field', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/ca1.webp', showOnHome: true, displayOrder: 1 },
-    { id: 2, title: 'Doko Carry Climb', categoryLabel: 'Endurance', captionTitle: '25 kg Doko Hill Training', locationOrBatch: 'Hill Trail Route', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/field.jpg', showOnHome: true, displayOrder: 2 },
-    { id: 3, title: 'Academic Classroom', categoryLabel: 'Written Prep', captionTitle: 'Math & English Mock Review', locationOrBatch: '1st Lecture Hall', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/image1.jpeg', showOnHome: true, displayOrder: 3 },
-    { id: 4, title: 'Obstacle & Heaves', categoryLabel: 'Strength', captionTitle: 'Heaves & Core Conditioning', locationOrBatch: 'Obstacle Yard', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/pro2.jpg', showOnHome: true, displayOrder: 4 },
-    { id: 5, title: 'Interview Coaching', categoryLabel: 'Board Prep', captionTitle: 'Selection Board Mentoring', locationOrBatch: 'Seminar Room', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/pro3.jpg', showOnHome: true, displayOrder: 5 },
-    { id: 6, title: 'Group Conditioning', categoryLabel: 'Batch Drill', captionTitle: 'Morning Squad Warm-Up', locationOrBatch: 'Main Training Ground', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/link.jpg', showOnHome: true, displayOrder: 6 }
+    { id: 1, title: 'Morning 2.4km Drill', category: 'Drill', categoryLabel: 'Drill', captionTitle: '2.4 km Timed Track & PT Drill', locationOrBatch: 'Pokhara Track Field', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/ca1.webp', imageUrl: '/images/ca1.webp', showOnHome: true, displayOrder: 1 },
+    { id: 2, title: 'Academic Education', category: 'Education', categoryLabel: 'Education', captionTitle: 'English, Math & Reasoning Classes', locationOrBatch: '1st Lecture Hall', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/image1.jpeg', imageUrl: '/images/image1.jpeg', showOnHome: true, displayOrder: 2 },
+    { id: 3, title: 'Weekly Mock Test', category: 'Test', categoryLabel: 'Test', captionTitle: 'Saturday Written & Physical Evaluation', locationOrBatch: 'Exam Hall', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/pro3.jpg', imageUrl: '/images/pro3.jpg', showOnHome: true, displayOrder: 3 },
+    { id: 4, title: 'Squad Entertainment', category: 'Entertainment', categoryLabel: 'Entertainment', captionTitle: 'Team Games, Music & Hostel Bonding', locationOrBatch: 'Center Ground', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/link.jpg', imageUrl: '/images/link.jpg', showOnHome: true, displayOrder: 4 },
+    { id: 5, title: 'Doko Hill Hike', category: 'Hike', categoryLabel: 'Hike', captionTitle: '25 kg Doko Climb & Endurance Hike', locationOrBatch: 'Hill Trail Route', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/field.jpg', imageUrl: '/images/field.jpg', showOnHome: true, displayOrder: 5 },
+    { id: 6, title: 'Strength Conditioning', category: 'Conditioning', categoryLabel: 'Conditioning', captionTitle: 'Heaves, Obstacles & Core Training', locationOrBatch: 'Obstacle Yard', storageType: 'LOCAL_UPLOAD', fileUrl: '/images/pro2.jpg', imageUrl: '/images/pro2.jpg', showOnHome: true, displayOrder: 6 }
   ],
   testimonials: [],
   notices: []

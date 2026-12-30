@@ -88,6 +88,22 @@ export interface MediaAsset {
   description?: string;
 }
 
+export interface GalleryItem {
+  id: number;
+  title: string;
+  caption?: string;
+  captionTitle?: string;
+  category: string;
+  categoryLabel?: string;
+  locationOrBatch?: string;
+  imageUrl: string;
+  fileUrl?: string;
+  sortOrder: number;
+  displayOrder?: number;
+  showOnHome: boolean;
+  active: boolean;
+}
+
 export interface Testimonial {
   id: number;
   quoteText: string;
