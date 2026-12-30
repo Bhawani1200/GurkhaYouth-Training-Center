@@ -21,10 +21,9 @@ public class AdminGalleryController {
 
     @Data
     public static class GalleryItemRequest {
-        @NotBlank
         private String title;
         private String caption;
-        private String category = "Training Ground";
+        private String category = "Drill";
         private String locationOrBatch;
         @NotBlank
         private String imageUrl;
@@ -40,11 +39,13 @@ public class AdminGalleryController {
 
     @PostMapping
     public ApiResponse<GalleryItem> create(@Valid @RequestBody GalleryItemRequest req) {
+        String resolvedCategory = req.getCategory() != null && !req.getCategory().isBlank() ? req.getCategory().trim() : "Drill";
+        String resolvedTitle = req.getTitle() != null && !req.getTitle().isBlank() ? req.getTitle().trim() : resolvedCategory;
         GalleryItem item = GalleryItem.builder()
-                .title(req.getTitle().trim())
-                .caption(req.getCaption() != null ? req.getCaption().trim() : null)
-                .category(req.getCategory() != null && !req.getCategory().isBlank() ? req.getCategory().trim() : "Training Ground")
-                .locationOrBatch(req.getLocationOrBatch() != null ? req.getLocationOrBatch().trim() : null)
+                .title(resolvedTitle)
+                .caption(req.getCaption() != null && !req.getCaption().isBlank() ? req.getCaption().trim() : null)
+                .category(resolvedCategory)
+                .locationOrBatch(req.getLocationOrBatch() != null && !req.getLocationOrBatch().isBlank() ? req.getLocationOrBatch().trim() : null)
                 .imageUrl(req.getImageUrl().trim())
                 .sortOrder(req.getSortOrder() != null ? req.getSortOrder() : 0)
                 .showOnHome(req.getShowOnHome() != null ? req.getShowOnHome() : true)
@@ -75,10 +76,12 @@ public class AdminGalleryController {
     private GalleryItem applyUpdate(Long id, GalleryItemRequest req) {
         GalleryItem item = galleryItemRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Gallery photo not found"));
-        item.setTitle(req.getTitle().trim());
-        item.setCaption(req.getCaption() != null ? req.getCaption().trim() : null);
-        item.setCategory(req.getCategory() != null && !req.getCategory().isBlank() ? req.getCategory().trim() : "Training Ground");
-        item.setLocationOrBatch(req.getLocationOrBatch() != null ? req.getLocationOrBatch().trim() : null);
+        String resolvedCategory = req.getCategory() != null && !req.getCategory().isBlank() ? req.getCategory().trim() : "Drill";
+        String resolvedTitle = req.getTitle() != null && !req.getTitle().isBlank() ? req.getTitle().trim() : resolvedCategory;
+        item.setTitle(resolvedTitle);
+        item.setCaption(req.getCaption() != null && !req.getCaption().isBlank() ? req.getCaption().trim() : null);
+        item.setCategory(resolvedCategory);
+        item.setLocationOrBatch(req.getLocationOrBatch() != null && !req.getLocationOrBatch().isBlank() ? req.getLocationOrBatch().trim() : null);
         item.setImageUrl(req.getImageUrl().trim());
         item.setSortOrder(req.getSortOrder() != null ? req.getSortOrder() : 0);
         if (req.getShowOnHome() != null) item.setShowOnHome(req.getShowOnHome());

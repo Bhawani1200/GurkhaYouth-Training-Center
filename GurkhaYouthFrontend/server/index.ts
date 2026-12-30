@@ -1,5 +1,7 @@
 import 'dotenv/config';
 import path from 'node:path';
+import fs from 'node:fs/promises';
+import crypto from 'node:crypto';
 import express, { Request, Response } from 'express';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
@@ -126,6 +128,23 @@ const FALLBACK_HOME = {
 };
 
 // Public Proxy with automatic fallback when Spring Boot backend is offline
+const GALLERY_FALLBACK_FILE = path.join(__dirname, 'gallery-fallback.json');
+
+async function readFallbackGallery(): Promise<any[]> {
+  try {
+    const raw = await fs.readFile(GALLERY_FALLBACK_FILE, 'utf-8');
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return parsed;
+  } catch {
+    // Initialize with default highlights
+  }
+  return FALLBACK_HOME.galleryHighlights.map((item) => ({ ...item, active: true }));
+}
+
+async function writeFallbackGallery(items: any[]) {
+  await fs.writeFile(GALLERY_FALLBACK_FILE, JSON.stringify(items, null, 2), 'utf-8');
+}
+
 app.use('/api/bff/public', async (req, res) => {
   try {
     const resp = await http({
@@ -137,9 +156,15 @@ app.use('/api/bff/public', async (req, res) => {
   } catch (err: any) {
     if (!err?.response && req.method === 'GET') {
       const cleanPath = req.path.replace(/\/+$/, '') || '/';
-      if (cleanPath === '/home') return res.json({ success: true, data: FALLBACK_HOME });
+      if (cleanPath === '/home') {
+        const gallery = (await readFallbackGallery()).filter((g) => g.active !== false);
+        return res.json({ success: true, data: { ...FALLBACK_HOME, galleryHighlights: gallery } });
+      }
       if (cleanPath === '/settings') return res.json({ success: true, data: FALLBACK_SETTINGS });
-      if (cleanPath === '/gallery') return res.json({ success: true, data: FALLBACK_HOME.galleryHighlights });
+      if (cleanPath === '/gallery') {
+        const gallery = (await readFallbackGallery()).filter((g) => g.active !== false);
+        return res.json({ success: true, data: gallery });
+      }
       return res.json({ success: true, data: [] });
     }
     res.status(err?.response?.status || 500).json(err?.response?.data || { success: false, message: 'Backend error' });
@@ -158,6 +183,18 @@ app.post('/api/bff/admin/media/upload', upload.single('file'), async (req, res) 
     res.json(resp.data);
   } catch (err: any) {
     const status = err?.response?.status || err?.status || 500;
+    if (!err?.response && status !== 401 && req.file) {
+      const ext = path.extname(req.file.originalname || '').toLowerCase() || '.jpg';
+      const safeName = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}${ext}`;
+      const uploadsDir = path.join(__dirname, '..', 'public', 'uploads');
+      await fs.mkdir(uploadsDir, { recursive: true });
+      await fs.writeFile(path.join(uploadsDir, safeName), req.file.buffer);
+      return res.json({
+        success: true,
+        message: 'Saved locally to public/uploads',
+        data: { fileUrl: `/uploads/${safeName}` }
+      });
+    }
     res.status(status).json(err?.response?.data || { success: false, message: status === 401 ? 'Session expired. Please sign in again.' : 'Upload failed' });
   }
 });
@@ -185,6 +222,76 @@ app.use('/api/bff/admin/auth', async (req, res) => {
     res.status(resp.status).json(resp.data);
   } catch (err: any) {
     res.status(err?.response?.status || 500).json(err?.response?.data || { success: false, message: 'Auth error' });
+  }
+});
+
+// Admin Gallery Proxy with local JSON fallback when Spring Boot is offline
+app.use('/api/bff/admin/gallery', async (req, res) => {
+  try {
+    const resp = await adminForward(req, res, {
+      method: req.method as any,
+      url: `/admin/gallery${req.url === '/' ? '' : req.url}`,
+      data: req.method !== 'GET' ? req.body : undefined
+    });
+    res.status(resp.status).json(resp.data);
+  } catch (err: any) {
+    const status = err?.response?.status || err?.status || 500;
+    if (!err?.response && status !== 401) {
+      const items = await readFallbackGallery();
+      const idMatch = req.path.match(/^\/(\d+)$/);
+      const id = idMatch ? Number(idMatch[1]) : null;
+
+      if (req.method === 'GET') {
+        return res.json({ success: true, data: items });
+      }
+      if (req.method === 'POST') {
+        const nextId = items.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1;
+        const body = req.body || {};
+        const cat = body.category || 'Drill';
+        const created = {
+          id: nextId,
+          title: body.title || cat,
+          caption: body.caption || null,
+          captionTitle: body.caption || body.title || cat,
+          category: cat,
+          categoryLabel: cat,
+          locationOrBatch: body.locationOrBatch || null,
+          imageUrl: body.imageUrl,
+          fileUrl: body.imageUrl,
+          sortOrder: Number(body.sortOrder) || nextId,
+          displayOrder: Number(body.sortOrder) || nextId,
+          showOnHome: body.showOnHome !== false,
+          active: body.active !== false
+        };
+        const updated = [created, ...items];
+        await writeFallbackGallery(updated);
+        return res.json({ success: true, data: created });
+      }
+      if ((req.method === 'PUT' || req.method === 'PATCH') && id !== null) {
+        const body = req.body || {};
+        const idx = items.findIndex((x) => Number(x.id) === id);
+        if (idx === -1) return res.status(404).json({ success: false, message: 'Not found' });
+        const cat = body.category || items[idx].category || 'Drill';
+        items[idx] = {
+          ...items[idx],
+          ...body,
+          title: body.title || cat,
+          category: cat,
+          categoryLabel: cat,
+          captionTitle: body.caption || body.title || cat,
+          fileUrl: body.imageUrl || items[idx].fileUrl,
+          imageUrl: body.imageUrl || items[idx].imageUrl
+        };
+        await writeFallbackGallery(items);
+        return res.json({ success: true, data: items[idx] });
+      }
+      if (req.method === 'DELETE' && id !== null) {
+        const filtered = items.filter((x) => Number(x.id) !== id);
+        await writeFallbackGallery(filtered);
+        return res.json({ success: true, data: null });
+      }
+    }
+    res.status(status).json(err?.response?.data || { success: false, message: status === 401 ? 'Session expired. Please sign in again.' : 'Admin API error' });
   }
 });
 

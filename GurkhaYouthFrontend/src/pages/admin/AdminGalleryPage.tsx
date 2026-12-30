@@ -41,6 +41,7 @@ export const AdminGalleryPage: React.FC = () => {
   const [form, setForm] = useState<GalleryFormState>(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [selectedFileName, setSelectedFileName] = useState('');
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
 
@@ -99,22 +100,61 @@ export const AdminGalleryPage: React.FC = () => {
     formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const fileToCompressedDataUrl = (file: File): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Read failed'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => resolve(String(reader.result || ''));
+        img.onload = () => {
+          const maxDim = 1280;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return resolve(String(reader.result || ''));
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.85));
+        };
+        img.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    });
+
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
+    setSelectedFileName(file.name);
+    setFeedback(null);
     try {
       const fd = new FormData();
       fd.append('file', file);
-      fd.append('title', form.title || file.name);
-      fd.append('category', form.category || 'Gallery');
+      fd.append('title', form.title.trim() || form.category || file.name);
+      fd.append('category', form.category || 'Drill');
       const uploaded = await adminApi.uploadMedia(fd);
       if (uploaded?.fileUrl) {
-        setForm((prev) => ({ ...prev, imageUrl: uploaded.fileUrl }));
-        setFeedback({ type: 'ok', text: 'Photo uploaded. Click Save to publish it.' });
+        setForm((prev) => ({
+          ...prev,
+          imageUrl: uploaded.fileUrl,
+          title: prev.title.trim() || prev.category
+        }));
+        setFeedback({ type: 'ok', text: `Photo "${file.name}" selected and ready. Click Add/Update Photo to save.` });
       }
     } catch {
-      setFeedback({ type: 'err', text: 'Upload failed. You can paste a direct image URL instead.' });
+      try {
+        const dataUrl = await fileToCompressedDataUrl(file);
+        setForm((prev) => ({
+          ...prev,
+          imageUrl: dataUrl,
+          title: prev.title.trim() || prev.category
+        }));
+        setFeedback({ type: 'ok', text: `Photo "${file.name}" loaded from device. Click Add/Update Photo to save.` });
+      } catch {
+        setFeedback({ type: 'err', text: 'Could not read selected image file.' });
+      }
     } finally {
       setUploading(false);
       e.target.value = '';
@@ -123,18 +163,19 @@ export const AdminGalleryPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.title.trim() || !form.imageUrl.trim()) {
-      setFeedback({ type: 'err', text: 'Title and Photo URL / Upload are required.' });
+    if (!form.imageUrl.trim()) {
+      setFeedback({ type: 'err', text: 'Please choose a photo from your device storage (or paste an image URL).' });
       return;
     }
 
     setSaving(true);
     setFeedback(null);
     try {
+      const sectionCat = form.category.trim() || 'Drill';
       const payload = {
-        title: form.title.trim(),
+        title: form.title.trim() || sectionCat,
         caption: form.caption.trim() || null,
-        category: form.category.trim() || 'Drill',
+        category: sectionCat,
         locationOrBatch: form.locationOrBatch.trim() || null,
         imageUrl: form.imageUrl.trim(),
         sortOrder: Number(form.sortOrder) || 0,
@@ -296,9 +337,45 @@ export const AdminGalleryPage: React.FC = () => {
             )}
           </div>
 
+          {/* Primary Device / Phone / Computer Storage Upload Picker */}
+          <div>
+            <label className="block text-sm font-semibold text-ink mb-1.5">
+              Choose Photo from Phone or Computer Storage
+            </label>
+            <label className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-4 rounded-xl border-2 border-dashed border-[#165B38]/40 bg-[#E7F8F0]/40 hover:bg-[#E7F8F0]/70 cursor-pointer transition-colors">
+              <div className="flex items-center gap-3">
+                <span className="w-10 h-10 rounded-lg bg-[#165B38] text-white flex items-center justify-center text-lg shrink-0">
+                  📁
+                </span>
+                <div>
+                  <div className="text-sm font-bold text-ink">
+                    {uploading
+                      ? 'Loading photo...'
+                      : selectedFileName
+                      ? `Selected: ${selectedFileName}`
+                      : 'Browse Phone Gallery or Computer Files'}
+                  </div>
+                  <div className="text-xs text-muted">
+                    Supports JPG, PNG, WebP (up to 15 MB)
+                  </div>
+                </div>
+              </div>
+              <span className="px-4 py-2 rounded-lg bg-[#165B38] text-white text-xs font-bold shrink-0">
+                {uploading ? 'Uploading...' : 'Select Image'}
+              </span>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleFileUpload}
+                disabled={uploading}
+                className="hidden"
+              />
+            </label>
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-semibold text-ink mb-1">Gallery Section *</label>
+              <label className="block text-sm font-semibold text-ink mb-1">Gallery Section (Optional)</label>
               <select
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
@@ -312,13 +389,12 @@ export const AdminGalleryPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-semibold text-ink mb-1">Photo Title *</label>
+              <label className="block text-sm font-semibold text-ink mb-1">Photo Title (Optional)</label>
               <input
                 type="text"
-                required
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
-                placeholder="e.g. Morning 2.4km Drill"
+                placeholder="Optional (defaults to section name)"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#165B38]/30"
               />
             </div>
@@ -326,22 +402,22 @@ export const AdminGalleryPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-semibold text-ink mb-1">Caption / Subtitle</label>
+              <label className="block text-sm font-semibold text-ink mb-1">Caption / Subtitle (Optional)</label>
               <input
                 type="text"
                 value={form.caption}
                 onChange={(e) => setForm({ ...form, caption: e.target.value })}
-                placeholder="e.g. 2.4 km Timed Track & PT Drill"
+                placeholder="Optional caption..."
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#165B38]/30"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-ink mb-1">Location / Batch</label>
+              <label className="block text-sm font-semibold text-ink mb-1">Location / Batch (Optional)</label>
               <input
                 type="text"
                 value={form.locationOrBatch}
                 onChange={(e) => setForm({ ...form, locationOrBatch: e.target.value })}
-                placeholder="e.g. Pokhara Track Field"
+                placeholder="Optional location or batch..."
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#165B38]/30"
               />
             </div>
@@ -350,19 +426,18 @@ export const AdminGalleryPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
             <div className="sm:col-span-9">
               <label className="block text-sm font-semibold text-ink mb-1">
-                Photo (Upload or Direct URL) *
+                Selected Photo (Choose from Storage or Paste URL)
               </label>
               <div className="flex gap-2">
                 <input
                   type="text"
-                  required
                   value={form.imageUrl}
                   onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
-                  placeholder="/images/... or https://..."
+                  placeholder="Selected file path or /images/..."
                   className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#165B38]/30"
                 />
                 <label className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-ink text-xs font-bold cursor-pointer shrink-0 flex items-center">
-                  {uploading ? 'Uploading...' : 'Upload'}
+                  {uploading ? 'Uploading...' : 'Browse Storage'}
                   <input
                     type="file"
                     accept="image/*"
@@ -374,7 +449,7 @@ export const AdminGalleryPage: React.FC = () => {
               </div>
             </div>
             <div className="sm:col-span-3">
-              <label className="block text-sm font-semibold text-ink mb-1">Sort Order</label>
+              <label className="block text-sm font-semibold text-ink mb-1">Sort Order (Optional)</label>
               <input
                 type="number"
                 min={0}
